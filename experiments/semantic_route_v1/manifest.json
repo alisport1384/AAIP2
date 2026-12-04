@@ -1,0 +1,12 @@
+{
+  "provenance": "assistant-authored synthetic intended tool calls; no real tool results; no independent human label review",
+  "train_rows": 24,
+  "control_rows": 24,
+  "topic_disjoint": true,
+  "no_exact_template_independence_claim": true,
+  "release_approved": false,
+  "sha256": {
+    "train.jsonl": "9939e6326af9b3c7c9a26aa1b9d68553b05c5c4bde5de1663c820c551c386bed",
+    "controls.json": "4a237aeed184d64e1fe0d7bce1e1dfe898ce9e2df14e90af4f82cd40c8a66ccb"
+  }
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "sem-v1-hearing_aids-fa-general_web",
+    "topic_group": "hearing_aids",
+    "language": "fa",
+    "q": "کدام نشانی متعلق به نهاد رسمی سلامت درباره سمعک است؟ وب را برای یافتنش بگرد.",
+    "engine": "general_web",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-fa"
+  },
+  {
+    "id": "sem-v1-hearing_aids-fa-arxiv",
+    "topic_group": "hearing_aids",
+    "language": "fa",
+    "q": "مطالب پژوهشی سمعک را در مرحله دست‌نوشته پیش از ارزیابی داوران می‌خواهم؛ بیاب.",
+    "engine": "arxiv",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-fa"
+  },
+  {
+    "id": "sem-v1-hearing_aids-fa-pubmed",
+    "topic_group": "hearing_aids",
+    "language": "fa",
+    "q": "برای سمعک دنبال نتایج آزمایش درمان روی بیماران هستم؛ مطالعات بالینی را پیدا کن.",
+    "engine": "pubmed",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-fa"
+  },
+  {
+    "id": "sem-v1-hearing_aids-fa-code",
+    "topic_group": "hearing_aids",
+    "language": "fa",
+    "q": "می‌خواهم برنامه متن‌باز مرتبط با سمعک را بررسی کنم؛ ریپازیتوری و تیکت‌های گیتهابش را جستجو کن.",
+    "engine": "code",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-fa"
+  },
+  {
+    "id": "sem-v1-hearing_aids-fa-scholar",
+    "topic_group": "hearing_aids",
+    "language": "fa",
+    "q": "کدام آثار علمی سمعک بیشترین ارجاع پژوهشی را دارند؟ منابع دانشگاهی را بگرد.",
+    "engine": "scholar",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-fa"
+  },
+  {
+    "id": "sem-v1-hearing_aids-fa-news_wiki",
+    "topic_group": "hearing_aids",
+    "language": "fa",
+    "q": "برای شناخت کلی سمعک، مدخل یک دانشنامه معتبر را برایم بیاب.",
+    "engine": "news_wiki",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-fa"
+  },
+  {
+    "id": "sem-v1-hearing_aids-en-general_web",
+    "topic_group": "hearing_aids",
+    "language": "en",
+    "q": "Look up the website address of an official health authority discussing hearing aids.",
+    "engine": "general_web",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-en"
+  },
+  {
+    "id": "sem-v1-hearing_aids-en-arxiv",
+    "topic_group": "hearing_aids",
+    "language": "en",
+    "q": "Retrieve hearing aids research manuscripts that have not yet undergone peer review.",
+    "engine": "arxiv",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-en"
+  },
+  {
+    "id": "sem-v1-hearing_aids-en-pubmed",
+    "topic_group": "hearing_aids",
+    "language": "en",
+    "q": "Locate patient treatment trial reports evaluating hearing aids.",
+    "engine": "pubmed",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-en"
+  },
+  {
+    "id": "sem-v1-hearing_aids-en-code",
+    "topic_group": "hearing_aids",
+    "language": "en",
+    "q": "Look up GitHub repositories and issue tickets for open-source hearing aids software.",
+    "engine": "code",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-en"
+  },
+  {
+    "id": "sem-v1-hearing_aids-en-scholar",
+    "topic_group": "hearing_aids",
+    "language": "en",
+    "q": "Look up the most frequently cited scholarly publications concerning hearing aids.",
+    "engine": "scholar",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-en"
+  },
+  {
+    "id": "sem-v1-hearing_aids-en-news_wiki",
+    "topic_group": "hearing_aids",
+    "language": "en",
+    "q": "Retrieve a reliable encyclopedia entry giving an overview of hearing aids.",
+    "engine": "news_wiki",
+    "query_terms": [
+      "hearing",
+      "aids"
+    ],
+    "contrast_group": "hearing_aids-en"
+  },
+  {
+    "id": "sem-v1-urban_cycling-fa-general_web",
+    "topic_group": "urban_cycling",
+    "language": "fa",
+    "q": "برای دوچرخه‌سواری شهری فقط سایت متعلق به شهرداری یا نهاد رسمی می‌خواهم؛ نشانی را جستجو کن.",
+    "engine": "general_web",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-fa"
+  },
+  {
+    "id": "sem-v1-urban_cycling-fa-arxiv",
+    "topic_group": "urban_cycling",
+    "language": "fa",
+    "q": "آیا دست‌نوشته پژوهشی تازه‌ای درباره دوچرخه‌سواری شهری پیش از داوری منتشر شده؟ آن‌ها را جستجو کن.",
+    "engine": "arxiv",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-fa"
+  },
+  {
+    "id": "sem-v1-urban_cycling-fa-pubmed",
+    "topic_group": "urban_cycling",
+    "language": "fa",
+    "q": "اثر دوچرخه‌سواری شهری بر سلامت قلب را در مطالعه مداخله‌ای انسانی بررسی می‌کنم؛ کارآزمایی‌های بالینی را بیاب.",
+    "engine": "pubmed",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-fa"
+  },
+  {
+    "id": "sem-v1-urban_cycling-fa-code",
+    "topic_group": "urban_cycling",
+    "language": "fa",
+    "q": "ابزار نرم‌افزاری تحلیل دوچرخه‌سواری شهری لازم دارم؛ مخزن متن‌باز و گزارش باگ‌هایش را پیدا کن.",
+    "engine": "code",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-fa"
+  },
+  {
+    "id": "sem-v1-urban_cycling-fa-scholar",
+    "topic_group": "urban_cycling",
+    "language": "fa",
+    "q": "درباره دوچرخه‌سواری شهری مرور ادبیات می‌نویسم؛ مقالات را همراه اطلاعات استناد دانشگاهی جستجو کن.",
+    "engine": "scholar",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-fa"
+  },
+  {
+    "id": "sem-v1-urban_cycling-fa-news_wiki",
+    "topic_group": "urban_cycling",
+    "language": "fa",
+    "q": "تعریف و پیشینه دوچرخه‌سواری شهری را از یک دانشنامه می‌خواهم؛ صفحه آن را پیدا کن.",
+    "engine": "news_wiki",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-fa"
+  },
+  {
+    "id": "sem-v1-urban_cycling-en-general_web",
+    "topic_group": "urban_cycling",
+    "language": "en",
+    "q": "For urban cycling, look up a website owned by a municipality or official authority.",
+    "engine": "general_web",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-en"
+  },
+  {
+    "id": "sem-v1-urban_cycling-en-arxiv",
+    "topic_group": "urban_cycling",
+    "language": "en",
+    "q": "Locate newly posted urban cycling manuscripts released prior to peer review.",
+    "engine": "arxiv",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-en"
+  },
+  {
+    "id": "sem-v1-urban_cycling-en-pubmed",
+    "topic_group": "urban_cycling",
+    "language": "en",
+    "q": "Retrieve clinical intervention trials on urban cycling and cardiovascular health in humans.",
+    "engine": "pubmed",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-en"
+  },
+  {
+    "id": "sem-v1-urban_cycling-en-code",
+    "topic_group": "urban_cycling",
+    "language": "en",
+    "q": "Locate open-source software repositories and bug reports for urban cycling analysis.",
+    "engine": "code",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-en"
+  },
+  {
+    "id": "sem-v1-urban_cycling-en-scholar",
+    "topic_group": "urban_cycling",
+    "language": "en",
+    "q": "Look up urban cycling papers with scholarly citation information for a literature review.",
+    "engine": "scholar",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-en"
+  },
+  {
+    "id": "sem-v1-urban_cycling-en-news_wiki",
+    "topic_group": "urban_cycling",
+    "language": "en",
+    "q": "Look up an encyclopedia page describing the definition and history of urban cycling.",
+    "engine": "news_wiki",
+    "query_terms": [
+      "urban",
+      "cycling"
+    ],
+    "contrast_group": "urban_cycling-en"
+  }
+]
