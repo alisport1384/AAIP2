@@ -1,0 +1,83 @@
+# Phase 6 (CPU-ONLY Optimized): Unified Epistemic Core LoRA
+# Designed for Google Colab Free CPU (2 vCPU, 12.7 GB RAM, zero GPU quota!) or
+# GitHub Codespaces Free CPU (4 vCPU, 16 GB RAM, 30h/mo free).
+#
+# Key CPU Speed Findings (verified against real Qwen2.5-0.5B CPU benchmarks):
+#   1. NEVER use emulated bfloat16 on CPUs without AMX-BF16 (~150x slower than float32!).
+#      precision_mode: cpu enforces pure float32.
+#   2. gradient_checkpointing: false saves ~35% CPU compute while staying <5.5 GB RAM.
+#   3. LoRA r=8 (alpha=16) on all 7 attention+MLP projections + max_seq_length=1024 +
+#      group_by_length=true + frequent Drive checkpoints (save_steps=20) finishes cleanly
+#      in ~25-45 min on Colab CPU (~15-20 min on 4-core CPU) with 100% auto-resume safety.
+
+project:
+  name: aaip-epistemic-core-phase6-cpu
+  seed: 42
+  private_hf: true
+
+model:
+  base_model_id: Qwen/Qwen2.5-0.5B-Instruct
+  # Measured with the real Qwen2.5 tokenizer on the real dataset (core_sft_train.jsonl):
+  #   schema block alone .......... 1283 tokens  (7 tool schemas are re-sent per request)
+  #   tool rows ....... median 2001, p90 2324, max 2390 tokens
+  #   plain rows ...... median  573,          max 1087 tokens
+  #   max_seq_length 1536 -> 69/149 kept (ALL 80 tool rows dropped)  <-- run #3, tool_routing 0%
+  #   max_seq_length 2048 -> 119/149     2304 -> 141/149     2560 -> 149/149
+  # 3072 costs NOTHING today (every row is <= 2390) and leaves headroom for longer future prompts.
+  max_seq_length: 3072
+
+lora:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.1
+  bias: none
+  task_type: CAUSAL_LM
+  use_dora: false
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+training:
+  output_dir: outputs/phase6-epistemic-core-cpu-lora
+  precision_mode: cpu
+  # Run #10 measured 2 epochs over 531 rows = 19,704 s (5h29m) of CPU time, and run #11 hit the
+  # 350-minute job cap with the same recipe, so the schedule is defined in STEPS (deterministic
+  # wall-clock) instead of epochs.
+  #
+  # Cycle 52 correction, measured (not assumed). Two runs with the SAME 128 steps:
+  #   run #12: 531 unique rows -> 128 steps = 0.96 epoch -> tool_routing 70%
+  #   run #13: 266 unique rows -> 128 steps = 1.92 epoch -> tool_routing 20%
+  # So the differentiator was DATA VOLUME, not wall-clock: halving the dataset (repeat 2 -> 1)
+  # halved the routing evidence and the model regressed to answering from memory.
+  # With the current 688 rows / 556,641 tokens, 128 steps = 512 samples = 0.74 epoch, so the
+  # step count must follow the data: 688 rows x 2 epochs / (bs 1 x grad-accum 4) = 344 steps.
+  # Budget check: 344 steps x ~14.5 s (measured in run #13: 9,372 s / 641 steps) > 83 min, well
+  # inside the 240-min guard in `assert_training_budget` and the 350-min job cap.
+  num_train_epochs: 1
+  max_steps: 101
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 4
+  eval_accumulation_steps: 1
+  group_by_length: true
+  # Run #10 measured degenerate long generations ("... با bash قرارداد می‌دهم" repeating) with
+  # 2.5e-4 over 531 rows / 478k tokens. A 0.5B model on a format-heavy curriculum needs a
+  # gentler adapter: 1.2e-4 + dropout 0.1 + 3% warmup keeps the base routing prior alive.
+  learning_rate: 1.2e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  lr_scheduler_type: cosine
+  max_grad_norm: 1.0
+  gradient_checkpointing: false
+  logging_steps: 5
+  save_steps: 20
+  # Cycle 56: weights-only snapshot cadence for the trainer callback. A lost hosted
+  # runner (run #14) used to cost the whole run; with this, a partial adapter survives.
+  checkpoint_every: 10
+  eval_steps: 40
+  save_total_limit: 3

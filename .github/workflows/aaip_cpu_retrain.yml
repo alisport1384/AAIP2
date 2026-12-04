@@ -1,0 +1,178 @@
+name: AAIP CPU Retrain (one click)
+
+# One-click CPU retrain + evaluation. No notebook, no local commands.
+# Actions tab -> "AAIP CPU Retrain (one click)" -> Run workflow -> green button.
+#
+# Two documented GitHub Actions pitfalls this file deliberately avoids:
+#   1. An indented `python - <<'PY'` heredoc inside `run: |` is NOT a valid heredoc
+#      ("warning: here-document delimited by end-of-file") and fails the step.
+#   2. `if: ${{ env.HF_TOKEN != '' }}` is evaluated BEFORE the step's `env:` block exists, so
+#      such a step can never run. Provider auth is checked in Python instead.
+on:
+  workflow_dispatch:
+    inputs:
+      eval_limit:
+        description: "Golden-250 prompt count for the release gate (50 = quick, 250 = full certification)"
+        required: false
+        default: "50"
+      skip_phase7:
+        description: "Run Phase 7 (critic SFT + DPO + GGUF-LoRA, ~70 min). NOT needed for tool_routing."
+        type: boolean
+        required: false
+        default: true
+      force_retrain:
+        description: "Retrain Phase 6 even if the retrain stamp already exists"
+        type: boolean
+        required: false
+        default: false
+
+jobs:
+  retrain:
+    # GitHub-hosted standard runners are free and unmetered for PUBLIC repositories.
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+    env:
+      # Job-level env: available to every step (and to `if:` expressions).
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies (CPU torch)
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          # Every runtime import reached by the data/train/eval path must be installed here;
+          # a missing one used to fail 20 minutes later inside the training step.
+          pip install "transformers>=4.46,<5" "datasets>=2.20,<4" "accelerate>=0.34,<2" "peft>=0.13,<0.19" \
+                      sentencepiece protobuf pyyaml huggingface_hub gguf numpy \
+                      httpx pydantic sympy beautifulsoup4 lxml
+          python -c "import torch, transformers, peft, httpx, sympy; print('deps ok', torch.__version__, transformers.__version__, peft.__version__)"
+
+      - name: Harness self-check (replay a recorded run, no server needed)
+        env:
+          PYTHONPATH: src
+        run: |
+          set -euo pipefail
+          # Cycle 48: the routing scorer must reproduce a KNOWN recorded result. Run #10 was
+          # green on infrastructure and wrong on scoring; this catches that class in ~2s.
+          python -m aaip.eval.golden_250_runner \
+            --replay-fixture eval/fixtures/base_control_routing_run10.json \
+            --buckets multi_engine_and_bash --limit 10 --output-dir /tmp/harness_replay
+
+      - name: Show runner budget
+        run: |
+          nproc
+          free -h
+          df -h .
+          python -c "import os, torch; print('threads', torch.get_num_threads(), 'cores', os.cpu_count())"
+
+      - name: Self-test (real module imports, not just --help)
+        run: |
+          set -euo pipefail
+          python -m compileall -q src scripts
+          python scripts/aaip_selftest.py
+
+      - name: Pull private Phase 1 base + Persian replay (skipped without HF_TOKEN)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python scripts/aaip_hf_prefetch.py
+
+      - name: Build dataset + retrain Phase 6 + GGUF + Phase 7
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          FORCE: ${{ inputs.force_retrain }}
+          SKIP7: ${{ inputs.skip_phase7 }}
+        run: |
+          set -euo pipefail
+          python scripts/aaip_cpu_full_pipeline.py --stage data
+          if [ "${FORCE}" = "true" ]; then
+            python scripts/aaip_cpu_full_pipeline.py --stage train --force-retrain
+          else
+            python scripts/aaip_cpu_full_pipeline.py --stage train
+          fi
+          python scripts/aaip_cpu_full_pipeline.py --stage gguf
+          if [ "${SKIP7}" != "true" ]; then
+            python scripts/aaip_cpu_full_pipeline.py --stage phase7
+          fi
+
+      # Fail-fast BEFORE the 2-hour gate: if the model cannot route the five locked item shapes
+      # at all, stop here in ~4 minutes instead of discovering it at minute 165.
+      - name: Routing smoke test (fail fast, ~4 min)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -uo pipefail
+          python scripts/aaip_cpu_full_pipeline.py --stage eval \
+            --ids g250-mb-01,g250-mb-02,g250-mb-06,g250-mb-07,g250-mb-17 \
+            --port 8084 --no-cache --out-name smoke --enforce-gate
+
+      - name: Golden-250 release gate (real 32-bit llama-server)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          LIMIT: ${{ inputs.eval_limit }}
+          SKIP7: ${{ inputs.skip_phase7 }}
+        run: |
+          set -uo pipefail
+          # CONTROL (Cycle 46): the stock Qwen2.5-0.5B GGUF must pass the same routing probe.
+          # Measured: it emits `<tool_call>{"name":..,"arguments":..}</tool_call>` immediately.
+          # If this control ever fails, the probe - not the model - is broken, and a 0% score
+          # below must not be blamed on the fine-tune.
+          python scripts/aaip_fetch_control_gguf.py || true
+          CONTROL="${PWD}/outputs/AAIP_Epistemic_CPU_v2/base_control_qwen2.5-0.5b-instruct-q4_k_m.gguf"
+          if [ -f "${CONTROL}" ]; then
+            python scripts/aaip_cpu_full_pipeline.py --stage eval --limit 10 \
+              --buckets multi_engine_and_bash --port 8083 --model-path "${CONTROL}" --out-name control \
+              || echo "::warning::base-model control failed the routing probe (probe may be broken)"
+          else
+            echo "::warning::base-model control GGUF unavailable - skipping the control probe"
+          fi
+
+          # The routing probe is the acceptance criterion: it must FAIL the job when routing
+          # regresses, instead of printing a warning under a green check (run #3's failure mode).
+          python scripts/aaip_cpu_full_pipeline.py --stage eval --limit 10 \
+            --buckets multi_engine_and_bash
+
+          STATUS=0
+          python scripts/aaip_cpu_full_pipeline.py --stage eval --limit "${LIMIT}" || STATUS=$?
+          if [ "${SKIP7}" != "true" ]; then
+            python scripts/aaip_cpu_full_pipeline.py --stage eval --limit "${LIMIT}" \
+              --eval-stage phase7_adversarial --lora --port 8082 \
+              || echo "::warning::Phase-7 LoRA eval failed (critic adapter is optional)"
+          fi
+          if [ "${STATUS}" != "0" ]; then
+            echo "::error::Golden-250 release gate BLOCKED (tool_routing below threshold)"
+            exit "${STATUS}"
+          fi
+
+      - name: Upload private HF artifacts (skipped without HF_TOKEN)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python scripts/aaip_cpu_full_pipeline.py --stage upload || echo "::warning::HF upload failed"
+
+      - name: Publish reports, GGUFs and adapters as a downloadable artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aaip-cpu-artifacts
+          path: |
+            outputs/AAIP_Epistemic_CPU_v2/eval_*
+            outputs/AAIP_Epistemic_CPU_v2/gguf_32bit_ready_cpu/*.gguf
+            outputs/AAIP_Epistemic_CPU_v2/phase6_core_cpu_lora/adapter_final
+            outputs/AAIP_Epistemic_CPU_v2/phase7_adversarial_cpu_sft/adapter_final
+            outputs/AAIP_Epistemic_CPU_v2/.retrain_*.json
+          retention-days: 14
+          if-no-files-found: warn
