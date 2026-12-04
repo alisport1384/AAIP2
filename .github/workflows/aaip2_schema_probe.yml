@@ -2,7 +2,7 @@ name: AAIP2 fixed-weight schema diagnostic CPU
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write # Required to read draft release assets; no uploads by this diagnostic.
 jobs:
   probe:
     runs-on: ubuntu-latest
