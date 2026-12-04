@@ -1,0 +1,24 @@
+name: AAIP2 replay data preflight no training
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      PYTHONPATH: src
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - run: PYTHONPATH=src pytest -q
+      - run: python scripts/aaip2_replay_preflight.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-preflight-aggregate
+          path: public_reports/
+          if-no-files-found: ignore
