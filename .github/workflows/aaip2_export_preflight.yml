@@ -1,0 +1,14 @@
+name: AAIP2 real GGUF converter and server preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify_export_stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - name: Exercise the pinned converter, quantizer and actual CPU llama-server
+        run: PYTHONPATH=src python scripts/aaip2_export_preflight.py
