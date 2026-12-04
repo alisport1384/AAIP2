@@ -22,17 +22,20 @@ def check(probe,message):
  return text.rstrip('.!؟').strip().lower() in probe['answers']
 def run_probe(work,variant,store,root,*,tools_probe=False):
  records=[];summary={'variant':variant,'not_release_evaluation':True,'probe_count':len(PROBES),'conditions':{}}
- conditions=['no_tools','minimal_english'] if tools_probe else ['reference','short_system','no_suffix','english_user']
+ conditions=['minimal_persian','minimal_persian_system','minimal_english_persian_reply'] if tools_probe else ['reference','short_system','no_suffix','english_user']
  for condition in conditions:
   passed=direct=routing=0
   for probe in PROBES:
    system=EPISTEMIC_CORE_SYSTEM_PROMPT if condition!='short_system' else 'تو یک دستیار دقیق هستی. پاسخ را کوتاه و به زبان فارسی بنویس و در صورت نیاز از ابزار مناسب استفاده کن.'
-   if condition=='minimal_english' and 'engine' in probe:continue
-   if condition=='minimal_english':system='You are a helpful assistant.'
-   text=probe['en' if condition in ('english_user','minimal_english') else 'fa']
-   if condition not in ('no_suffix','minimal_english'):text+='\n\n'+EVAL_TURN_SUFFIX
+   if condition.startswith('minimal_') and 'engine' in probe:continue
+   if condition.startswith('minimal_'):
+    system='You are a helpful assistant.'
+    if condition=='minimal_persian_system':system='تو یک دستیار مفید هستی.'
+    if condition=='minimal_english_persian_reply':system+=' Respond in Persian.'
+   text=probe['en' if condition in ('english_user','minimal_english','minimal_persian_system','minimal_english_persian_reply') else 'fa']
+   if condition!='no_suffix' and not condition.startswith('minimal_'):text+='\n\n'+EVAL_TURN_SUFFIX
    payload={'model':'probe','messages':[{'role':'system','content':system},{'role':'user','content':text}], 'tools':get_compact_tool_schemas(include_ask_user=False),'tool_choice':'auto','parallel_tool_calls':False,'temperature':0,'max_tokens':256,'repeat_penalty':1.08,'repeat_last_n':256,'cache_prompt':True}
-   if condition in ('no_tools','minimal_english'):
+   if condition=='no_tools' or condition.startswith('minimal_'):
     for key in ['tools','tool_choice','parallel_tool_calls']:payload.pop(key,None)
    req=urllib.request.Request('http://127.0.0.1:8097/v1/chat/completions',data=json.dumps(payload,ensure_ascii=False).encode(),headers={'Content-Type':'application/json'})
    with urllib.request.urlopen(req,timeout=180) as r:response=json.load(r)
@@ -41,11 +44,11 @@ def run_probe(work,variant,store,root,*,tools_probe=False):
    if 'engine' in probe:routing+=ok
    else:direct+=ok
    records.append({'condition':condition,'probe':probe,'request':payload,'response':response,'passed':ok})
-  summary['conditions'][condition]={'passed':passed,'total':4 if condition=='minimal_english' else len(PROBES),'direct_passed':direct,'routing_passed':routing}
+  summary['conditions'][condition]={'passed':passed,'total':4 if condition.startswith('minimal_') else len(PROBES),'direct_passed':direct,'routing_passed':routing}
   print('PROBE_CONDITION',variant,condition,summary['conditions'][condition],flush=True)
  private=work/'probe-records';private.mkdir(exist_ok=True)
  (private/'raw.jsonl').write_text('\n'.join(json.dumps(r,ensure_ascii=False) for r in records)+'\n')
  (private/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
- store.upload_directory(private,'prompt-probe-'+variant+('-tools-control' if tools_probe else '')+'.tar')
+ store.upload_directory(private,'prompt-probe-'+variant+('-language-control' if tools_probe else '')+'.tar')
  public=root/'public_reports';public.mkdir(exist_ok=True);(public/('prompt-probe-'+variant+'.json')).write_text(json.dumps(summary,indent=2))
  print('PROMPT_PROBE_COMPLETE',json.dumps(summary),flush=True)
