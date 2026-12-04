@@ -1,6 +1,11 @@
 name: AAIP2 fixed-weight schema diagnostic CPU
 on:
   workflow_dispatch:
+    inputs:
+      probe_mode:
+        type: choice
+        options: [schema_budget, explicit_pairs]
+        default: schema_budget
 permissions:
   contents: write # Required to read draft release assets; no uploads by this diagnostic.
 jobs:
@@ -8,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
+      PROBE_MODE: ${{ inputs.probe_mode }}
       GITHUB_TOKEN: ${{ github.token }}
       PYTHONPATH: src
       PYTHONUNBUFFERED: '1'
