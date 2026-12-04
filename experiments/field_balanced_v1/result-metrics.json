@@ -1,0 +1,144 @@
+{
+  "experiment": "field-balanced-v1",
+  "pilot_gate_passed": false,
+  "release_approved": false,
+  "steps": 24,
+  "train_seconds": 689.8199283580001,
+  "preflight": {
+    "rows": 48,
+    "max_input_tokens": 1546,
+    "max_length": 1600,
+    "supervised_by_role": {
+      "new": 696,
+      "replay": 4675
+    },
+    "rows_dropped": 0,
+    "objective": "equal example pair, 0.5 each",
+    "new_objective": "0.5 engine mean CE + 0.25 query mean CE + 0.25 remaining assistant mean CE; full vocabulary",
+    "prior_training_rows_identical": true
+  },
+  "gate": "control strict >= max(12,before), fa/en >=4 each, >=1 full six-engine contrast group, no dev fa/en/routing decline; pilot only",
+  "gate_addition": "train engine correct >=20/24 and train strict >=12/24; inherited semantic control/dev gate unchanged",
+  "only_training_recipe_change": "new-branch loss partition; data/order/seed/base/lr/steps/LoRA/replay identical to semantic-v1",
+  "run_id": 47414296049,
+  "draft_release_id": 469652511,
+  "training_commit": "7d8b706",
+  "tests_passed": 223,
+  "posthoc": {
+    "control_before": {
+      "strict": 2,
+      "engine": 5,
+      "cap": 0,
+      "web_valid": 23,
+      "engine_distribution": {
+        "scholar": 18,
+        "general_web": 5
+      }
+    },
+    "control_after": {
+      "strict": 2,
+      "engine": 5,
+      "cap": 0,
+      "web_valid": 23,
+      "engine_distribution": {
+        "scholar": 21,
+        "general_web": 2
+      }
+    },
+    "train_after": {
+      "strict": 2,
+      "engine": 5,
+      "cap": 0,
+      "web_valid": 24,
+      "engine_distribution": {
+        "scholar": 18,
+        "general_web": 6
+      }
+    },
+    "field_before_train_tf": {
+      "assistant_mean_nll": 0.8613735800622113,
+      "engine_mean_nll": 1.5443192944570303,
+      "query_mean_nll": 3.249107970499608,
+      "non_engine_mean_nll": 0.8241268481851205,
+      "first_engine_token_margin": -1.8779060045878093,
+      "first_token_correct": 4
+    },
+    "field_after_train_tf": {
+      "assistant_mean_nll": 0.6235483937101574,
+      "engine_mean_nll": 1.1515117806588426,
+      "query_mean_nll": 2.5407823184674876,
+      "non_engine_mean_nll": 0.592018364314824,
+      "first_engine_token_margin": -0.9758249918619791,
+      "first_token_correct": 4
+    },
+    "control_outputs_changed_vs_prior_standard_loss": 23,
+    "train_outputs_changed_vs_prior_standard_loss": 23,
+    "assets": [
+      {
+        "name": "semantic-adapter.tar",
+        "size": 18083840
+      },
+      {
+        "name": "semantic-adapter.tar.sha256",
+        "size": 65
+      },
+      {
+        "name": "semantic-before.tar",
+        "size": 225280
+      },
+      {
+        "name": "semantic-before.tar.sha256",
+        "size": 65
+      },
+      {
+        "name": "semantic-evidence.tar",
+        "size": 532480
+      },
+      {
+        "name": "semantic-evidence.tar.sha256",
+        "size": 65
+      },
+      {
+        "name": "semantic-midpoint.tar",
+        "size": 6615040
+      },
+      {
+        "name": "semantic-midpoint.tar.sha256",
+        "size": 65
+      }
+    ],
+    "verified_adapter_and_evidence_sha256": true,
+    "artifact_and_draft_report_identical": true
+  },
+  "before": {
+    "control": {
+      "fa": 0,
+      "en": 2,
+      "routing": 2
+    },
+    "dev": {
+      "fa": 0,
+      "en": 6,
+      "routing": 3
+    }
+  },
+  "after": {
+    "control": {
+      "fa": 0,
+      "en": 2,
+      "routing": 2
+    },
+    "dev": {
+      "fa": 0,
+      "en": 6,
+      "routing": 3
+    }
+  },
+  "train_fit": {
+    "fa": 0,
+    "en": 2,
+    "routing": 2
+  },
+  "training_completed": true,
+  "failure_reason": "pre-registered quality and train-fit gates not met"
+}
