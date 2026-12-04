@@ -7,17 +7,22 @@ from aaip.eval.golden_250_runner import _generate_via_openai_endpoint,evaluate_g
 from aaip.eval.golden_eval_250 import load_golden_eval_250
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--native-continuation',action='store_true');ap.add_argument('--variant',choices=['source-f16','final-f16','final-q4'],required=True);a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('--native-continuation',action='store_true');ap.add_argument('--variant',choices=['source-f16','final-f16','final-q4','stock-f16'],required=True);a=ap.parse_args()
  tag=a.variant+('-native-continuation' if a.native_continuation else '');store=DraftStore();work=p.WORK/'diagnostics'/tag;work.mkdir(parents=True,exist_ok=True)
  store.restore_directory('llama-binaries.tar',p.LLAMA/'build');server=p.LLAMA/'build/bin/llama-server';server.chmod(0o755)
- if a.variant=='source-f16':
-  store.restore_directory('base-hf.tar',p.WORK)
+ if a.variant in ('source-f16','stock-f16'):
+  if a.variant=='source-f16':
+   store.restore_directory('base-hf.tar',p.WORK)
+   hf_path=p.BASE
+  else:
+   from huggingface_hub import snapshot_download
+   hf_path=Path(snapshot_download('Qwen/Qwen2.5-0.5B-Instruct',revision=p.MODEL_REVISION,allow_patterns=['*.json','*.safetensors','*.txt','*.model','*.jinja']))
   # Fetch the exact pinned converter and build dependencies through the shared setup.
   converter=work/'converter-source'
   p.run('git','clone','--filter=blob:none','https://github.com/ggml-org/llama.cpp.git',str(converter))
   p.run('git','-C',str(converter),'checkout',p.LLAMA_REVISION)
   model=work/'source-f16.gguf'
-  p.run(sys.executable,str(converter/'convert_hf_to_gguf.py'),str(p.BASE),'--outtype','f16','--outfile',str(model))
+  p.run(sys.executable,str(converter/'convert_hf_to_gguf.py'),str(hf_path),'--outtype','f16','--outfile',str(model))
  else:
   name='aaip2-core-0.5b-'+('f16' if a.variant=='final-f16' else 'Q4_K_M')+'.gguf'
   model=store.download(name,work/name)

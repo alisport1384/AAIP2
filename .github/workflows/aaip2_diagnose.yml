@@ -5,7 +5,7 @@ on:
       variant:
         type: choice
         default: all
-        options: [all, source-f16]
+        options: [all, source-f16, stock-f16]
       native_continuation:
         type: boolean
         default: false
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: ${{ fromJSON(inputs.variant == 'source-f16' && '["source-f16"]' || '["source-f16","final-f16","final-q4"]') }}
+        variant: ${{ fromJSON(inputs.variant == 'stock-f16' && '["stock-f16"]' || inputs.variant == 'source-f16' && '["source-f16"]' || '["source-f16","final-f16","final-q4"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
