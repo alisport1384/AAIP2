@@ -1,0 +1,25 @@
+name: AAIP2 fixed-weight schema diagnostic CPU
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      PYTHONPATH: src
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - run: PYTHONPATH=src pytest -q
+      - run: python scripts/aaip2_schema_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: schema-probe-evidence
+          path: public_reports/
