@@ -6,6 +6,9 @@ on:
         type: choice
         default: all
         options: [all, source-f16]
+      native_continuation:
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -27,7 +30,12 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/cpu-env
       - name: Matched diagnostic without training or gate changes
-        run: python scripts/aaip2_diagnose.py --variant '${{ matrix.variant }}'
+        env:
+          CONTINUATION: ${{ inputs.native_continuation }}
+        run: |
+          extra=()
+          if [ "$CONTINUATION" = 'true' ]; then extra+=(--native-continuation); fi
+          python scripts/aaip2_diagnose.py --variant '${{ matrix.variant }}' "${extra[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

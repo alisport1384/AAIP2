@@ -786,6 +786,7 @@ def _generate_via_openai_endpoint(
     max_new_tokens: int = EVAL_MAX_NEW_TOKENS,
     cache_path: str | Path | None = None,
     native_tools: bool = True,
+    native_continuation: bool = False,
 ) -> dict[str, dict[str, Any]]:
     endpoint = f"{base_url.rstrip('/')}/v1/chat/completions"
     # Qwen2.5's chat template renders proper `<tool_call>` blocks from OpenAI-style `tools=`
@@ -900,7 +901,35 @@ def _generate_via_openai_endpoint(
         # COMPLETE on the call. Forcing a second turn there produced the empty/garbled "final
         # answer" that made g250-mb-01 fail in run #10 even though a valid call was emitted.
         turn1_complete = str(msg1.get("_finish_reason") or "") in ("tool_calls", "function_call")
-        if t1_calls and turn1_complete:
+        if native_continuation and native_calls and turn1_complete and bucket != "multi_engine_and_bash":
+            # Diagnostic only: preserve native call history and honest unavailable results.
+            # Never invent web evidence or execute model-selected commands in this probe.
+            history = list(msgs)
+            traces = []
+            current = msg1
+            all_calls = list(native_calls)
+            for round_index in range(2):
+                calls_now = _normalize_native_tool_calls(current.get("tool_calls"))
+                if not calls_now:
+                    break
+                api_calls = []
+                for call_index, call in enumerate(calls_now):
+                    api_calls.append({"id": f"diagnostic_{round_index}_{call_index}", "type": "function",
+                        "function": {"name": call["name"], "arguments": json.dumps(call["arguments"], ensure_ascii=False)}})
+                history.append({"role": "assistant", "content": current.get("content") or "", "tool_calls": api_calls})
+                for call in api_calls:
+                    history.append({"role": "tool", "tool_call_id": call["id"], "name": call["function"]["name"],
+                        "content": json.dumps({"status": "unavailable", "reason": "offline_diagnostic_no_tool_execution", "results": []})})
+                current = _call_chat(history)
+                traces.append(current)
+                all_calls.extend(_normalize_native_tool_calls(current.get("tool_calls")))
+                if str(current.get("_finish_reason") or "") not in ("tool_calls", "function_call"):
+                    break
+            preds[it["id"]] = {"output": current.get("content") or "", "turn1_output": out1,
+                "tool_calls": all_calls, "finish_reason": current.get("_finish_reason"),
+                "completion_tokens": current.get("_completion_tokens"), "continuation_trace": traces,
+                "diagnostic_offline_unavailable": True}
+        elif t1_calls and turn1_complete:
             finish_reason = msg1.get("_finish_reason")
             preds[it["id"]] = {
                 "output": out1,
