@@ -1,0 +1,116 @@
+{
+  "pilot_gate_passed": false,
+  "release_approved": false,
+  "steps": 24,
+  "train_seconds": 673.819211772,
+  "preflight": {
+    "rows": 48,
+    "max_input_tokens": 1546,
+    "max_length": 1600,
+    "supervised_by_role": {
+      "new": 696,
+      "replay": 4675
+    },
+    "rows_dropped": 0,
+    "objective": "equal example pair, 0.5 each"
+  },
+  "base_release": "468938755",
+  "gate": "control strict >= max(12,before), fa/en >=4 each, >=1 full six-engine contrast group, no dev fa/en/routing decline; pilot only",
+  "recipe": "CPU fp32 qv LoRA r8 alpha16 lr1e-4 dropout0 seed42 linear warmup2 clip1 wd.01; 24 steps of new+replay equal-example losses",
+  "limitations": "synthetic authored controls, limited topics; no independent human label review; scorer not semantic search-quality judgment; not a pure data-only causal ablation",
+  "run_id": 47400723606,
+  "draft_release_id": 469571396,
+  "training_commit": "73717b1",
+  "tests_passed": 216,
+  "before": {
+    "control": {
+      "fa": 0,
+      "en": 2,
+      "routing": 2
+    },
+    "dev": {
+      "fa": 0,
+      "en": 6,
+      "routing": 3
+    }
+  },
+  "after": {
+    "control": {
+      "fa": 0,
+      "en": 2,
+      "routing": 2
+    },
+    "dev": {
+      "fa": 0,
+      "en": 6,
+      "routing": 3
+    }
+  },
+  "posthoc": {
+    "before": {
+      "strict_pass": 2,
+      "engine_correct": 5,
+      "valid_web_call": 23,
+      "cap_hit": 0,
+      "query_terms_preserved": 9,
+      "engine_distribution": {
+        "scholar": 18,
+        "general_web": 5
+      }
+    },
+    "after": {
+      "strict_pass": 2,
+      "engine_correct": 5,
+      "valid_web_call": 23,
+      "cap_hit": 0,
+      "query_terms_preserved": 12,
+      "engine_distribution": {
+        "scholar": 22,
+        "general_web": 1
+      }
+    },
+    "changed_control_outputs": 23,
+    "changed_control_passes": 0,
+    "assets": [
+      {
+        "name": "semantic-adapter.tar",
+        "size": 18083840
+      },
+      {
+        "name": "semantic-adapter.tar.sha256",
+        "size": 65
+      },
+      {
+        "name": "semantic-before.tar",
+        "size": 194560
+      },
+      {
+        "name": "semantic-before.tar.sha256",
+        "size": 65
+      },
+      {
+        "name": "semantic-evidence.tar",
+        "size": 337920
+      },
+      {
+        "name": "semantic-evidence.tar.sha256",
+        "size": 65
+      },
+      {
+        "name": "semantic-midpoint.tar",
+        "size": 6615040
+      },
+      {
+        "name": "semantic-midpoint.tar.sha256",
+        "size": 65
+      }
+    ],
+    "lora_B_audit": {
+      "tensors": 48,
+      "all_finite": true,
+      "all_nonzero": true,
+      "rms_min": 0.0005170376673542674,
+      "rms_max": 0.000795019771270647
+    }
+  }
+}
