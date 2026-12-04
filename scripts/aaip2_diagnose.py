@@ -13,9 +13,11 @@ def main():
  if a.variant=='source-f16':
   store.restore_directory('base-hf.tar',p.WORK)
   # Fetch the exact pinned converter and build dependencies through the shared setup.
-  p.build_llama()
+  converter=work/'converter-source'
+  p.run('git','clone','--filter=blob:none','https://github.com/ggml-org/llama.cpp.git',str(converter))
+  p.run('git','-C',str(converter),'checkout',p.LLAMA_REVISION)
   model=work/'source-f16.gguf'
-  p.run(sys.executable,str(p.LLAMA/'convert_hf_to_gguf.py'),str(p.BASE),'--outtype','f16','--outfile',str(model))
+  p.run(sys.executable,str(converter/'convert_hf_to_gguf.py'),str(p.BASE),'--outtype','f16','--outfile',str(model))
  else:
   name='aaip2-core-0.5b-'+('f16' if a.variant=='final-f16' else 'Q4_K_M')+'.gguf'
   model=store.download(name,work/name)

@@ -1,6 +1,11 @@
 name: AAIP2 matched source FP16 Q4 diagnosis
 on:
   workflow_dispatch:
+    inputs:
+      variant:
+        type: choice
+        default: all
+        options: [all, source-f16]
 permissions:
   contents: write
 jobs:
@@ -8,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [source-f16, final-f16, final-q4]
+        variant: ${{ fromJSON(inputs.variant == 'source-f16' && '["source-f16"]' || '["source-f16","final-f16","final-q4"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
