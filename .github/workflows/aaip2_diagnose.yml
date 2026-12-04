@@ -5,7 +5,10 @@ on:
       variant:
         type: choice
         default: all
-        options: [all, source-f16, stock-f16]
+        options: [all, source-f16, stock-f16, ablation-controls]
+      ablation:
+        type: boolean
+        default: false
       native_continuation:
         type: boolean
         default: false
@@ -16,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: ${{ fromJSON(inputs.variant == 'stock-f16' && '["stock-f16"]' || inputs.variant == 'source-f16' && '["source-f16"]' || '["source-f16","final-f16","final-q4"]') }}
+        variant: ${{ fromJSON(inputs.variant == 'ablation-controls' && '["final-f16","stock-f16"]' || inputs.variant == 'stock-f16' && '["stock-f16"]' || inputs.variant == 'source-f16' && '["source-f16"]' || '["source-f16","final-f16","final-q4"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
@@ -32,8 +35,10 @@ jobs:
       - name: Matched diagnostic without training or gate changes
         env:
           CONTINUATION: ${{ inputs.native_continuation }}
+          ABLATION: ${{ inputs.ablation }}
         run: |
           extra=()
+          if [ "$ABLATION" = 'true' ]; then extra+=(--ablation); fi
           if [ "$CONTINUATION" = 'true' ]; then extra+=(--native-continuation); fi
           python scripts/aaip2_diagnose.py --variant '${{ matrix.variant }}' "${extra[@]}"
       - uses: actions/upload-artifact@v4
