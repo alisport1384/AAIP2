@@ -1,0 +1,26 @@
+name: AAIP2 fixed-weight train-fit and engine-field CPU audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: write # Draft release asset reads require push visibility; script does not write releases.
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      PYTHONPATH: src
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - run: PYTHONPATH=src pytest -q
+      - name: Frozen model fit audit - no training
+        run: python scripts/aaip2_fit_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fit-probe-evidence
+          path: public_reports/
