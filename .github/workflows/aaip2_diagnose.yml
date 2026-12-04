@@ -6,6 +6,9 @@ on:
         type: choice
         default: all
         options: [all, source-f16, stock-f16, ablation-controls]
+      tools_probe:
+        type: boolean
+        default: false
       ablation:
         type: boolean
         default: false
@@ -36,8 +39,10 @@ jobs:
         env:
           CONTINUATION: ${{ inputs.native_continuation }}
           ABLATION: ${{ inputs.ablation }}
+          TOOLS_PROBE: ${{ inputs.tools_probe }}
         run: |
           extra=()
+          if [ "$TOOLS_PROBE" = 'true' ]; then extra+=(--tools-probe); fi
           if [ "$ABLATION" = 'true' ]; then extra+=(--ablation); fi
           if [ "$CONTINUATION" = 'true' ]; then extra+=(--native-continuation); fi
           python scripts/aaip2_diagnose.py --variant '${{ matrix.variant }}' "${extra[@]}"

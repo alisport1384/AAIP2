@@ -7,7 +7,7 @@ from aaip.eval.golden_250_runner import _generate_via_openai_endpoint,evaluate_g
 from aaip.eval.golden_eval_250 import load_golden_eval_250
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--ablation',action='store_true');ap.add_argument('--native-continuation',action='store_true');ap.add_argument('--variant',choices=['source-f16','final-f16','final-q4','stock-f16'],required=True);a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('--tools-probe',action='store_true');ap.add_argument('--ablation',action='store_true');ap.add_argument('--native-continuation',action='store_true');ap.add_argument('--variant',choices=['source-f16','final-f16','final-q4','stock-f16'],required=True);a=ap.parse_args()
  tag=a.variant+('-native-continuation' if a.native_continuation else '');store=DraftStore();work=p.WORK/'diagnostics'/tag;work.mkdir(parents=True,exist_ok=True)
  store.restore_directory('llama-binaries.tar',p.LLAMA/'build');server=p.LLAMA/'build/bin/llama-server';server.chmod(0o755)
  if a.variant in ('source-f16','stock-f16'):
@@ -38,7 +38,7 @@ def main():
   else:raise TimeoutError('server health')
   if a.ablation:
    from aaip2_prompt_probe import run_probe
-   run_probe(work,a.variant,store,p.ROOT)
+   run_probe(work,a.variant,store,p.ROOT,tools_probe=a.tools_probe)
    return
   allitems=load_golden_eval_250();counts={};items=[]
   for it in allitems:
