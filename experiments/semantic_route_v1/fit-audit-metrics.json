@@ -1,0 +1,124 @@
+{
+  "provenance": {
+    "diagnostic_only": true,
+    "release_approved": false,
+    "training_steps": 0,
+    "base_release": "468938755",
+    "adapter_release": "469571396",
+    "previous_report_sha256": "dbd03f04e407f48aeaaa14d7166f28ee2920037b335253ae6d54d18de216aac7",
+    "caveat": "First-token margin ranks six distinct first tokens, not full multi-token engine probabilities. TF conditions on correct query/prefix; not deployment accuracy. Controls already observed; no new holdout claim."
+  },
+  "summary": {
+    "base": {
+      "train_free": {
+        "counts": {
+          "fa": 0,
+          "en": 1,
+          "routing": 1
+        },
+        "engine_correct": 4,
+        "cap_hits": 0,
+        "full_groups": 0
+      },
+      "control_free_previous": {
+        "counts": {
+          "fa": 0,
+          "en": 2,
+          "routing": 2
+        },
+        "engine_correct": 5
+      },
+      "train_tf": {
+        "assistant_mean_nll": 0.8613735800622113,
+        "engine_mean_nll": 1.5443192944570303,
+        "query_mean_nll": 3.249107970499608,
+        "non_engine_mean_nll": 0.8241268481851205,
+        "engine_token_fraction": 0.0685960591133005,
+        "first_engine_token_margin": -1.8779060045878093,
+        "first_engine_token_correct": 4,
+        "engine_weighted_contribution_to_assistant_nll": 0.09312292205213303,
+        "non_engine_weighted_contribution_to_assistant_nll": 0.7682506580100783,
+        "first_token_choice_distribution": {
+          "general_web": 14,
+          "scholar": 10
+        }
+      },
+      "control_tf": {
+        "assistant_mean_nll": 0.7813283237442108,
+        "engine_mean_nll": 1.5132653979639044,
+        "query_mean_nll": 2.278629314946657,
+        "non_engine_mean_nll": 0.7405384395088022,
+        "engine_token_fraction": 0.06745833112629553,
+        "first_engine_token_margin": -1.7217806180318196,
+        "first_engine_token_correct": 4,
+        "engine_weighted_contribution_to_assistant_nll": 0.09029696687647794,
+        "non_engine_weighted_contribution_to_assistant_nll": 0.6910313568677329,
+        "first_token_choice_distribution": {
+          "scholar": 21,
+          "general_web": 3
+        }
+      }
+    },
+    "adapter": {
+      "train_free": {
+        "counts": {
+          "fa": 0,
+          "en": 2,
+          "routing": 2
+        },
+        "engine_correct": 5,
+        "cap_hits": 0,
+        "full_groups": 0
+      },
+      "control_free_previous": {
+        "counts": {
+          "fa": 0,
+          "en": 2,
+          "routing": 2
+        },
+        "engine_correct": 5
+      },
+      "train_tf": {
+        "assistant_mean_nll": 0.3828691086768405,
+        "engine_mean_nll": 1.2886240448825548,
+        "query_mean_nll": 2.625966105532522,
+        "non_engine_mean_nll": 0.3251218721044942,
+        "engine_token_fraction": 0.0685960591133005,
+        "first_engine_token_margin": -1.3507296244303386,
+        "first_engine_token_correct": 4,
+        "engine_weighted_contribution_to_assistant_nll": 0.07969226529522451,
+        "non_engine_weighted_contribution_to_assistant_nll": 0.30317684338161593,
+        "first_token_choice_distribution": {
+          "general_web": 9,
+          "scholar": 15
+        }
+      },
+      "control_tf": {
+        "assistant_mean_nll": 0.39278558152537746,
+        "engine_mean_nll": 1.2946451010854314,
+        "query_mean_nll": 2.2662055355103803,
+        "non_engine_mean_nll": 0.33538272720388373,
+        "engine_token_fraction": 0.06745833112629553,
+        "first_engine_token_margin": -1.4004133542378743,
+        "first_engine_token_correct": 5,
+        "engine_weighted_contribution_to_assistant_nll": 0.07985317746351088,
+        "non_engine_weighted_contribution_to_assistant_nll": 0.31293240406186656,
+        "first_token_choice_distribution": {
+          "scholar": 22,
+          "general_web": 2
+        }
+      }
+    }
+  },
+  "train_nll_drop_decomposition": {
+    "total_drop": 0.47850447138537083,
+    "engine_contribution_drop": 0.013430656756908521,
+    "engine_fraction_of_drop": 0.028067985902041733,
+    "non_engine_fraction_of_drop": 0.9719320140979583,
+    "note": "Exact within this equal-example decomposition; non-engine includes query and syntax; not all non-engine is boilerplate."
+  },
+  "run_id": 47410198402,
+  "audit_commit": "2746ad7",
+  "tests_passed": 219,
+  "workflow_success_is_quality_approval": false
+}
