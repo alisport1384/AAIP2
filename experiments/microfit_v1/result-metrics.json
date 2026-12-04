@@ -1,0 +1,240 @@
+{
+  "run_id": 47422327356,
+  "training_commit": "85c54fa",
+  "draft_release_id": 469699495,
+  "tests_passed": 225,
+  "steps": 48,
+  "train_and_tf_snapshot_seconds": 1530.048396335,
+  "gates": {
+    "conditional_fit_passed": true,
+    "free_fit_passed": false,
+    "sanity_passed": false,
+    "release_approved": false
+  },
+  "snapshots": [
+    {
+      "step": 0,
+      "engine_nll": 1.473262986088634,
+      "query_nll": 0.16576578672781275,
+      "non_engine_nll": 0.5034382857273785,
+      "first_token_correct": 1,
+      "first_token_margin": -1.7956374486287434
+    },
+    {
+      "step": 8,
+      "engine_nll": 0.022691274383558065,
+      "query_nll": 0.3846289027230038,
+      "non_engine_nll": 0.7127368430229906,
+      "first_token_correct": 6,
+      "first_token_margin": 4.973195393880208
+    },
+    {
+      "step": 16,
+      "engine_nll": 0.0008906190448922442,
+      "query_nll": 0.689819183278208,
+      "non_engine_nll": 1.5683347597757167,
+      "first_token_correct": 6,
+      "first_token_margin": 11.278433958689371
+    },
+    {
+      "step": 24,
+      "engine_nll": 0.00030351533415442746,
+      "query_nll": 2.8046778003820996,
+      "non_engine_nll": 2.568726517102072,
+      "first_token_correct": 6,
+      "first_token_margin": 11.71413548787435
+    },
+    {
+      "step": 32,
+      "engine_nll": 0.00011648737270459403,
+      "query_nll": 3.686995828844374,
+      "non_engine_nll": 2.8116645592767533,
+      "first_token_correct": 6,
+      "first_token_margin": 13.844730059305826
+    },
+    {
+      "step": 40,
+      "engine_nll": 6.932019641681109e-05,
+      "query_nll": 3.8764521265402436,
+      "non_engine_nll": 2.874657831363558,
+      "first_token_correct": 6,
+      "first_token_margin": 15.626267751057943
+    },
+    {
+      "step": 48,
+      "engine_nll": 4.965881849885692e-05,
+      "query_nll": 3.8784286864975,
+      "non_engine_nll": 2.870579377829243,
+      "first_token_correct": 6,
+      "first_token_margin": 16.419941584269207
+    }
+  ],
+  "before_free": {
+    "strict": 0,
+    "engine_correct": 0,
+    "valid_web_calls": 6,
+    "cap_hits": 0
+  },
+  "after_free": {
+    "strict": 0,
+    "engine_correct": 0,
+    "valid_web_calls": 0,
+    "cap_hits": 2
+  },
+  "gradient_audit": {
+    "steps_logged": 48,
+    "all_grad_and_update_values_finite": true,
+    "all_steps_nonzero_update": true,
+    "first_step": {
+      "step": 1,
+      "per_example_engine_nll_before_step": [
+        0.5271698236465454,
+        1.412294626235962,
+        1.731018304824829,
+        3.5292112827301025,
+        0.34757527709007263,
+        1.2923082113265991
+      ],
+      "batch_engine_nll_before_step": 1.4732629209756851,
+      "global_grad_norm_before_clip": 7.212218761444092,
+      "groups": {
+        "lora_A": {
+          "grad_norm_before_clip": 0.0,
+          "nonzero_grad_tensors": 0,
+          "tensors": 48,
+          "update_norm": 0.0,
+          "weight_norm_before": 11.30846964892334,
+          "update_weight_ratio": 0.0,
+          "delta_from_init_norm": 0.0
+        },
+        "lora_B": {
+          "grad_norm_before_clip": 7.212218811671585,
+          "nonzero_grad_tensors": 48,
+          "tensors": 48,
+          "update_norm": 0.4423443330455401,
+          "weight_norm_before": 0.0,
+          "update_weight_ratio": null,
+          "delta_from_init_norm": 0.4423443330455401
+        }
+      }
+    },
+    "last_step": {
+      "step": 48,
+      "per_example_engine_nll_before_step": [
+        7.17014045221731e-05,
+        2.9801733035128564e-05,
+        7.050952990539372e-05,
+        1.2636104656849056e-05,
+        5.7635465054772794e-05,
+        6.659543578280136e-05
+      ],
+      "batch_engine_nll_before_step": 5.14799454928531e-05,
+      "global_grad_norm_before_clip": 0.0010418248130008578,
+      "groups": {
+        "lora_A": {
+          "grad_norm_before_clip": 0.00031432955554871594,
+          "nonzero_grad_tensors": 48,
+          "tensors": 48,
+          "update_norm": 0.008342828289986785,
+          "weight_norm_before": 12.053462502702176,
+          "update_weight_ratio": 0.0006921520092767093,
+          "delta_from_init_norm": 3.994327668198562
+        },
+        "lora_B": {
+          "grad_norm_before_clip": 0.0009932753284412142,
+          "nonzero_grad_tensors": 48,
+          "tensors": 48,
+          "update_norm": 0.009482666549540221,
+          "weight_norm_before": 3.291783950467439,
+          "update_weight_ratio": 0.002880707449890102,
+          "delta_from_init_norm": 3.296074763819988
+        }
+      }
+    },
+    "A_nonzero_gradient_steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ]
+  },
+  "assets": [
+    {
+      "name": "microfit-adapter.tar",
+      "size": 2191360
+    },
+    {
+      "name": "microfit-adapter.tar.sha256",
+      "size": 65
+    },
+    {
+      "name": "microfit-before.tar",
+      "size": 40960
+    },
+    {
+      "name": "microfit-before.tar.sha256",
+      "size": 65
+    },
+    {
+      "name": "microfit-evidence.tar",
+      "size": 276480
+    },
+    {
+      "name": "microfit-evidence.tar.sha256",
+      "size": 65
+    },
+    {
+      "name": "microfit-midpoint.tar",
+      "size": 6604800
+    },
+    {
+      "name": "microfit-midpoint.tar.sha256",
+      "size": 65
+    }
+  ],
+  "verified_asset_sizes_and_sha256": true,
+  "draft_artifact_report_identical": true
+}
