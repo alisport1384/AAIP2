@@ -1,0 +1,60 @@
+name: AAIP2 reusable CPU stage
+on:
+  workflow_call:
+    inputs:
+      stage:
+        required: true
+        type: string
+      release_id:
+        required: true
+        type: string
+      stop_after:
+        required: false
+        type: number
+        default: 110
+    secrets:
+      SOURCE_READ_TOKEN:
+        required: true
+jobs:
+  stage:
+    name: ${{ inputs.stage }} / stop ${{ inputs.stop_after }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: read
+    env:
+      AAIP2_RELEASE_ID: ${{ inputs.release_id }}
+      GITHUB_TOKEN: ${{ github.token }}
+      PYTHONPATH: src
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - name: Download preserved completed source model (read only)
+        if: inputs.stage == 'prepare'
+        uses: actions/download-artifact@v4
+        with:
+          repository: alisport1384/AAIP
+          run-id: 47283644993
+          name: aaip-cpu-artifacts
+          github-token: ${{ secrets.SOURCE_READ_TOKEN }}
+          path: source_artifact
+      - name: Execute verified CPU stage
+        env:
+          STAGE: ${{ inputs.stage }}
+          STOP: ${{ inputs.stop_after }}
+        run: |
+          set -euo pipefail
+          python scripts/aaip2_run.py "$STAGE" --stop-after "$STOP"
+      - name: Publish aggregate metrics only (never weights/checkpoints)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aaip2-${{ inputs.stage }}-${{ inputs.stop_after }}-reports
+          path: public_reports/
+          if-no-files-found: ignore
+          retention-days: 30

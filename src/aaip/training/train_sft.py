@@ -491,15 +491,23 @@ def run_training(
     trainer.add_callback(
         make_heartbeat_callback(model, Path(resolved_out), int(train_cfg.get("checkpoint_every", 10)))
     )
+    import os
+    if os.environ.get("AAIP2_STOP_AFTER_STEP") or os.environ.get("AAIP2_RELEASE_ID"):
+        from aaip.training.durable import make_durable_callback
+        trainer.add_callback(make_durable_callback())
     train_result = trainer.train(resume_from_checkpoint=resume_arg)
-    eval_metrics = trainer.evaluate() if val_feats else {}
+    completed = trainer.state.global_step >= trainer.state.max_steps
+    eval_metrics = trainer.evaluate() if val_feats and completed else {}
 
-    adapter_dir = Path(resolved_out) / "adapter_final"
+    adapter_dir = Path(resolved_out) / ("adapter_final" if completed else "adapter_partial")
     adapter_dir.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(str(adapter_dir))
     tokenizer.save_pretrained(str(adapter_dir))
 
     summary = {
+        "training_complete": completed,
+        "global_step": trainer.state.global_step,
+        "target_steps": trainer.state.max_steps,
         "base_model_id": base_model_id,
         "adapter_dir": str(adapter_dir),
         "precision_plan": plan.__dict__,

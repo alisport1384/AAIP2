@@ -117,8 +117,15 @@ def merged_is_valid(merged: Path) -> bool:
 
 
 def fingerprint(work: Path) -> str:
-    cfg = (REPO_ROOT / "configs" / "phase6_epistemic_core_cpu.yaml").read_text(encoding="utf-8")
-    return hashlib.sha256((BUILD_TAG + "|" + cfg).encode("utf-8")).hexdigest()[:10]
+    digest = hashlib.sha256(BUILD_TAG.encode())
+    for pattern in ("configs/*", "src/aaip/training/*.py", "src/aaip/data/*.py", "src/aaip/tools/contracts.py"):
+        for path in sorted(REPO_ROOT.glob(pattern)):
+            if path.is_file():
+                digest.update(str(path.relative_to(REPO_ROOT)).encode())
+                digest.update(path.read_bytes())
+    for path in sorted((work / "data_phase5_cpu").glob("*.jsonl")):
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:20]
 
 
 def training_stats(lora_dir: Path) -> dict:
@@ -271,7 +278,7 @@ def _normalize_base_tokenizer(base_dir: Path) -> None:
 def _promote_checkpoint_adapter(lora_dir: Path) -> bool:
     """If training died mid-run, keep whatever weights exist instead of losing the whole run."""
     safe = lora_dir / ".adapter_checkpoint"
-    final = lora_dir / "adapter_final"
+    final = lora_dir / "adapter_partial"
     if not (safe / "adapter_model.safetensors").exists():
         return False
     if (final / "adapter_model.safetensors").exists():
@@ -307,7 +314,7 @@ def stage_train(p: dict[str, Path], *, force: bool) -> None:
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     for key in ("core_lora", "core_merge_root"):
         d = p[key]
-        if d.exists():
+        if d.exists() and (force or key == "core_merge_root"):
             backup = p["work"] / f"{d.name}_backup_{ts}"
             d.rename(backup)
             log(f"🗄️ backed up {d.name} -> {backup.name}")
@@ -320,7 +327,7 @@ def stage_train(p: dict[str, Path], *, force: bool) -> None:
     # checkpoint is worse than no checkpoint: it skips the new rows. Only resume when the caller
     # explicitly asked for it.
     resume_arg = "auto" if os.environ.get("AAIP_RESUME") else "none"
-    base = p["phase1_base"] if (p["phase1_base"] / "config.json").exists() else "Qwen/Qwen2.5-0.5B-Instruct"
+    base = p["phase1_base"] if merged_is_valid(p["phase1_base"]) else "Qwen/Qwen2.5-0.5B-Instruct"
     log(f"🌱 base model: {base}")
     rc = run([
         sys.executable, "-m", "aaip.training.train_sft",
@@ -351,7 +358,7 @@ def stage_train(p: dict[str, Path], *, force: bool) -> None:
     stamp.write_text(
         json.dumps(
             {"build": BUILD_TAG, "fingerprint": fingerprint(p["work"]), "trained_at": ts,
-             "tool_schemas_advertised": True, "max_seq_length": 1536},
+             "tool_schemas_advertised": True, "max_seq_length": _read_yaml(REPO_ROOT / "configs/phase6_epistemic_core_cpu.yaml")["model"]["max_seq_length"]},
             ensure_ascii=False, indent=2,
         ),
         encoding="utf-8",
@@ -545,7 +552,7 @@ def _gguf_identity(path: Path) -> str:
 def stage_eval(p: dict[str, Path], *, limit: int, buckets: str, port: int, stage: str,
                use_lora: bool, model_override: Path | None = None, ids: str = "",
                no_cache: bool = False, enforce_gate: bool = True,
-               out_name: str = "") -> None:
+               out_name: str = "", gate_mode: str = "auto") -> None:
     log(f"\n=== [5/6] Golden-250 eval ({stage}, limit={limit}, lora={use_lora}) ===")
     q4 = Path(model_override) if model_override else p["gguf"] / "aaip-epistemic-core-0.5b-Q4_K_M.gguf"
     lora = p["gguf"] / "AAIP-Adversarial-DoRA-r8-f16.gguf"
@@ -572,7 +579,7 @@ def stage_eval(p: dict[str, Path], *, limit: int, buckets: str, port: int, stage
     # The eval cache MUST be model-identity aware: a LoRA run that reuses the base-run cache key
     # returns stale base-model verdicts (and vice versa). Fold the adapter identity in.
     eval_tag = _gguf_identity(q4) + ("+lora:" + _gguf_identity(lora) if use_lora else "+base")
-    server_log = p["work"] / f"llama_server_{stage}_{'lora' if use_lora else 'base'}.log"
+    server_log = p["work"] / f"llama_server_{stage}_{'lora' if use_lora else 'base'}_{out_name or 'main'}.log"
     log_fh = server_log.open("w", encoding="utf-8")
     log(f"📝 llama-server log: {server_log}")
     srv = subprocess.Popen(cmd, stdout=log_fh, stderr=subprocess.STDOUT)
@@ -586,6 +593,9 @@ def stage_eval(p: dict[str, Path], *, limit: int, buckets: str, port: int, stage
         if out_name:
             eval_dir_name = f"{eval_dir_name}_{out_name}"
         out_dir = p["work"] / eval_dir_name
+        report = out_dir / "golden_250_report.json"
+        if report.exists():
+            report.unlink()  # An old successful report must never conceal a crashed evaluator.
         rc = run([
             sys.executable, "-m", "aaip.eval.golden_250_runner",
             "--stage", stage,
@@ -594,7 +604,13 @@ def stage_eval(p: dict[str, Path], *, limit: int, buckets: str, port: int, stage
             "--cache-tag", eval_tag,
             "--output-dir", str(out_dir),
             *( ["--buckets", buckets] if buckets else [] ),
+            *( ["--ids", ids] if ids else [] ),
+            *( ["--no-cache"] if no_cache else [] ),
         ], check=False)
+        if rc != 0:
+            raise SystemExit(f"evaluation infrastructure failed: exit {rc}")
+        if not report.exists():
+            raise SystemExit("evaluation produced no fresh report")
         report = out_dir / "golden_250_report.json"
         if report.exists():
             rep = json.loads(report.read_text(encoding="utf-8"))
@@ -609,7 +625,8 @@ def stage_eval(p: dict[str, Path], *, limit: int, buckets: str, port: int, stage
                 log(f"   - {b}: behavior {s['pass_rate']:.0%} / overall {s['overall_pass_rate']:.0%}")
         log(f"eval exit code: {rc}")
         if report.exists():
-            gate_ok = bool(rep.get("approved_for_release"))
+            mode = ("release" if limit >= 250 and not buckets and not ids else "diagnostic") if gate_mode == "auto" else gate_mode
+            gate_ok = bool(rep.get("approved_for_release" if mode == "release" else "diagnostic_passed"))
             log(f"🚦 release gate: {'PASS' if gate_ok else 'BLOCKED'}")
             if enforce_gate and not gate_ok and not os.environ.get("AAIP_ALLOW_GATE_FAILURE"):
                 raise SystemExit(
@@ -665,6 +682,7 @@ def main() -> None:
     ap.add_argument("--out-name", default="", help="Suffix for the eval output dir (e.g. control, smoke).")
     ap.add_argument("--enforce-gate", action="store_true",
                     help="Exit non-zero when the release gate is blocked (used by the fast smoke probe).")
+    ap.add_argument("--gate-mode", choices=["auto", "diagnostic", "release"], default="auto")
     ap.add_argument("--port", type=int, default=8081)
     ap.add_argument("--eval-stage", default="phase6_core", choices=["phase6_core", "phase7_adversarial"])
     ap.add_argument(
@@ -716,7 +734,9 @@ def main() -> None:
     if args.stage == "eval":
         stage_eval(p, limit=args.limit, buckets=args.buckets, port=args.port,
                    stage=args.eval_stage, use_lora=args.lora,
-                   model_override=Path(args.model_path) if args.model_path else None)
+                   model_override=Path(args.model_path) if args.model_path else None,
+                   ids=args.ids, no_cache=args.no_cache, out_name=args.out_name,
+                   enforce_gate=args.enforce_gate, gate_mode=args.gate_mode)
     if args.stage in ("all", "upload"):
         stage_upload(p)
 

@@ -144,10 +144,10 @@ jobs:
           # The routing probe is the acceptance criterion: it must FAIL the job when routing
           # regresses, instead of printing a warning under a green check (run #3's failure mode).
           python scripts/aaip_cpu_full_pipeline.py --stage eval --limit 10 \
-            --buckets multi_engine_and_bash
+            --buckets multi_engine_and_bash --enforce-gate
 
           STATUS=0
-          python scripts/aaip_cpu_full_pipeline.py --stage eval --limit "${LIMIT}" || STATUS=$?
+          python scripts/aaip_cpu_full_pipeline.py --stage eval --limit "${LIMIT}" --enforce-gate || STATUS=$?
           if [ "${SKIP7}" != "true" ]; then
             python scripts/aaip_cpu_full_pipeline.py --stage eval --limit "${LIMIT}" \
               --eval-stage phase7_adversarial --lora --port 8082 \

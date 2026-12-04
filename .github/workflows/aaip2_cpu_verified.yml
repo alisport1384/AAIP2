@@ -1,0 +1,78 @@
+name: AAIP2 CPU — durable training and honest evaluation
+run-name: AAIP2 CPU continuation / draft ${{ inputs.release_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Unpublished AAIP2 draft release ID for immutable base and complete checkpoints
+        required: true
+        default: '468938755'
+        type: string
+concurrency:
+  group: aaip2-cpu-${{ inputs.release_id }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  validate:
+    name: Counterexamples, complete test suite and real Trainer resume
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - name: Test before spending CPU training time
+        run: |
+          set -euo pipefail
+          PYTHONPATH=src pytest -q
+  prepare:
+    needs: validate
+    uses: ./.github/workflows/aaip2_stage.yml
+    with:
+      stage: prepare
+      release_id: ${{ inputs.release_id }}
+    secrets: inherit
+  train_1:
+    name: CPU training steps 1–40
+    needs: prepare
+    uses: ./.github/workflows/aaip2_stage.yml
+    with:
+      stage: train
+      release_id: ${{ inputs.release_id }}
+      stop_after: 40
+    secrets: inherit
+  train_2:
+    name: CPU training steps 41–80 (exact resume)
+    needs: train_1
+    uses: ./.github/workflows/aaip2_stage.yml
+    with:
+      stage: train
+      release_id: ${{ inputs.release_id }}
+      stop_after: 80
+    secrets: inherit
+  train_3:
+    name: CPU training steps 81–110 (exact resume)
+    needs: train_2
+    uses: ./.github/workflows/aaip2_stage.yml
+    with:
+      stage: train
+      release_id: ${{ inputs.release_id }}
+      stop_after: 110
+    secrets: inherit
+  export:
+    name: Verify merge and export FP16 and Q4 GGUF
+    needs: train_3
+    uses: ./.github/workflows/aaip2_stage.yml
+    with:
+      stage: export
+      release_id: ${{ inputs.release_id }}
+    secrets: inherit
+  evaluate:
+    name: All 250 locked prompts — corrected tool-selection gates
+    needs: export
+    uses: ./.github/workflows/aaip2_stage.yml
+    with:
+      stage: eval
+      release_id: ${{ inputs.release_id }}
+    secrets: inherit
