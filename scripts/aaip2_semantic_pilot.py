@@ -62,11 +62,12 @@ def evaluate(model,tok,items,evidence,label):
   print('SEM_EVAL',label,item['id'],ok,'cap',cap,flush=True)
  return result
 
-def main():
+def main(field_mode=False):
  set_seed(42);torch.set_num_threads(4);torch.set_num_interop_threads(1);assert not torch.cuda.is_available()
  rid=os.environ['SEMANTIC_RELEASE_ID'];assert rid not in ['468938755','469261493','469464809']
- store=DraftStore(rid);work=p.WORK/'semantic-pilot';work.mkdir(parents=True,exist_ok=True)
- evidence=p.ROOT/'public_reports/semantic-pilot';evidence.mkdir(parents=True,exist_ok=True)
+ assert not field_mode or rid!='469571396'
+ store=DraftStore(rid);work=p.WORK/('field-pilot' if field_mode else 'semantic-pilot');work.mkdir(parents=True,exist_ok=True)
+ evidence=p.ROOT/'public_reports'/('field-pilot' if field_mode else 'semantic-pilot');evidence.mkdir(parents=True,exist_ok=True)
  source=DraftStore('468938755');source.restore_directory('merged-fp16.tar',work);source.restore_directory('data.tar',work)
  train,control=build();dev=tests();golden={json.loads(l)['prompt'] for l in (p.ROOT/'eval/golden_eval_250.jsonl').read_text().splitlines()}
  forbidden=golden|{r['q'] for r in train+control+dev+routing_controls()}
@@ -79,16 +80,49 @@ def main():
  features=[build_masked_example(r['messages'],tok,tools=TOOLS,max_length=1600,verify_against_template=True) for r in rows]
  assert all(f is not None for f in features)
  audit={'rows':48,'max_input_tokens':max(len(f['input_ids']) for f in features),'max_length':1600,'supervised_by_role':dict(Counter()),'rows_dropped':0,'objective':'equal example pair, 0.5 each'}
+ field_specs={}
+ if field_mode:
+  from aaip.training.loss_masking import render_qwen_chatml_with_spans
+  from aaip2_fit_metrics import field_positions
+  for i in range(0,len(rows),2):
+   text,spans=render_qwen_chatml_with_spans(rows[i]['messages'],tools=TOOLS)
+   encoded=tok(text,add_special_tokens=False,return_offsets_mapping=True)
+   assert encoded['input_ids']==features[i]['input_ids']
+   valid=[j for j in range(1,len(encoded['input_ids'])) if features[i]['labels'][j]!=-100]
+   engine,_=field_positions(text,encoded['offset_mapping'],spans,'engine_group');query,_=field_positions(text,encoded['offset_mapping'],spans,'query')
+   assert set(engine+query)<=set(valid) and not set(engine)&set(query)
+   field_specs[i]=(valid,[valid.index(j) for j in engine],[valid.index(j) for j in query])
+  audit['new_objective']='0.5 engine mean CE + 0.25 query mean CE + 0.25 remaining assistant mean CE; full vocabulary'
  audit['supervised_by_role']={role:sum(sum(x!=-100 for x in f['labels'][1:]) for r,f in zip(rows,features) if r['replay_role']==role) for role in ['new','replay']}
  (evidence/'preflight.json').write_text(json.dumps(audit,indent=2))
  (evidence/'train.jsonl').write_text('\n'.join(json.dumps(r,ensure_ascii=False) for r in rows)+'\n');(evidence/'controls.json').write_text(json.dumps(control,ensure_ascii=False,indent=2))
  model=AutoModelForCausalLM.from_pretrained(work/'merged_fp16',dtype=torch.float32,attn_implementation='eager');model.config.use_cache=False
  before={'control':evaluate(model,tok,control,evidence,'before-control'),'dev':evaluate(model,tok,dev,evidence,'before-dev')}
+ field_before_tf=None
+ if field_mode:
+  from aaip2_fit_probe import teacher_forced
+  field_before_tf=teacher_forced(model,tok,train,evidence/'field-before-train-tf.json')
+ if field_mode:
+  # Exact training rows/replay/order and controls must match the previous semantic pilot.
+  DraftStore('469571396').restore_directory('semantic-evidence.tar',work/'previous')
+  previous=work/'previous/semantic-pilot'
+  assert (previous/'train.jsonl').read_bytes()==(evidence/'train.jsonl').read_bytes()
+  assert json.loads((previous/'controls.json').read_text())==control
+  audit['prior_training_rows_identical']=True
+  (evidence/'preflight.json').write_text(json.dumps(audit,indent=2))
  (evidence/'before.json').write_text(json.dumps(before,ensure_ascii=False,indent=2));store.upload_directory(evidence,'semantic-before.tar')
  model=get_peft_model(model,LoraConfig(r=8,lora_alpha=16,lora_dropout=0.,target_modules=['q_proj','v_proj'],task_type='CAUSAL_LM'))
  params=[v for v in model.parameters() if v.requires_grad];opt=torch.optim.AdamW(params,lr=1e-4,weight_decay=.01);sched=get_linear_schedule_with_warmup(opt,num_warmup_steps=2,num_training_steps=24)
  losses=[];start=time.monotonic()
- def forward(i):return model(**{k:torch.tensor([features[i][k]],dtype=torch.long) for k in ['input_ids','attention_mask','labels']},use_cache=False).loss
+ def forward(i):
+  if field_mode and i%2==0:
+   from aaip.training.field_objective import field_balanced_loss
+   from aaip2_fit_metrics import selected_cross_entropy
+   valid,engine,query=field_specs[i];feat=features[i]
+   ids=torch.tensor([feat['input_ids']],dtype=torch.long)
+   logits=model(input_ids=ids,attention_mask=torch.ones_like(ids),logits_to_keep=torch.tensor([j-1 for j in valid]),use_cache=False).logits
+   return field_balanced_loss(selected_cross_entropy(logits,feat['input_ids'],valid),engine,query)
+  return model(**{k:torch.tensor([features[i][k]],dtype=torch.long) for k in ['input_ids','attention_mask','labels']},use_cache=False).loss
  for step in range(24):
   model.train();opt.zero_grad(set_to_none=True);loss=backward_equal_pair(lambda:forward(step*2),lambda:forward(step*2+1));torch.nn.utils.clip_grad_norm_(params,1.);opt.step();sched.step();losses.append(loss)
   print('SEM_STEP',step+1,loss,flush=True)
@@ -97,7 +131,14 @@ def main():
  train_seconds=time.monotonic()-start
  after={'control':evaluate(model,tok,control,evidence,'after-control'),'dev':evaluate(model,tok,dev,evidence,'after-dev')}
  passed=gate(before,after)
+ train_fit=None
+ field_after_tf=None
+ if field_mode:
+  train_fit=evaluate(model,tok,train,evidence,'after-train-fit')
+  field_after_tf=teacher_forced(model,tok,train,evidence/'field-after-train-tf.json')
+  passed=passed and sum(r['engine_correct'] for r in train_fit['records'])>=20 and train_fit['counts']['routing']>=12
  report={'before':before,'after':after,'pilot_gate_passed':passed,'release_approved':False,'steps':24,'losses':losses,'train_seconds':train_seconds,'preflight':audit,'base_release':'468938755','gate':'control strict >= max(12,before), fa/en >=4 each, >=1 full six-engine contrast group, no dev fa/en/routing decline; pilot only','recipe':'CPU fp32 qv LoRA r8 alpha16 lr1e-4 dropout0 seed42 linear warmup2 clip1 wd.01; 24 steps of new+replay equal-example losses','limitations':'synthetic authored controls, limited topics; no independent human label review; scorer not semantic search-quality judgment; not a pure data-only causal ablation'}
+ if field_mode:report.update({'experiment':'field-balanced-v1','train_fit':train_fit,'field_before_train_tf':field_before_tf,'field_after_train_tf':field_after_tf,'gate_addition':'train engine correct >=20/24 and train strict >=12/24; inherited semantic control/dev gate unchanged','only_training_recipe_change':'new-branch loss partition; data/order/seed/base/lr/steps/LoRA/replay identical to semantic-v1'})
  (evidence/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));model.save_pretrained(work/'semantic-adapter');tok.save_pretrained(work/'semantic-adapter');store.upload_directory(evidence,'semantic-evidence.tar');store.upload_directory(work/'semantic-adapter','semantic-adapter.tar')
  print('SEM_COMPLETE',passed,{k:v['counts'] for k,v in before.items()},{k:v['counts'] for k,v in after.items()},flush=True)
  if not passed:raise SystemExit('SEMANTIC_PILOT_BLOCKED: do not expand')

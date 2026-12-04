@@ -1,0 +1,36 @@
+name: AAIP2 field-balanced contrast CPU pilot
+on:
+  workflow_dispatch:
+    inputs:
+      semantic_release_id:
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: aaip2-field-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      SEMANTIC_RELEASE_ID: ${{ inputs.semantic_release_id }}
+      PYTHONPATH: src
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - name: Regression and frozen data checks
+        run: PYTHONPATH=src pytest -q
+      - name: Audited field-balanced contrast pilot on CPU
+        run: python scripts/aaip2_field_pilot.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: field-pilot-evidence
+          path: public_reports/
+          if-no-files-found: warn
