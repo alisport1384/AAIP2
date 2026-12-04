@@ -1,0 +1,30 @@
+name: AAIP2 isolated pilot full 250 evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      pilot_release_id:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      PILOT_RELEASE_ID: ${{ inputs.pilot_release_id }}
+      PYTHONPATH: src
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - run: python scripts/aaip2_pilot_full_eval.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pilot-full-250-aggregate
+          path: public_reports/
+          if-no-files-found: ignore
