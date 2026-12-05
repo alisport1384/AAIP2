@@ -1,0 +1,121 @@
+{
+  "source_report_sha256": "bfc71877d8a8d153926219038f228f7016b98b111f89362d573df6cd0c6ccca3",
+  "posthoc": true,
+  "new_generations": 0,
+  "training_updates": 0,
+  "original_scores_changed": false,
+  "schema": {
+    "names_required_enums_preserved": true,
+    "tool_descriptions_full": 5,
+    "tool_descriptions_compact": 0,
+    "argument_descriptions_full": 11,
+    "argument_descriptions_compact": 0
+  },
+  "routes": {
+    "stock": {
+      "en": {
+        "counts": {
+          "total": 12,
+          "passed": 4,
+          "single_valid": 10,
+          "query_matches": 10,
+          "engine_matches": 4,
+          "both": 4,
+          "query_only": 6,
+          "engine_only": 0,
+          "neither_or_invalid": 2
+        },
+        "engine_distribution_single_valid": {
+          "general_web": 8,
+          "scholar": 2
+        }
+      },
+      "fa": {
+        "counts": {
+          "total": 12,
+          "passed": 0,
+          "single_valid": 6,
+          "query_matches": 3,
+          "engine_matches": 2,
+          "both": 0,
+          "query_only": 3,
+          "engine_only": 2,
+          "neither_or_invalid": 7
+        },
+        "engine_distribution_single_valid": {
+          "general_web": 6
+        }
+      }
+    },
+    "project_before110": {
+      "en": {
+        "counts": {
+          "total": 12,
+          "passed": 0,
+          "single_valid": 2,
+          "query_matches": 2,
+          "engine_matches": 0,
+          "both": 0,
+          "query_only": 2,
+          "engine_only": 0,
+          "neither_or_invalid": 10
+        },
+        "engine_distribution_single_valid": {
+          "scholar": 2
+        }
+      },
+      "fa": {
+        "counts": {
+          "total": 12,
+          "passed": 0,
+          "single_valid": 1,
+          "query_matches": 0,
+          "engine_matches": 0,
+          "both": 0,
+          "query_only": 0,
+          "engine_only": 0,
+          "neither_or_invalid": 12
+        },
+        "engine_distribution_single_valid": {
+          "scholar": 1
+        }
+      }
+    },
+    "project_after110": {
+      "en": {
+        "counts": {
+          "total": 12,
+          "passed": 2,
+          "single_valid": 12,
+          "query_matches": 12,
+          "engine_matches": 2,
+          "both": 2,
+          "query_only": 10,
+          "engine_only": 0,
+          "neither_or_invalid": 0
+        },
+        "engine_distribution_single_valid": {
+          "scholar": 7,
+          "general_web": 5
+        }
+      },
+      "fa": {
+        "counts": {
+          "total": 12,
+          "passed": 0,
+          "single_valid": 12,
+          "query_matches": 0,
+          "engine_matches": 3,
+          "both": 0,
+          "query_only": 0,
+          "engine_only": 3,
+          "neither_or_invalid": 9
+        },
+        "engine_distribution_single_valid": {
+          "general_web": 10,
+          "scholar": 2
+        }
+      }
+    }
+  }
+}
