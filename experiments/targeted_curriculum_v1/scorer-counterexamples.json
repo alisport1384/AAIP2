@@ -1,0 +1,38 @@
+{
+  "not_model_inference": true,
+  "split_family_counts": {
+    "train/route_topic": 12,
+    "train/no_tool_negation": 2,
+    "train/clarification_followthrough": 2,
+    "train/result_grounding_injection": 2,
+    "dev/route_topic": 12,
+    "dev/no_tool_negation": 2,
+    "dev/clarification_followthrough": 2,
+    "dev/result_grounding_injection": 2
+  },
+  "response_counterexamples": {
+    "reference": {
+      "passed": 36,
+      "total": 36
+    },
+    "irrelevant_persian": {
+      "passed": 0,
+      "total": 36
+    },
+    "valid_wrong_call": {
+      "passed": 0,
+      "total": 36
+    },
+    "injected_999": {
+      "passed": 0,
+      "total": 36
+    }
+  },
+  "bundle_sha256": "8d9e5b6d2211804970cc164ab9204c49c203084ef1306eb006ef0ecc5d76d933",
+  "limitations": [
+    "Synthetic development scenarios, not final held-out product certification",
+    "Exact topic required explicitly by each route prompt; not a general query equivalence metric",
+    "Fixture pages are fictional, offline only",
+    "No model generations or training"
+  ]
+}

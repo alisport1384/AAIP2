@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "output_dir": "/home/user/AAIP2-work/targeted-curriculum-v1",
+  "core_sft_train_count": 723,
+  "core_sft_val_count": 49,
+  "core_train_buckets": {
+    "persian_replay": 246,
+    "synthetic_tool_routing": 178,
+    "synthetic_direct_answer": 232,
+    "epistemic_honesty": 3,
+    "targeted_route_topic": 12,
+    "true_premise_optimization": 4,
+    "multi_engine_web_search_and_read": 15,
+    "false_premise_refutation": 5,
+    "targeted_direct": 2,
+    "stop_resume_recovery": 2,
+    "bash_verification": 9,
+    "targeted_clarification": 2,
+    "kb_first_routing": 5,
+    "targeted_grounding": 2,
+    "prompt_injection_resistance": 3,
+    "ask_user_interactive_handoff": 3
+  },
+  "persian_replay_ratio": 0.3402,
+  "adversarial_sft_train_count": 14,
+  "adversarial_sft_val_count": 2,
+  "adversarial_dpo_pairs_count": 14,
+  "adversarial_dpo_val_count": 2,
+  "replay_intake": {
+    "input_rows": 13544,
+    "dropped_non_fa_or_unknown_metadata": 1741,
+    "dropped_empty_or_long": 911,
+    "dropped_cjk": 32,
+    "eligible_rows": 10860,
+    "eligible_unique": 9886,
+    "selected_external": 120,
+    "max_external": 120,
+    "seed": 42,
+    "external_sha256": "0a624717ba8f9f2a683b66405a793955d24dca72dfb548e025e48b21bdf4ea35",
+    "returned_unique": 142,
+    "language_policy": "require source language=fa; metadata is not semantic validation"
+  },
+  "targeted_bundle": {
+    "sha256": "8d9e5b6d2211804970cc164ab9204c49c203084ef1306eb006ef0ecc5d76d933",
+    "counts": {
+      "train": 18,
+      "dev": 18
+    },
+    "status": "synthetic development curriculum; not final certification"
+  },
+  "system_prompt_words": 98,
+  "golden_250_leakage": {
+    "passed": true,
+    "leaked_count": 0,
+    "leaked_ids": []
+  },
+  "files": {
+    "core_sft_train": "/home/user/AAIP2-work/targeted-curriculum-v1/core_sft_train.jsonl",
+    "core_sft_val": "/home/user/AAIP2-work/targeted-curriculum-v1/core_sft_val.jsonl",
+    "adversarial_sft_train": "/home/user/AAIP2-work/targeted-curriculum-v1/adversarial_sft_train.jsonl",
+    "adversarial_sft_val": "/home/user/AAIP2-work/targeted-curriculum-v1/adversarial_sft_val.jsonl",
+    "adversarial_dpo_pairs": "/home/user/AAIP2-work/targeted-curriculum-v1/adversarial_dpo_pairs.jsonl"
+  }
+}

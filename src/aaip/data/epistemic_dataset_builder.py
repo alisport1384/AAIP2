@@ -1712,6 +1712,7 @@ def validate_epistemic_row(row: dict[str, Any], *, allow_commit: bool = False) -
         "persian_replay",
         _SYNTH_ROUTING_DATASET,
         _SYNTH_DIRECT_DATASET,
+        "targeted_route_topic", "targeted_direct", "targeted_clarification", "targeted_grounding",
     )
     for idx, turn in enumerate(assistant_turns):
         text = str(turn.get("content", ""))
@@ -1859,6 +1860,7 @@ def build_epistemic_phase5_datasets(
     persian_seeds_path: str | Path = "data/seeds/persian_deep_thinking_seeds.jsonl",
     external_persian_replay_path: str | Path | None = None,
     max_external_replay: int = 120,
+    targeted_data_path: str | Path | None = None,
     golden_eval_path: str | Path = "eval/golden_eval_250.jsonl",
     epistemic_repeat: int = 2,
     seed: int = 42,
@@ -1920,6 +1922,18 @@ def build_epistemic_phase5_datasets(
     # tool" signal now nearly matches the "call a tool" signal instead of being diluted 1:4.
     train_unique.extend(build_synthetic_direct_answer_rows(repeats=4))
 
+    targeted_manifest = None
+    if targeted_data_path is not None:
+        targeted_path = Path(targeted_data_path)
+        targeted_records = [json.loads(line) for line in targeted_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if not targeted_records or any(r.get("split") not in {"train", "dev"} for r in targeted_records):
+            raise ValueError("targeted bundle requires explicit train/dev splits")
+        train_unique.extend(r["row"] for r in targeted_records if r["split"] == "train")
+        val_rows.extend(r["row"] for r in targeted_records if r["split"] == "dev")
+        targeted_manifest = {"sha256": hashlib.sha256(targeted_path.read_bytes()).hexdigest(),
+                             "counts": dict(Counter(r["split"] for r in targeted_records)),
+                             "status": "synthetic development curriculum; not final certification"}
+
     # Apply controlled repetition on non-replay train items while keeping replay strictly balanced (~33-36%!)
     train_replay = [r for r in train_unique if r["bucket"] == "persian_replay"]
     train_epistemic = [r for r in train_unique if r["bucket"] != "persian_replay"]
@@ -1945,6 +1959,11 @@ def build_epistemic_phase5_datasets(
             core_train.append(clone)
 
     rng.shuffle(core_train)
+
+    train_prompts = {json.dumps([m for m in r["messages"] if m["role"] == "user"], ensure_ascii=False, sort_keys=True) for r in core_train}
+    val_prompts_core = {json.dumps([m for m in r["messages"] if m["role"] == "user"], ensure_ascii=False, sort_keys=True) for r in val_rows}
+    if train_prompts & val_prompts_core:
+        raise ValueError("core train/dev user-conversation overlap")
 
     # Validate 100% of Core SFT rows (STRICT allow_commit=False!)
     validation_errors: list[dict[str, Any]] = []
@@ -2014,6 +2033,7 @@ def build_epistemic_phase5_datasets(
         "adversarial_dpo_pairs_count": len(adv_dpo_train),
         "adversarial_dpo_val_count": len(adv_dpo_val),
         "replay_intake": replay_intake,
+        "targeted_bundle": targeted_manifest,
         "system_prompt_words": len(EPISTEMIC_CORE_SYSTEM_PROMPT.split()),
         "golden_250_leakage": leakage,
         "files": {
@@ -2036,6 +2056,7 @@ def main() -> None:
     parser.add_argument("--persian-seeds", default="data/seeds/persian_deep_thinking_seeds.jsonl")
     parser.add_argument("--external-persian-replay", default=None)
     parser.add_argument("--max-external-replay", type=int, default=120)
+    parser.add_argument("--targeted-data", default=None)
     parser.add_argument("--golden-eval", default="eval/golden_eval_250.jsonl")
     parser.add_argument("--epistemic-repeat", type=int, default=2)
     parser.add_argument("--seed", type=int, default=42)
@@ -2045,6 +2066,7 @@ def main() -> None:
         persian_seeds_path=args.persian_seeds,
         external_persian_replay_path=args.external_persian_replay,
         max_external_replay=args.max_external_replay,
+        targeted_data_path=args.targeted_data,
         golden_eval_path=args.golden_eval,
         epistemic_repeat=args.epistemic_repeat,
         seed=args.seed,

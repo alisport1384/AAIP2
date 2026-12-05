@@ -38,7 +38,8 @@ def experiment_id() -> str:
     h = hashlib.sha256()
     for name in ("configs/aaip2_cpu_continuation.yaml", "scripts/aaip2_run.py",
                  "src/aaip/training/train_sft.py", "src/aaip/training/loss_masking.py",
-                 "src/aaip/data/epistemic_dataset_builder.py", "configs/tool_contracts.json"):
+                 "src/aaip/data/epistemic_dataset_builder.py", "src/aaip/data/targeted_skills.py",
+                 "data/targeted/skills_v1.jsonl", "configs/tool_contracts.json"):
         h.update((ROOT / name).read_bytes())
     return h.hexdigest()
 
@@ -115,7 +116,8 @@ def prepare(source: Path, store: DraftStore) -> None:
     gc.collect()
     run(sys.executable, "-m", "aaip.data.epistemic_dataset_builder", "--output-dir", str(DATA),
         "--epistemic-repeat", "1", "--external-persian-replay", str(replay_path),
-        "--max-external-replay", os.environ.get("AAIP2_MAX_EXTERNAL_REPLAY", "120"))
+        "--max-external-replay", os.environ.get("AAIP2_MAX_EXTERNAL_REPLAY", "120"),
+        "--targeted-data", str(ROOT / "data/targeted/skills_v1.jsonl"))
     features, stats = _tokenize_split(_load_jsonl(DATA / "core_sft_train.jsonl"), tokenizer,
                                      max_length=3072, verify_first=True)
     if stats["kept_rows"] != stats["input_rows"]:
