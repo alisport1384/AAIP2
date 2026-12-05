@@ -1548,3 +1548,102 @@ https://arxiv.org/abs/2608.11715
 ۳. 23آرشیوتکراریبهاندازهٔ59176960بایت(56.44MiB)حذفشدند؛manifestباpath/size/SHA256/assetID/releaseIDوعلتدردocs/WORKSPACE-CLEANUP-manifest.json. کد،مبدأ،گزارش،شواهدخامیکتاوتوکنمحفوظماندند؛داراییGitHubحذفنشد.
 ۴. برایادامهٔکیفی،پیشآموزشتازهپژوهشmultilingualargumentpromptانجامشد:یکآزمونبدونآموزشبرسیاستqueryارزان‌تراست. مثالنقض«درخواستفارسیqueryحتماًمعناراحفظمیکند»:ممکناستباوجودزبانصحیحموضوعغلطبماند؛پسهمانscorerمعنایموضوعتقریبیواژگانیوengineمستقلثابتمی‌مانند. پروتکلآزمونpromptقبلنتیجهثبتخواهدشد؛هنوزنتیجهنامعلوم.
 ۵. بعدازمثالنقضسیاستفارسی،MLCL2601.05366مجدداًوب‌پژوهیشد؛گزارش‌می‌دهدpromptمیتواندکمککندولیsemanticdriftراضمانت‌وارحل‌نمی‌کند. بنابراینقبلآموزشتازهآزمونبدونآموزشسه‌حالتهروی۱۲فارسیبا۶۰تولیدکلطراحیوشروطقبلازنتیجهقفلشدند. Englishforcedکنترلِsuffixو۳۶original/EN/controlمقایسهٔدقیقباrawمرجعبرایrestore. policyقبولیحداقل۹/۱۲nativeبدونافتموتور؛قبولیحتیکنترلحسابمردودقبلیرااحیانمی‌کند. پروتکلexperiments/query_policy_v1/PROTOCOL-fa.md؛local۱تستpassوسینتکسpass؛CIکاملپیشارزیابیالزامی. پاکسازیپایانی۷۷MiB؛هیچدادهیکتاییحذفنشد،۲۳کپیآرشیودرGitHubقابلبازیابی‌اند.
+
+۶. پاکسازیmanifestوپروتکلquerypolicyباba98e8bpushشدند؛بعدازجستجویGitHubmanualdispatch،workflow441719336،draft470058342ویکdispatch204. بودجه۶۰دقیقه،صفرآموزش،پایشتاپایان.
+
+Query policy v1 run 47485268052; head ba98e8b71fa3ba5aefd9573043bf75dee878bcfd; monitor started.
+
+Monitor 2026-12-05T05:43:24.798375+00:00 []
+
+Monitor 2026-12-05T05:44:10.239970+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "in_progress", null], ["Run PYTHONPATH=src pytest -q", "pending", null], ["Query policy paired inference no training", "pending", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+Monitor 2026-12-05T05:44:55.656764+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Run PYTHONPATH=src pytest -q", "completed", "success"], ["Query policy paired inference no training", "in_progress", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+Monitor 2026-12-05T05:49:28.334026+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Run PYTHONPATH=src pytest -q", "completed", "success"], ["Query policy paired inference no training", "completed", "success"], ["Run actions/upload-artifact@v4", "completed", "success"], ["Post Run ./.github/actions/cpu-env", "completed", "success"], ["Post Run actions/checkout@v5", "completed", "success"], ["Complete job", "completed", "success"]]
+
+Query policy run completed success; logs and artifacts downloaded.
+
+
+## نتیجهٔ نهایی پاکسازی و query policy
+# پاکسازی workspace و نتیجهٔ query-policy v1
+
+## نتیجهٔ قطعی
+**پاکسازی انجام شد؛ تغییر دستور زبان query راه‌حل این وزن نبود و کیفیت فراخوان فارسی را بدتر کرد.** آموزش تازه‌ای انجام نشد،وزن تغییر نکرد و هیچpromptمردودیبهproductionنرفت.
+
+## پاکسازی قابل‌ممیزی
+- ۲۳آرشیوتکراری دانلودی،مجموعاً 59176960بایت معادل 56.44MiB حذف شدند.
+- حجم تقریبیworkspaceاز۱۳۳به۷۷MiBرسید؛پس از ساخت کد و شواهد کوچک این نوبت حدود۷۸MiBاست. filesystemحدود۲۰GiBآزادداشت؛مشکلپرشدندیسکادعانشد. کاهشworkspaceبرایبودجهsnapshotهممفیداست.
+- هر آرشیو قبل از حذف باchecksumثبت‌شدهٔمحلی،assetموجودGitHub،اندازه وchecksumآنلاین دوباره بررسی شد؛فهرستdryrunپیشحذف ساخته شد. فقطهمینallowlistحذفشد؛gitcleanگستردهیاحذفمنبعقدیمیبهصرفقدیمی‌بودناجرانشد.
+- کد،مخزنمبدأ،وزناصلی،تاریخچهGit،گزارشمرکزی،credentialخصوصیوشواهدخامیکتادست‌نخورده‌اند. نسخه‌هایremoteهمحذفنشدند. محل‌هایقدیمآرشیومحلیکهدرگزارش‌هایقبلیآمده‌انددیگرموجودنیستند؛برایبازیابیازreleaseID/assetID/hashدرmanifestاستفادهشود،نهفرضباقی‌بودنمسیربازآرشیومحلی.
+- فهرستدقیقحذف‌هاوعلت/مسیر/اندازه/SHA256/داراییبازیابی:`docs/WORKSPACE-CLEANUP-manifest.json`.
+
+## چه چیزی اجرا شد؟
+همانbase468938755+adapterنهاییstep۴۸ازdraft470008914. دادهٔdevelopmentقبلی:۱۲فارسیnoiseexposure/heatstressدرسهحالت؛۱۲Englishanchorو۱۲کنترلnonroutingبدونتغییر؛مجموع۶۰تولیدCPUfp32greedybeam1حد۱۹۲،بدونoptimizer/backward/export.
+
+دوsuffixعمومیبهآخرuserافزودهشدند،نهSYSTEM:
+۱. «مقدار query را به فارسی و با حفظ موضوع همین درخواست بنویس؛ نام ابزار و کلیدهای JSON را تغییر نده.»
+۲. همانجملهبا«بهانگلیسی».
+
+موضوعصحیح،ترجمهٔصحیحیاengineبهپرسشاضافهنشد. شرطEnglishکنترلمی‌کندکهتغییرصرفاًاثرطول/قالبsuffixنباشد؛اینطراحیسهمهمهعواملبیانیراجداواثباتنمی‌کند.
+
+ران: https://github.com/alisport1384/AAIP2/actions/runs/47485268052
+
+پروتکل/کدقبلنتیجهba98e8b،workflow441719336،draft470058342؛یکdispatch. workflowتاتمامپایششد،۲۳۰تستCIpassو۵هشدار،۶۰خروجیکامل،صفرآموزش. مدتثبت‌شده 247.22ثانیهشاملارزیابیاست؛کلworkflowحدود۶دقیقه. هیچrunفعالیباقینمانده.
+
+## نتایج سه حالت روی همان۱۲فارسی
+|حالت|فراخوان کامل درست|موتور درست|فراخوان معتبر|cap hit|
+|---|---:|---:|---:|---:|
+|فارسی بدون تغییر|0/12|8/12|12/12|0|
+|فارسی + دستور queryفارسی|0/12|1/12|2/12|0|
+|فارسی + دستور queryانگلیسی|0/12|1/12|3/12|1|
+
+scorerهمانقبلیبود:دقیقاًیکwebcallمعتبر،engineصحیح،queryباهمهواژه‌هاییکیازaliasهایفارسییاانگلیسیازقبلثابت،بدونcap. طبقه‌بندیخودکارزبانqueryملاکنبود؛هدفحفظموضوعوفراخوانبود،نهصرفاًخط/زبانخروجی. همهrawوlegacyمحفوظاند. معیارپسازشکستسهل‌ترنشد.
+
+**اینبارفقطموضوعqueryمشکلنبود:** بعدازافزودنsuffix،مدلدرچندموردبه‌جایفراخوانکامل،فقط`{"query":...,"engine_group":...}`یاحتی`query: ...`تولیدکرد؛گاهیJSONناقصیانامابزارنامعتبرآمد. پسافتقبولیموتوراز۸به۱عمدتاًهمراهباخرابیفراخوانمعتبربود؛نبایدآن‌رامستقلاًبهفراموشیمعنایengineتعبیرکرد.
+
+نمونهٔnative:برایموضوعمواجههباصدا،خروجی`query: "electoral fraud"`بود؛همموضوعوهماجرایقالبغلط. درچندموردnativeنیزqueryهمچنانانگلیسیماند؛صرفاضافه‌کردنجملهٔ«فارسیبنویس»قابلیتنسخه‌برداریمعنایموضوعراتضمیننکرد.
+
+## کنترل صحت بارگذاری و عدم تغییر وزن
+هر۳۶خروجیبدونتغییر (۱۲originalFA+۱۲Englishanchor+۱۲nonrouting)بامتنخاماجرایقبلی **کاملاًیکسان**بودند؛هیچmismatchینداشتیم. پسخرابیشرایطsuffixرابهبازیابیاشتباهآداپتوریاتغییروزننسبتنمی‌دهیم.
+
+Englishanchorهمچنان۱۲/۱۲وکنترل‌هایnonrouting۷/۱۲ماندند. چوناینورودی‌هااصلاًتغییرنکرده‌اند،اینفقطکنترلrestore/anchorاست؛اثباتایمنیاعمالهماندستوربهSYSTEMعمومینیست. یکجمعمردودقبلیen-sum-42هنوزمانعretentionنسبتبهbaseاست؛هیچگیتقدیمیلغونشد.
+
+## گیت و تصمیم
+- restore۳۶/۳۶مطابقمرجع:پاس.
+- nativeحداقل۹/۱۲فراخوانکامل:رد(۰/۱۲).
+- nativeengineازoriginalکمترباشدنباشد:رد(۱درمقابل۸).
+- Englishanchor۱۲/۱۲وعدم‌افتکنترلadapter:پاس.
+- نتیجهٔpolicygate=false؛releaseapproved=false.
+
+دستورgenericفارسیودستورgenericانگلیسیِاینآزمون **هر دومردودند**؛نهوزنمنتشرمی‌شودونهpromptبهسامانهاضافهمی‌شود. ایننتیجههمهٔpromptهایقابلتصوریاسیاستqueryهم‌زبانِآموزش‌داده‌شدهراردنمی‌کند؛فقطهمینsuffixهابرایهمینوزن/نمونه‌هاکافینیستند.
+
+## پژوهش و علت رد/تأیید فعالیت‌ها
+قبلپاکسازیمستنداتgitclean/dryrunخواندهشد؛مثالنقض«قدیمیپسقابلحذف»وجودrawیکتااست؛بنابراینفقطکپیقابلبازیابیتأییدشدهحذفشد. قبلطراحیارزیابی،multilingualargumentوMLCL2601.05366وب‌پژوهیشد. ادعای«queryفارسیحتماًمعناراحفظمیکند»بامثالتولیدqueryفارسیولیبا‌موضوعغلطردشد؛پسMLCLدوبارهجستجوشدومعیارموضوعمستقلحفظشد.
+
+پسازردتجربی،پژوهشpromptwordingsensitivityانجامشد(2610.31148). اینمنبعانگیزهگزارشcallfrequency/قالبورفتارراپشتیبانیمی‌کند؛علتیکتایشکستمااثباتنمی‌شود. مشاهدهٔمستقیمخودماناین‌استکهباوزنثابتودادهpaired،هر‌دوsuffixتولیدفراخوانکاملراخرابکردند. سهممستقلطولدستور،جایگاهuser،کلماتquery/JSONیاشکافآموزشیراجدانکردیم. هیچسوییپعبارتبندیپسینیانجامنشد.
+
+اگرفرضمی‌شد«اینpromptقطعاًمشکلراحل‌میکند»اینخروجیابطالآن‌بود؛چنینتضمینیپیشاجرا‌داده‌نشد. پروتکلبه‌عنوانآزمونارزانِپیشازآموزش‌تازهقفلشدهبود. نتیجهمنفیآنصرفیکآزمایشبی‌مصرفنیست:به‌جایصرفهزینهآموزشیجدید،امکانرفعاینشکستباهمیندودستورکوتاهردشد.
+
+## شواهد و هزینه
+آرشیوquery-policy-evidence.tarبااندازه245760بایتوSHA256=`b2beaedba07350e83b36974ee1a2154ec49c28dff79404e1ae850ebf6138ab5e`دردرفتجداتأییدشد؛reportآنباartifactbyte-identicalبود. آرشیوبرایممیزیدرحافظهخواندهشد،کپیسنگینتازهرویworkspaceنگه‌دارینشد. شواهدخامکوچکدرفولدرworkspacequery-policyباقی‌اند. دوگزارشمرکزی‌مستقلایجادنشد؛ایننتیجهنیزبههمانdocs/ACTIVITY-AND-CHECKPOINT-fa.mdافزودهشد.
+
+## چک‌پوینت مرحله‌به‌مرحله
+۱. درخواستادامه+حذففایلمنسوخ/اضافیبرایفضادریافتشد؛پیشبررسیپژوهشgitclean،خواندنگزارشآخروممیزیdu/dfانجامشد.
+۲. فهرستکپی‌هایverifiedبامرجعGitHub/hashتطبیق،manifestdryrunثبت،همان۲۳آرشیوحذفوحجمجدیداندازه‌گیریشد؛دادهیکتاومبدأمحفوظماندند.
+۳. قبلادامهکیفیپژوهشmultilingualprompt،مثالنقضوبازپژوهیMLCL؛تصمیمبدونآموزشبرایصرفه‌جوییCPUثبتشد.
+۴. کد،تستسیاست،پروتکل،manifestوگزارشقبلنتیجهباba98e8bpushشد؛محلی۱تستpassوسینتکسpass،CIکامل۲۳۰pass.
+۵. پژوهشGitHubdispatch،یکdraftجداویکdispatch؛ران47485268052تاcompleted/successپایشوشواهددریافتشد.
+۶. گیتسیاستردشد؛۳۶خروجیrestoreمقایسه،rawخرابومثال‌هابررسیووب‌پژوهیمجددحساسیتpromptانجامشد. اینگزارش/متریکپوشمی‌شوند؛مرجعواحدdocsباقیاست.
+۷. مبدأووزناصلیدست‌نخورده،هیچexport/merge/publishوآموزشاضافه‌ایانجامنشد. وضعیتکیفیمحصولحل‌نشده‌است.
+
+## مرحلهٔ بعد، اجرا نشده
+تکراردستورهایpromptبدونفرضجدیدمتوقفاست. اگرادامهٔآموزشرویqueryفارسیانتخابشود،باید **فقطهدفqueryدرردیففارسی** باآزمایشbalancedقبلیبهشکلزوجیتغییرکند(همانtrain/order/LR/steps/کنترل‌ها)تاآموزشدیدنسیاستحفظعبارتفارسیازترجمهجداشود؛promptناموفقاینآزمونبه‌طورخودکارواردآننمی‌شود. اینفرضآموزشیهنوزپاسیااجرانشدهاست،بااینآزمایشpromptهمردعمومی‌نشد.
+
+گیتحسابen-sum-42وسایرکنترل‌هاباقیمی‌مانند؛فارسیرویشیوهمعنیجستجویواقعی/اجرایابزارهنوزتحویلنشده. هیچادعایتکمیلDPO/challenger/داوریوحافظهوتضمین۳۲بیتنداریم.
+
+## منابع
+https://git-scm.com/docs/git-clean
+https://arxiv.org/abs/2601.05366
+https://arxiv.org/abs/2608.11715
+https://docs.github.com/actions/managing-workflow-runs/manually-running-a-workflow
+https://arxiv.org/abs/2610.31148

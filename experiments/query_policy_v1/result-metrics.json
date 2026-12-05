@@ -1,0 +1,73 @@
+{
+  "run_id": 47485268052,
+  "workflow_id": 441719336,
+  "draft_id": 470058342,
+  "code_commit": "ba98e8b",
+  "ci_passed": 230,
+  "ci_warnings": 5,
+  "generations": 60,
+  "training_steps": 0,
+  "seconds": 247.215993782,
+  "slice_metrics": {
+    "original_fa": {
+      "total": 12,
+      "passed": 0,
+      "engine_correct": 8,
+      "valid": 12,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 0
+    },
+    "native_fa": {
+      "total": 12,
+      "passed": 0,
+      "engine_correct": 1,
+      "valid": 2,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 0
+    },
+    "english_fa": {
+      "total": 12,
+      "passed": 0,
+      "engine_correct": 1,
+      "valid": 3,
+      "cap_hits": 1,
+      "fa_passed": 0,
+      "en_passed": 0
+    },
+    "english_anchor": {
+      "total": 12,
+      "passed": 12,
+      "engine_correct": 12,
+      "valid": 12,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 12
+    },
+    "controls": {
+      "total": 12,
+      "passed": 7,
+      "engine_correct": 0,
+      "valid": 0,
+      "cap_hits": 0,
+      "fa_passed": 2,
+      "en_passed": 5
+    }
+  },
+  "gates": {
+    "restoration_outputs_identical": true,
+    "native_query_full_passes_at_least_9": false,
+    "native_engine_no_worse_than_original": false,
+    "english_anchor_12_of_12": true,
+    "controls_no_further_regression": true
+  },
+  "restoration_output_mismatches": [],
+  "checked_restoration_outputs": 36,
+  "sha256": "b2beaedba07350e83b36974ee1a2154ec49c28dff79404e1ae850ebf6138ab5e",
+  "evidence_bytes": 245760,
+  "artifact_draft_report_identical": true,
+  "release_approved": false,
+  "cleanup_files": 23,
+  "cleanup_bytes_removed": 59176960
+}
