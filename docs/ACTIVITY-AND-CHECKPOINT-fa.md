@@ -1407,3 +1407,10 @@ https://huggingface.co/docs/peft/package_reference/peft_model
 https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
 https://docs.github.com/en/rest/releases/assets
 https://arxiv.org/abs/2401.05605
+
+## ادامه پس از رد انتقال: balanced bilingual v1
+۱. درخواست«ادامه»باهمانشروطپژوهش/رد/ثبت/CPUفقطAAIP2. پیشازخواندنآخرینگزارش،crosslingualreplayوCITBجستجوشد؛نتیجهٔtransfer،پروتکلsemanticوfieldقبلیوکدخواندهشد؛موفقیت۶نمونهبهحلکیفیتتعبیرنشد.
+۲. پیشازطراحداده،GPT4Toolsدربارهخطرtooloveruseوnon-tooldataپژوهششد. ادعایتضمین«دوزبان+موضوعبیشتر»بامثالحفظقالبردشد؛پسcontrastsetsبازپژوهیشد. طرحheldموضوعوعبارتجدافریزمی‌شود. directبا«بدونابزار»ممکناستshortcutشود؛کنترلقدیمیبدونآنشرطحفظشد.
+۳. قراردادengine/queryبررسیشد:پارامترهافریزوانگلیسیبرایگروهعلمیترجیحیاست؛هدفسیاستqueryانگلیسیقبلیحفظشد،aliasدوزبانهدرارزیابی. برچسبofficial/preprint/clinical/source/citation/encyclopediaبه۶engineنگاشتشد،schemaیاGoldenتغییرنکرد.
+۴. PyTorchCEپیشازکدنویسیبررسیشد؛کدجدامجموعه۴۸route+۲۴directو۴۸updateبا۶route+۲direct،.5/.5objectiveگروه‌ها؛routefieldCE.5/.25/.25وdirectassistantCE. شروعfreshbase468938755نهadapterمردود. قبلیlr1e-4/۲۴updateیکrouteیکreplayبود؛اینrecipeچندعاملیاستوablationادعانمی‌شود.
+۵. تستمحلیدادهابتدا۲failشد:guardnoenumکلمهsource-codeراپیداکرد؛اینخطایpreflightدادهبود،هیچراننشد. بعدازجستجویshortcutlearning،عبارتsoftwaresourceجایگزینشد،نهحذفguard. سپس۲تستpass:توازن،عدمهمپوشانی،۶بارهرrouteو۴بارهرdirect. syntaxpass. پروتکل/گیت/سقف۱۲۰دقیقهدرexperiments/balanced_bilingual_v1/PROTOCOL-fa.mdپیشنتیجهثبتشد. مرحلهبعد:commit/push،یکdraftودیسپچ،CIواقعیقبلtrainوپایشتاپایان؛نتیجهنامعلوم.
