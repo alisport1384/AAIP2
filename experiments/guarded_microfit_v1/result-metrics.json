@@ -1,0 +1,213 @@
+{
+  "run_id": 47472040178,
+  "draft_id": 469977771,
+  "code_commit": "7d6f1c4",
+  "steps": 48,
+  "ci_tests_passed": 225,
+  "ci_warnings": 5,
+  "snapshots": [
+    {
+      "step": 0,
+      "engine_nll": 1.4732628436997606,
+      "query_nll": 0.1657653654595682,
+      "first_engine_correct": 1,
+      "free_passed": 0,
+      "valid_web": 6,
+      "cap_hits": 0,
+      "gates": null
+    },
+    {
+      "step": 8,
+      "engine_nll": 0.03156332541887726,
+      "query_nll": 0.005483641441969667,
+      "first_engine_correct": 6,
+      "free_passed": 6,
+      "valid_web": 6,
+      "cap_hits": 0,
+      "gates": {
+        "conditional_fit_passed": true,
+        "free_fit_passed": true,
+        "sanity_passed": true,
+        "release_approved": false
+      }
+    },
+    {
+      "step": 16,
+      "engine_nll": 0.0005507801501304735,
+      "query_nll": 0.0003153025681967847,
+      "first_engine_correct": 6,
+      "free_passed": 6,
+      "valid_web": 6,
+      "cap_hits": 0,
+      "gates": {
+        "conditional_fit_passed": true,
+        "free_fit_passed": true,
+        "sanity_passed": true,
+        "release_approved": false
+      }
+    },
+    {
+      "step": 24,
+      "engine_nll": 0.00045325273351358593,
+      "query_nll": 0.00014320316889400905,
+      "first_engine_correct": 6,
+      "free_passed": 6,
+      "valid_web": 6,
+      "cap_hits": 0,
+      "gates": {
+        "conditional_fit_passed": true,
+        "free_fit_passed": true,
+        "sanity_passed": true,
+        "release_approved": false
+      }
+    },
+    {
+      "step": 32,
+      "engine_nll": 0.0001985147909332833,
+      "query_nll": 0.0001013884599008937,
+      "first_engine_correct": 6,
+      "free_passed": 6,
+      "valid_web": 6,
+      "cap_hits": 0,
+      "gates": {
+        "conditional_fit_passed": true,
+        "free_fit_passed": true,
+        "sanity_passed": true,
+        "release_approved": false
+      }
+    },
+    {
+      "step": 40,
+      "engine_nll": 0.0001232739874568425,
+      "query_nll": 7.877207523658096e-05,
+      "first_engine_correct": 6,
+      "free_passed": 6,
+      "valid_web": 6,
+      "cap_hits": 0,
+      "gates": {
+        "conditional_fit_passed": true,
+        "free_fit_passed": true,
+        "sanity_passed": true,
+        "release_approved": false
+      }
+    },
+    {
+      "step": 48,
+      "engine_nll": 8.931836284394497e-05,
+      "query_nll": 6.356493698452444e-05,
+      "first_engine_correct": 6,
+      "free_passed": 6,
+      "valid_web": 6,
+      "cap_hits": 0,
+      "gates": {
+        "conditional_fit_passed": true,
+        "free_fit_passed": true,
+        "sanity_passed": true,
+        "release_approved": false
+      }
+    }
+  ],
+  "final_gates": {
+    "conditional_fit_passed": true,
+    "free_fit_passed": true,
+    "sanity_passed": true,
+    "release_approved": false
+  },
+  "any_snapshot_sanity_passed": true,
+  "training_plus_snapshot_eval_upload_seconds": 1419.0595609920001,
+  "all_updates_finite_nonzero": true,
+  "artifact_draft_report_identical": true,
+  "checksums": [
+    {
+      "name": "guarded-microfit-adapter.tar",
+      "bytes": 2191360,
+      "sha256": "66ce98458fd99de6de893190d1646aa1e1d5d80105cab279af2aad6e0f0c64c6",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-before.tar",
+      "bytes": 40960,
+      "sha256": "7448df1afa81fb9bffe7699170a12afd60fa7813f10ed24da42d2dc8da8505a2",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-evidence-step-16.tar",
+      "bytes": 143360,
+      "sha256": "d95129d1d4f2c46e0d055d25a334e299d59615d80c490b2f4890c3c4a8b2c012",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-evidence-step-24.tar",
+      "bytes": 194560,
+      "sha256": "5fd5baf7b2fdf069cee8e20c6f2c89ce15261440b755855faa9ed9920d3fe8db",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-evidence-step-32.tar",
+      "bytes": 235520,
+      "sha256": "2fde7bd70ae7365c5a1bfc3b2aad8c42efc147d17eb9b88f1bd7401186366c5a",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-evidence-step-40.tar",
+      "bytes": 276480,
+      "sha256": "0998c952d081bfa6055f82868f145a63b3a80e090f1c8d1c744f4d2aa00b61e7",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-evidence-step-48.tar",
+      "bytes": 317440,
+      "sha256": "a81c2fa38b88b2436936c94affc1cb1c61d34903a721b5a94980fe4e37be1abd",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-evidence-step-8.tar",
+      "bytes": 102400,
+      "sha256": "d612bd87ecca0a084078cbbc94a3e33d13b14927343c2095f0c195ae97eed967",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-evidence.tar",
+      "bytes": 532480,
+      "sha256": "b2bc89d4fac74454d5681a14b7d3d0daffe59b4f95851c1e9ab93a3ae34621f8",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-step-16.tar",
+      "bytes": 6604800,
+      "sha256": "d6ef51f67d6b92a8cf8fc495c3573267c0244e124cc3112ffe0a78a694281a6b",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-step-24.tar",
+      "bytes": 6604800,
+      "sha256": "467d308c24856134ea42f9c18ffe158c686e9bac0671c6bf1163af2302d79af3",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-step-32.tar",
+      "bytes": 6604800,
+      "sha256": "f75aca2fb67e3d259b27e69fbc52e15f9a47fd424541037fe99dece3d6da66ba",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-step-40.tar",
+      "bytes": 6604800,
+      "sha256": "af72d349830b795fa4db4e109b9fb45388d146850b8aa82b5f875206a36c687f",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-step-48.tar",
+      "bytes": 6604800,
+      "sha256": "4fbcce11dda50c6ab9c4b7019a929b7bd7ff29c60b68e89999ed9db0357eca37",
+      "verified": true
+    },
+    {
+      "name": "guarded-microfit-step-8.tar",
+      "bytes": 6604800,
+      "sha256": "3f507f8eb28c53e293d3f6fd4acaa89723e1b279708bc30c13592de76f5e9466",
+      "verified": true
+    }
+  ],
+  "release_approved": false
+}
