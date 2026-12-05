@@ -1,0 +1,24 @@
+# ارزیابی صرف checkpoint۲۴ از آموزش ناقص source contrast
+
+## محدوده
+فقط inferenceCPUfp32چهارthread؛ازbase468938755وadaptercontrast-step-24.tarدردraft470214443استفادهمی‌شود. training_state.ptباweights_onlyبرایassertstep۲۴خواندهمی‌شود؛optimizerساخته/restoreنمی‌شود. نهbackward/updateنهresume،نهبازیابیوزن۴۰یا۴۸،نهexport/publish. ایناجرابه«تکمیلآموزش»تبدیلنمی‌شود.
+
+پژوهشپیشعملHFPEFTis_trainable=Falseبود. مثالنقض«eval()وزن‌هاراfreezeمی‌کند»باوبPyTorchautogradبازپژوهیشد:evalبه‌تنهاییبستنgradنیست. پسrequires_grad_(False)،eval،inference_modeوجلوگیریازساختoptimizer/backwardوچکversionپارامترهاوgradNoneقبل/بعداعمالشدند. ادعایبدون‌آموزشبامشاهدهٔکدواجرابررسیخواهدشد.
+
+## هزینه و قیاس
+baseline۲۱۴generationقبلیازcontrast-before.tarباSHArestorationدوبارهاستفادهمی‌شود،تولیدنمی‌شود. تمامitem/ترتیب/شرطTOOLSباbaselineباassertدقیقمقایسهوبعداستنتاجدوبارهalignmentچکمی‌شود. هیچq/scorer/alias/gateجدیدبرایشکارپاسخبهترنیست. ۲۱۴generationتازهرویcheckpoint۲۴،صفرupdate؛سقفworkflow۶۰دقیقه. فایلpartial-mainسپسpartial-retentionوسپسpartial-evidenceدردraftجدا؛artifactحتیپسخطاحفظمی‌شود.
+
+۵۴main(۱۲trainroute،۶direct،۲۴heldcontrast،۱۲control)،۲۴legacy،۲۴previousjoint،۶۴retentionبا/بدونTOOLS،۴۸aux. caps۱۹۲route/direct/controlsو۶۴literal،greedybeam1. اینهمانمجموعهsourcecontrastاستکهقبلآموزشثبتشد؛بعدمشاهدهdevelopmentشده،نهvalidationانسانیمستقل/بکر.
+
+## سنجه‌های ثابت و محدودیت تفسیر
+همانگیت‌هایsourcecontrast،بدونتغییرthreshold،برایاطلاعبراینcheckpointمحاسبه می‌شوند:trainroute۱۰/۱۲وFA۵/۶؛direct۵/۶؛هرسهheldset۱۸/۲۴وهرزبان۹/۱۲؛controlsهیچپاسپایه‌ایازدستنرودوامتیازکلکم‌نشود؛retentionهر۸slice۶/۸وهیچپاسپایه‌ایازدستنرود؛auxهر۴slice۹/۱۲؛حداقل۹از۱۲جفتheldهردوسوپاس.
+
+نامفیلدنتیجهpartial_checkpoint_meets_gatesاست،نهقبولیآموزشکامل. pilot_passed=nullوtraining_completed=falseباقیمی‌مانند؛release_approved=falseحتیاگرهمهگیت‌هاپاسشدند. نتیجهفقطگام۲۴رامی‌سنجد؛بهگام۴۰ذخیره‌نشدهیا۴۸اجرانشدهتعمیمداده‌نمی‌شود. هیچcounterfactualoracleیافالبکدستیدرخروجیتزریقنمی‌شود.
+
+## خطای محلی و اصلاح قبل اجرا
+تستاولبه‌علتواردکردنTorchازماژولدادهٔقدیمیcollectنشد؛بعدپژوهشPythonmodules،تابعtestsقدیمیبدونتغییرمتنبهماژولدادهٔسبکمنتقلوماژولقبلیآنراre-exportکرد. هیچfixtureعوضنشد؛تمام۲۱۴item/conditionباbaselineواقعیمحلیدقیقاًبرابرشدند. دوتستجدیدinventory/ASTبدونآموزشوalignmentواژگونیترتیب/TOOLS،همراهچهارتستمرتبطپاسشدند؛اینپاسمحلیمربوطبهTorchinferenceواقعینیست. آنبایددرCIاجراشود.
+
+منابع:
+https://huggingface.co/docs/peft/main/en/tutorial/peft_model_config
+https://docs.pytorch.org/docs/main/notes/autograd.html
+https://docs.python.org/3/tutorial/modules.html
