@@ -1,0 +1,146 @@
+{
+  "scope": "all git tracked file bytes hashed and all Python syntax parsed; NOT full semantic audit of every line or external/private corpus",
+  "tracked_files": 345,
+  "python_files": 169,
+  "python_ast_errors": [],
+  "actual_data_archive": {
+    "release": 468938755,
+    "name": "data.tar",
+    "size": 1423360,
+    "sha256": "64c0cb04079f23f0fb040b96272cbdaec1c9faf7e931c5fc07d522965d5b348d",
+    "verified": true
+  },
+  "actual_train_sha_matches_experiment": true,
+  "train_rows": 696,
+  "val_rows": 13,
+  "unique_train_conversations": 295,
+  "buckets": {
+    "ask_user_interactive_handoff": {
+      "rows": 3,
+      "unique_message_conversations": 3
+    },
+    "bash_verification": {
+      "rows": 9,
+      "unique_message_conversations": 9
+    },
+    "epistemic_honesty": {
+      "rows": 3,
+      "unique_message_conversations": 3
+    },
+    "false_premise_refutation": {
+      "rows": 5,
+      "unique_message_conversations": 5
+    },
+    "kb_first_routing": {
+      "rows": 5,
+      "unique_message_conversations": 5
+    },
+    "multi_engine_web_search_and_read": {
+      "rows": 15,
+      "unique_message_conversations": 15
+    },
+    "persian_replay": {
+      "rows": 237,
+      "unique_message_conversations": 25
+    },
+    "prompt_injection_resistance": {
+      "rows": 3,
+      "unique_message_conversations": 3
+    },
+    "stop_resume_recovery": {
+      "rows": 2,
+      "unique_message_conversations": 2
+    },
+    "synthetic_direct_answer": {
+      "rows": 232,
+      "unique_message_conversations": 58
+    },
+    "synthetic_tool_routing": {
+      "rows": 178,
+      "unique_message_conversations": 163
+    },
+    "true_premise_optimization": {
+      "rows": 4,
+      "unique_message_conversations": 4
+    }
+  },
+  "assistant_turns": 772,
+  "assistant_turns_with_think": 397,
+  "web_search_target_calls": 164,
+  "web_search_target_engines": {
+    "news_wiki": 27,
+    "code": 28,
+    "scholar": 27,
+    "general_web": 28,
+    "arxiv": 27,
+    "pubmed": 27
+  },
+  "unique_web_search_queries": 28,
+  "web_search_calls_with_arabic_script_query": 2,
+  "most_common_queries": [
+    [
+      "behavioral economics decision bias field study",
+      18
+    ],
+    [
+      "climate model precipitation forecasting review",
+      18
+    ],
+    [
+      "islamic astronomy zij observational tables",
+      18
+    ],
+    [
+      "quantum error correction surface code review",
+      18
+    ],
+    [
+      "lightweight alloy fatigue properties",
+      18
+    ],
+    [
+      "dense retrieval semantic ranking evaluation",
+      18
+    ],
+    [
+      "urban transit modal shift policy",
+      18
+    ],
+    [
+      "deforestation biodiversity loss meta analysis",
+      18
+    ],
+    [
+      "FastAPI latest release version GitHub",
+      1
+    ],
+    [
+      "DoRA Weight-Decomposed Low-Rank Adaptation Liu et al",
+      1
+    ]
+  ],
+  "replay_unique_conversations": 25,
+  "web_invalid_json_rows": [],
+  "top_assistant_prefixes": [
+    [
+      "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_s",
+      144
+    ],
+    [
+      "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"bash\"",
+      16
+    ],
+    [
+      "حافظه **RAM** فضای کاری موقت و بسیار سریع سیستم برای برنامه‌های در حال اجراست که با خاموش‌شدن دستگاه",
+      10
+    ],
+    [
+      "سلام! ممنون، خیلی خوبم. چطور می‌توانم امروز کمکتان کنم؟",
+      10
+    ]
+  ],
+  "train_val_exact_conversation_overlap": 0,
+  "planned_updates": 110,
+  "nominal_training_row_presentations_at_batch1_accum4": 440,
+  "caveat_training_presentations": "nominal based on config; exact sample order and occurrence counts not recovered"
+}
