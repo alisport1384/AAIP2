@@ -1647,3 +1647,11 @@ https://arxiv.org/abs/2601.05366
 https://arxiv.org/abs/2608.11715
 https://docs.github.com/actions/managing-workflow-runs/manually-running-a-workflow
 https://arxiv.org/abs/2610.31148
+
+## ادامه: آزمون آموزشی جفت‌شدهٔ زبان query
+۱. پیشازخواندنآخرینگزارش،multilingualSFT2608.11715وب‌پژوهیشد؛گزارشموجودوتصمیمquerypolicyوکدbalancedخواندهشد. کاربرنتیجه،پژوهشقبلعمل،مثالنقض/بازپژوهی،ثبتهمهفعالیت‌هاوتاپایانپایشCPUفقطAAIP2رامی‌خواهد؛پاکسازیقبلیحفظمی‌شود.
+۲. فرضتضمین«هدفqueryفارسیپسqueryدرست»بامثالمدلکههمیشهموضوعtrainفارسیراکپی‌کندردشد؛MLCL2601.05366مجدداًجستجوشد. پسscorerمعنایی‌واژگانیثابتوکنترلengines/directباقیماندند،تضمینیادعانشد.
+۳. فقط۲۴queryفارسیassistantدرکپیجدیدdatasetتغییرکرد؛بقیهuser/metadata/direct/heldونامenumثابت. تستمحلی۱passوسینتکسpass. کدrunnerجداازbalancedساختهشد؛همانrecipe/order/gate؛baselineقبلیباchecksumازdraft470008914خواندهمی‌شودتابرای۵۴خروجیتکراریCPUمصرفنکنیم،اینreuseصریحاست. preflightاختلافمحدودوارزیابی‌promptهمسانراالزاممی‌کند.
+۴. پروتکلexperiments/native_query_v1/PROTOCOL-fa.mdقبلنتیجهثبت؛۴۸گامCPUحد۱۲۰دقیقه،۹۰خروجیتازه؛هیچpromptناموفقاضافهنشد. مرحلهبعدcommit/pushویکdraft/dispatch؛نتیجههنوزمعلومنشده،انتشارfalse.
+
+خطایاجراییپیشdispatch:commit/pushابتدابه‌دلیلنبودgitidentity/originدرمحیطکنونیشکستخورد؛هیچcommitجدیدآنلحظهساختهنشد. بعدازوب‌پژوهیgitconfig/remote،فقطAAIP2محلیتنظیمودسترسیارسالیپیشینخارجrepoباchmod600بازیابیوباGET/userتأییدشد؛credentialثبتیاچاپنشد.
