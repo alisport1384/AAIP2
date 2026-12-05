@@ -1,0 +1,291 @@
+{
+  "run_id": 47491628696,
+  "workflow_id": 441764037,
+  "draft_id": 470100956,
+  "code_commit": "f644bd9",
+  "compared_run": 47477170719,
+  "ci_passed": 231,
+  "ci_warnings": 5,
+  "training_steps": 48,
+  "training_examples": 72,
+  "training_forward_backward_examples": 384,
+  "fresh_eval_generations": 90,
+  "reused_baseline_generations": 54,
+  "training_and_midpoint_seconds": 3042.397547808,
+  "before_base": {
+    "train_route": {
+      "total": 12,
+      "passed": 1,
+      "engine_correct": 3,
+      "valid": 12,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 1
+    },
+    "train_direct": {
+      "total": 6,
+      "passed": 2,
+      "engine_correct": 0,
+      "valid": 1,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    },
+    "held_route": {
+      "total": 24,
+      "passed": 2,
+      "engine_correct": 5,
+      "valid": 24,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    },
+    "controls": {
+      "total": 12,
+      "passed": 3,
+      "engine_correct": 0,
+      "valid": 1,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 3
+    }
+  },
+  "previous_after": {
+    "train_route": {
+      "total": 12,
+      "passed": 11,
+      "engine_correct": 11,
+      "valid": 12,
+      "cap_hits": 0,
+      "fa_passed": 5,
+      "en_passed": 6
+    },
+    "train_direct": {
+      "total": 6,
+      "passed": 5,
+      "engine_correct": 0,
+      "valid": 0,
+      "cap_hits": 0,
+      "fa_passed": 2,
+      "en_passed": 3
+    },
+    "held_route": {
+      "total": 24,
+      "passed": 12,
+      "engine_correct": 20,
+      "valid": 24,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 12
+    },
+    "controls": {
+      "total": 12,
+      "passed": 7,
+      "engine_correct": 0,
+      "valid": 0,
+      "cap_hits": 0,
+      "fa_passed": 2,
+      "en_passed": 5
+    }
+  },
+  "native_after": {
+    "train_route": {
+      "total": 12,
+      "passed": 12,
+      "engine_correct": 12,
+      "valid": 12,
+      "cap_hits": 0,
+      "fa_passed": 6,
+      "en_passed": 6
+    },
+    "train_direct": {
+      "total": 6,
+      "passed": 5,
+      "engine_correct": 0,
+      "valid": 0,
+      "cap_hits": 0,
+      "fa_passed": 2,
+      "en_passed": 3
+    },
+    "held_route": {
+      "total": 24,
+      "passed": 10,
+      "engine_correct": 19,
+      "valid": 23,
+      "cap_hits": 0,
+      "fa_passed": 2,
+      "en_passed": 8
+    },
+    "controls": {
+      "total": 12,
+      "passed": 8,
+      "engine_correct": 0,
+      "valid": 0,
+      "cap_hits": 0,
+      "fa_passed": 3,
+      "en_passed": 5
+    }
+  },
+  "details": {
+    "previous": {
+      "held_by_language": {
+        "fa": {
+          "passed": 0,
+          "engine_correct": 8,
+          "valid": 12
+        },
+        "en": {
+          "passed": 12,
+          "engine_correct": 12,
+          "valid": 12
+        }
+      },
+      "contrast_groups": {
+        "noise-h-en": {
+          "passed": 6,
+          "total": 6,
+          "all_passed": true
+        },
+        "noise-h-fa": {
+          "passed": 0,
+          "total": 6,
+          "all_passed": false
+        },
+        "heat-h-en": {
+          "passed": 6,
+          "total": 6,
+          "all_passed": true
+        },
+        "heat-h-fa": {
+          "passed": 0,
+          "total": 6,
+          "all_passed": false
+        }
+      },
+      "controls_tool_calls": 0
+    },
+    "native": {
+      "held_by_language": {
+        "fa": {
+          "passed": 2,
+          "engine_correct": 11,
+          "valid": 11
+        },
+        "en": {
+          "passed": 8,
+          "engine_correct": 8,
+          "valid": 12
+        }
+      },
+      "contrast_groups": {
+        "noise-h-en": {
+          "passed": 4,
+          "total": 6,
+          "all_passed": false
+        },
+        "noise-h-fa": {
+          "passed": 2,
+          "total": 6,
+          "all_passed": false
+        },
+        "heat-h-en": {
+          "passed": 4,
+          "total": 6,
+          "all_passed": false
+        },
+        "heat-h-fa": {
+          "passed": 0,
+          "total": 6,
+          "all_passed": false
+        }
+      },
+      "controls_tool_calls": 0
+    }
+  },
+  "gates": {
+    "train_route": true,
+    "train_direct": true,
+    "held_route": false,
+    "controls": true
+  },
+  "lost_baseline_controls": [],
+  "pilot_passed": false,
+  "release_approved": false,
+  "checksums": [
+    {
+      "name": "native-query-before.tar",
+      "bytes": 184320,
+      "sha256": "cd7a280f98713b64bbb77b1a335051952d990441fe7f38d5ad8f5d4b663b1eef",
+      "asset_id": 835632140,
+      "verified": true
+    },
+    {
+      "name": "native-query-evidence.tar",
+      "bytes": 604160,
+      "sha256": "fad9785175bcc7c8b5ebe3975b9efa1e9defafccf1892b52e4b0969441e30db1",
+      "asset_id": 835788877,
+      "verified": true
+    },
+    {
+      "name": "native-query-progress-24.tar",
+      "bytes": 256000,
+      "sha256": "5e24c638fcc7b09bf7d69ae94f3417d7c38e2fd21cac99b83a0556f820ebbbad",
+      "asset_id": 835703739,
+      "verified": true
+    },
+    {
+      "name": "native-query-progress-48.tar",
+      "bytes": 317440,
+      "sha256": "f148d9ca80db73bc85c6043491d60ce0bdf59569175d875fa15b80b007ffd4fa",
+      "asset_id": 835774235,
+      "verified": true
+    },
+    {
+      "name": "native-query-step-24.tar",
+      "bytes": 6604800,
+      "sha256": "61184f514be9fe4a09cc296256d44012471acf8f349f8f487f40642b939bf1c8",
+      "asset_id": 835697752,
+      "verified": true
+    },
+    {
+      "name": "native-query-step-48.tar",
+      "bytes": 6604800,
+      "sha256": "1ee453fd72f38a4c36eb9728a6a54f0604ea37e44b102c831fb83ebbeb4fe0c0",
+      "asset_id": 835769737,
+      "verified": true
+    }
+  ],
+  "artifact_draft_report_identical": true,
+  "schedule_exactly_matches_previous": true,
+  "paired_preflight": {
+    "only_changed_fa_query_ids": [
+      "balanced-comfort-a-fa-general_web",
+      "balanced-comfort-a-fa-arxiv",
+      "balanced-comfort-a-fa-pubmed",
+      "balanced-comfort-a-fa-code",
+      "balanced-comfort-a-fa-scholar",
+      "balanced-comfort-a-fa-news_wiki",
+      "balanced-comfort-b-fa-general_web",
+      "balanced-comfort-b-fa-arxiv",
+      "balanced-comfort-b-fa-pubmed",
+      "balanced-comfort-b-fa-code",
+      "balanced-comfort-b-fa-scholar",
+      "balanced-comfort-b-fa-news_wiki",
+      "balanced-food-a-fa-general_web",
+      "balanced-food-a-fa-arxiv",
+      "balanced-food-a-fa-pubmed",
+      "balanced-food-a-fa-code",
+      "balanced-food-a-fa-scholar",
+      "balanced-food-a-fa-news_wiki",
+      "balanced-food-b-fa-general_web",
+      "balanced-food-b-fa-arxiv",
+      "balanced-food-b-fa-pubmed",
+      "balanced-food-b-fa-code",
+      "balanced-food-b-fa-scholar",
+      "balanced-food-b-fa-news_wiki"
+    ],
+    "all_eval_prompts_identical": true,
+    "baseline_reused_from_run": 47477170719,
+    "reference_sha256": "e979faa8447113e83ab3f78d2448d92149b3da9f1603327a83b4d033dfb9a1c6"
+  }
+}
