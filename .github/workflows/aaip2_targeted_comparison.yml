@@ -1,0 +1,30 @@
+name: AAIP2 bounded targeted comparison CPU
+on:
+  workflow_dispatch:
+    inputs:
+      comparison_release_id:
+        type: string
+        required: true
+permissions:
+  contents: write
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      COMPARISON_RELEASE_ID: ${{ inputs.comparison_release_id }}
+      PYTHONPATH: src:scripts
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - run: pytest -q
+      - run: python scripts/aaip2_targeted_comparison.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: targeted-comparison-evidence
+          path: public_reports/targeted-comparison/
