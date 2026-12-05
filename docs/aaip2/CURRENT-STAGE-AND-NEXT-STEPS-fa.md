@@ -87,3 +87,4 @@ run47519349372 با کد24e7661 موفق تمام شد؛ ۲۵۰تستCI،۱۸۰�
 
 ## اصلاحات اجراشده پس از تصمیم کاربر
 هدف‌های JSON/numpy، جداسازی DPOval و ورود صریح replay با SHA/زبان/dedup اصلاح شدند. بازسازی واقعی ۶۹۶train/۱۲۵replayیکتا و overlapهسته/نقاد صفر؛۱۱تستهدفمندpass. fullsuiteبه‌علتنبودtorch/fastapi/transformersدرمحیطکاملنیست. گزارش `experiments/data_repair_v1/RESULT-fa.md`. هیچآموزشجدیدشروع‌نشده؛گامبعدتکمیلدادهٔهدفمندوارزیابیمعناییمستقلاست،نهادعایآمادگیتماممحصول. continuationprepareاکنونAAIP2_PERSIAN_REPLAYوSHA256الزامدارد.
+تأیید remote مرحلهٔ داده:run47554219714روی1126fc3تاپایانپایشوموفقشد؛فقطregressionهدفمندبدونآموزش.هیچrunفعالنیست.
