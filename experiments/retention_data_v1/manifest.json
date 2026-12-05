@@ -1,0 +1,17 @@
+{
+  "status": "candidate-data-only; no training recipe or results approved",
+  "train": 64,
+  "held": 32,
+  "train_topics": 8,
+  "held_topics": 4,
+  "synthetic": true,
+  "independent_human_review": false,
+  "release_approved": false,
+  "sha256": {
+    "train.jsonl": "a1b5c60274093ef49e1c8aa67c936893f8c5e7e04ef03d9d7b92c214741c4589",
+    "held.jsonl": "a4d2e0fc59cc5e204d6b68e52f172f3af08bf1815fb337d3715f1e8d21bc8a2f"
+  },
+  "golden_exact_prompt_overlap": 0,
+  "train_held_topic_overlap": 0,
+  "local_data_tests": "2 passed; no full CI or model evaluation in this turn"
+}
