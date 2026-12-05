@@ -1,0 +1,46 @@
+{
+  "smoke_test": false,
+  "train_path": "/content/drive/MyDrive/AAIP_Phase1/data/train.jsonl",
+  "val_path": "/content/drive/MyDrive/AAIP_Phase1/data/val.jsonl",
+  "num_train": 13544,
+  "num_val": 500,
+  "pre_split_dropped_english_in_fa_think": 6,
+  "audit_report": {
+    "total_seen": 14500,
+    "kept": 12804,
+    "kept_thinking": 1019,
+    "kept_direct": 11785,
+    "kept_multiturn": 1729,
+    "kept_by_language": {
+      "fa": 10992,
+      "en": 1812
+    },
+    "dropped_reasons": {
+      "translation_artifact": 18,
+      "exceeds_max_seq_length": 1357,
+      "dropped_blocked_system_prompt": 86,
+      "odd_turn_count": 58,
+      "assistant_too_short": 2,
+      "repetition_loop": 11,
+      "non_empty_qc_flags": 16,
+      "invalid_role_order_at_2:tool": 127,
+      "invalid_role_order_at_4:tool": 19,
+      "invalid_role_order_at_6:tool": 2
+    }
+  },
+  "thinking_boost_stats": {
+    "input_total": 12298,
+    "seeds_added": 48,
+    "dropped_english_in_fa_think": 0,
+    "historical_thinks_stripped": 0,
+    "output_total": 13544,
+    "fa_total": 11803,
+    "fa_think": 1831,
+    "fa_direct": 9958,
+    "fa_think_ratio": 0.1551,
+    "en_replay_total": 1741,
+    "en_replay_ratio": 0.1285,
+    "en_replay_think": 375,
+    "enabled": true
+  }
+}

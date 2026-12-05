@@ -1,0 +1,57 @@
+{
+  "stage": "phase1",
+  "release_target": "AAIP-Qwen2.5-0.5B-v1",
+  "approved": true,
+  "passed_count": 6,
+  "total_count": 6,
+  "criteria": [
+    {
+      "id": "p1_structural_improvement",
+      "title_fa": "بهبود نرخ قبولی ساختاری کل نسبت به مدل پایه",
+      "passed": true,
+      "baseline": 0.4,
+      "candidate": 0.8667,
+      "threshold": "v1 >= base و v1 >= 70%"
+    },
+    {
+      "id": "p1_persian_purity_in_think",
+      "title_fa": "خلوص فارسی درون بلوک `<think>`",
+      "passed": true,
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "threshold": "v1 >= base و v1 >= 75%"
+    },
+    {
+      "id": "p1_think_tag_integrity",
+      "title_fa": "سلامت تگ‌های `<think>...</think>`",
+      "passed": true,
+      "baseline": 1.0,
+      "candidate": 0.9333,
+      "threshold": ">= 90%"
+    },
+    {
+      "id": "p1_no_cjk_leakage",
+      "title_fa": "عدم نشت کاراکتر چینی (CJK)",
+      "passed": true,
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "threshold": ">= 95%"
+    },
+    {
+      "id": "p1_no_repetition_collapse",
+      "title_fa": "عدم فروپاشی و حلقه تکرار",
+      "passed": true,
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "threshold": ">= 95%"
+    },
+    {
+      "id": "p1_persian_fluency",
+      "title_fa": "کیفیت و خلوص نگارش فارسی (≥۷۰٪ حروف فارسی)",
+      "passed": true,
+      "baseline": 0.9667,
+      "candidate": 1.0,
+      "threshold": "v1 >= base و v1 >= 85%"
+    }
+  ]
+}

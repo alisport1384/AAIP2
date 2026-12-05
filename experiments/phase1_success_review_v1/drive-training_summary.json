@@ -1,0 +1,47 @@
+{
+  "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter_dir": "/content/drive/MyDrive/AAIP_Phase1/lora/adapter_final",
+  "precision_plan": {
+    "device": "cuda",
+    "has_native_bf16": false,
+    "load_dtype_name": "float32",
+    "bf16": false,
+    "fp16": true,
+    "use_cpu": false,
+    "pad_to_multiple_of": 8,
+    "reason": "Auto-selected fp32 base + fp16 AMP on pre-Ampere CUDA sm_75 (T4/P100 safe; avoids emulated bf16 and fp16 weight collapse)."
+  },
+  "train_stats": {
+    "input_rows": 13544,
+    "kept_rows": 13544,
+    "dropped_over_max_length_or_empty": 0,
+    "total_tokens": 10142543,
+    "supervised_assistant_tokens": 6783827,
+    "supervised_token_ratio": 0.6688
+  },
+  "val_stats": {
+    "input_rows": 500,
+    "kept_rows": 500,
+    "dropped_over_max_length_or_empty": 0,
+    "total_tokens": 338474,
+    "supervised_assistant_tokens": 218755,
+    "supervised_token_ratio": 0.6463
+  },
+  "train_metrics": {
+    "train_runtime": 7474.6107,
+    "train_samples_per_second": 1.812,
+    "train_steps_per_second": 0.113,
+    "total_flos": 2.24205170617344e+16,
+    "train_loss": 1.385957353089748,
+    "epoch": 1.0
+  },
+  "eval_metrics": {
+    "eval_loss": 1.3603882789611816,
+    "eval_runtime": 84.4767,
+    "eval_samples_per_second": 5.919,
+    "eval_steps_per_second": 5.919,
+    "epoch": 1.0
+  },
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.24.1"
+}

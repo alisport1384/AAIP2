@@ -1,0 +1,39 @@
+{
+  "original_hf_fp16": {
+    "drive_folder_id": "1sFT2LYS37w0wRS846PzQzravaS69oEnZ",
+    "model_file_id": "1emdMywDu53dMC3bfjaJL0mr03BT2Cj00",
+    "bytes": 988097536,
+    "drive_md5": "2b480a18b5abdb5e1169d464aae72852",
+    "downloaded": false,
+    "checksum_runtime_verified": false
+  },
+  "phase1_train": {
+    "drive_file_id": "121Yo2EPQpxc12ouCllUBbLEbXYody-Kt",
+    "bytes": 35788074,
+    "reported_rows": 13544,
+    "downloaded": false,
+    "content_audited": false
+  },
+  "phase1_val": {
+    "drive_file_id": "1iPVFOyriIm1ya00jY5DsImK_T2sSNQsm",
+    "bytes": 1219720,
+    "reported_rows": 500,
+    "downloaded": false
+  },
+  "eval_report": {
+    "drive_file_id": "1Yno7qcEjXyik_NuO1Z1iqTHgvDdIcrdS",
+    "downloaded": true,
+    "bytes": 122058,
+    "sha256": "5455952c6975d9887d3eb6a8de885885b59a9bf86c3cd6b19d478da2e8036eb3",
+    "records": {
+      "base": 30,
+      "aaip_v1": 30
+    }
+  },
+  "limitations": [
+    "Drive certificate is structural only; not proof of semantic task accuracy",
+    "No cryptographic binding of eval report to original weight established yet",
+    "No original weight inference performed this turn",
+    "Phase1 original data listed and build report read, not full content inspected"
+  ]
+}
