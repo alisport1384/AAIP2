@@ -41,8 +41,8 @@ def main():
   return {'records':records,'slices':slices}
  ra=literal_eval('retention_after',data['retention'],True);store.upload_directory(out,'partial-retention.tar');aa=literal_eval('aux_after',data['aux'],False)
  for b,a in [('before',after),('legacy_before',legacy_after),('previous_before',previous_after),('aux_before',aa)]:assert_alignment(references[b],a)
+ assert versions==[v._version for v in model.parameters()];assert all(v.grad is None for v in model.parameters());save('inference-invariance',{'weights_version_unchanged':True,'all_grad_none':True,'training_updates':0})
  gates,lost,lost_ret,pairs=assess(references['before'],after,rb,ra,legacy_after,previous_after,aa)
- assert versions==[v._version for v in model.parameters()];assert all(v.grad is None for v in model.parameters())
  report={**references,'after':after,'legacy_after':legacy_after,'previous_after':previous_after,'retention_after':ra,'aux_after':aa,'gates':gates,'partial_checkpoint_meets_gates':all(gates.values()),'pilot_passed':None,'training_completed':False,'training_updates_this_run':0,'adapter_step':24,'generations_this_run':214,'reused_baseline_generations':214,'lost_baseline_controls':lost,'lost_baseline_retention':lost_ret,'counterfactual_pairs':pairs,'weights_unchanged':True,'seconds':time.monotonic()-start,'release_approved':False,'scope':'partial update24 checkpoint only; never reconstructs missing update40 or completed update48; historical/development evaluation'}
  save('report',report);store.upload_directory(out,'partial-evidence.tar');print('PARTIAL_COMPLETE',json.dumps(gates),flush=True)
 if __name__=='__main__':main()

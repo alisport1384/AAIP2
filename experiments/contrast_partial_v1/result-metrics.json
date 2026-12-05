@@ -1,0 +1,351 @@
+{
+  "gates": {
+    "train_route": false,
+    "train_direct": false,
+    "held_route": false,
+    "controls": true,
+    "retention_floor": false,
+    "retention_no_lost_base": false,
+    "auxiliary_semantic": false,
+    "legacy_route": false,
+    "previous_joint_route": false,
+    "counterfactual_pairs": false
+  },
+  "partial_checkpoint_meets_gates": false,
+  "lost_baseline_controls": [],
+  "lost_baseline_retention": [
+    "retention-v1-wetland-en-3",
+    "retention-v1-coast-en-2",
+    "retention-v1-insect-en-1",
+    "retention-v1-insect-en-2",
+    "retention-v1-coast-fa-0",
+    "retention-v1-coast-fa-3",
+    "retention-v1-insect-en-2",
+    "retention-v1-insect-fa-0",
+    "retention-v1-insect-fa-1",
+    "retention-v1-garden-fa-2",
+    "retention-v1-garden-fa-3"
+  ],
+  "counterfactual_pairs": {
+    "total": 12,
+    "both_correct": 0,
+    "groups": {
+      "sc-v1-disinfect-en-0": false,
+      "sc-v1-disinfect-en-1": false,
+      "sc-v1-disinfect-en-2": false,
+      "sc-v1-disinfect-fa-0": false,
+      "sc-v1-disinfect-fa-1": false,
+      "sc-v1-disinfect-fa-2": false,
+      "sc-v1-hearing-en-0": false,
+      "sc-v1-hearing-en-1": false,
+      "sc-v1-hearing-en-2": false,
+      "sc-v1-hearing-fa-0": false,
+      "sc-v1-hearing-fa-1": false,
+      "sc-v1-hearing-fa-2": false
+    }
+  },
+  "adapter_step": 24,
+  "training_updates_this_run": 0,
+  "generations_this_run": 214,
+  "pilot_passed": null,
+  "training_completed": false,
+  "release_approved": false,
+  "parameter_version_check_completed": false,
+  "weights_unchanged_runtime_verified": null,
+  "report_aggregated_offline_after_fix": true,
+  "failure_reason": "pair aggregation included 6 training probe groups as well as 12 held groups; all generations completed before assertion",
+  "scorer_or_threshold_changed": false,
+  "run_id": 47516786404,
+  "workflow_id": 441952892,
+  "draft_id": 470280296,
+  "executed_code_commit": "cc69e51",
+  "execution_status": "failure_at_pair_aggregation_after_all_generations",
+  "ci_passed": 247,
+  "ci_warnings": 5,
+  "reused_baseline_generations": 214,
+  "verified_assets": [
+    {
+      "name": "partial-main.tar",
+      "asset_id": 836542308,
+      "bytes": 512000,
+      "sha256": "bd3e446a0ee772b3f36a1c461155afa18a068959b9527af80a926ed54823a773",
+      "verified": true
+    },
+    {
+      "name": "partial-retention.tar",
+      "asset_id": 836551846,
+      "bytes": 552960,
+      "sha256": "2f09d11f4d8fe575b29a7aaa9a69350ffd0f30048fa8db869b411e7ae7d6c1fa",
+      "verified": true
+    },
+    {
+      "name": "partial-offline-report.json",
+      "asset_id": 836567949,
+      "bytes": 456459,
+      "sha256": "038353cf3c28c7c502863b7229d47e43cfbdec5b24f1114a16a72b504a571ff4",
+      "verified": true
+    }
+  ],
+  "artifact_draft_raw_parity": [
+    "partial-main.tar/after.json",
+    "partial-main.tar/legacy_after.json",
+    "partial-main.tar/previous_after.json",
+    "partial-retention.tar/after.json",
+    "partial-retention.tar/legacy_after.json",
+    "partial-retention.tar/previous_after.json",
+    "partial-retention.tar/retention_after.json"
+  ],
+  "offline_report_remote_verified": true,
+  "before": {
+    "train_route": {
+      "total": 12,
+      "passed": 1,
+      "engine_correct": 3,
+      "valid": 12,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 1
+    },
+    "train_direct": {
+      "total": 6,
+      "passed": 2,
+      "engine_correct": 0,
+      "valid": 1,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    },
+    "held_route": {
+      "total": 24,
+      "passed": 2,
+      "engine_correct": 4,
+      "valid": 23,
+      "cap_hits": 1,
+      "fa_passed": 0,
+      "en_passed": 2
+    },
+    "controls": {
+      "total": 12,
+      "passed": 3,
+      "engine_correct": 0,
+      "valid": 1,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 3
+    }
+  },
+  "after": {
+    "train_route": {
+      "total": 12,
+      "passed": 3,
+      "engine_correct": 4,
+      "valid": 12,
+      "cap_hits": 0,
+      "fa_passed": 1,
+      "en_passed": 2
+    },
+    "train_direct": {
+      "total": 6,
+      "passed": 4,
+      "engine_correct": 0,
+      "valid": 0,
+      "cap_hits": 0,
+      "fa_passed": 2,
+      "en_passed": 2
+    },
+    "held_route": {
+      "total": 24,
+      "passed": 3,
+      "engine_correct": 4,
+      "valid": 24,
+      "cap_hits": 0,
+      "fa_passed": 1,
+      "en_passed": 2
+    },
+    "controls": {
+      "total": 12,
+      "passed": 6,
+      "engine_correct": 0,
+      "valid": 0,
+      "cap_hits": 0,
+      "fa_passed": 2,
+      "en_passed": 4
+    }
+  },
+  "legacy_before": {
+    "held_route": {
+      "total": 24,
+      "passed": 2,
+      "engine_correct": 5,
+      "valid": 24,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    }
+  },
+  "legacy_after": {
+    "held_route": {
+      "total": 24,
+      "passed": 6,
+      "engine_correct": 7,
+      "valid": 23,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 6
+    }
+  },
+  "previous_before": {
+    "held_route": {
+      "total": 24,
+      "passed": 2,
+      "engine_correct": 4,
+      "valid": 24,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    }
+  },
+  "previous_after": {
+    "held_route": {
+      "total": 24,
+      "passed": 7,
+      "engine_correct": 7,
+      "valid": 19,
+      "cap_hits": 0,
+      "fa_passed": 2,
+      "en_passed": 5
+    }
+  },
+  "retention_before": {
+    "with_tools/en/echo": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 1
+    },
+    "with_tools/en/extract": {
+      "total": 8,
+      "exact": 5,
+      "cap_hits": 0
+    },
+    "with_tools/fa/echo": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 4
+    },
+    "with_tools/fa/extract": {
+      "total": 8,
+      "exact": 1,
+      "cap_hits": 4
+    },
+    "no_tools/en/echo": {
+      "total": 8,
+      "exact": 4,
+      "cap_hits": 0
+    },
+    "no_tools/en/extract": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 0
+    },
+    "no_tools/fa/echo": {
+      "total": 8,
+      "exact": 6,
+      "cap_hits": 0
+    },
+    "no_tools/fa/extract": {
+      "total": 8,
+      "exact": 4,
+      "cap_hits": 0
+    }
+  },
+  "retention_after": {
+    "with_tools/en/echo": {
+      "total": 8,
+      "exact": 5,
+      "cap_hits": 0
+    },
+    "with_tools/en/extract": {
+      "total": 8,
+      "exact": 2,
+      "cap_hits": 0
+    },
+    "with_tools/fa/echo": {
+      "total": 8,
+      "exact": 8,
+      "cap_hits": 0
+    },
+    "with_tools/fa/extract": {
+      "total": 8,
+      "exact": 2,
+      "cap_hits": 0
+    },
+    "no_tools/en/echo": {
+      "total": 8,
+      "exact": 7,
+      "cap_hits": 0
+    },
+    "no_tools/en/extract": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 0
+    },
+    "no_tools/fa/echo": {
+      "total": 8,
+      "exact": 4,
+      "cap_hits": 0
+    },
+    "no_tools/fa/extract": {
+      "total": 8,
+      "exact": 1,
+      "cap_hits": 0
+    }
+  },
+  "aux_before": {
+    "en/extract": {
+      "total": 12,
+      "exact": 0,
+      "cap_hits": 0
+    },
+    "en/intent": {
+      "total": 12,
+      "exact": 2,
+      "cap_hits": 0
+    },
+    "fa/extract": {
+      "total": 12,
+      "exact": 0,
+      "cap_hits": 9
+    },
+    "fa/intent": {
+      "total": 12,
+      "exact": 0,
+      "cap_hits": 12
+    }
+  },
+  "aux_after": {
+    "en/extract": {
+      "total": 12,
+      "exact": 11,
+      "cap_hits": 0
+    },
+    "en/intent": {
+      "total": 12,
+      "exact": 2,
+      "cap_hits": 0
+    },
+    "fa/extract": {
+      "total": 12,
+      "exact": 2,
+      "cap_hits": 0
+    },
+    "fa/intent": {
+      "total": 12,
+      "exact": 2,
+      "cap_hits": 0
+    }
+  },
+  "posthoc_held_engine_output_counts": {
+    "code": 22,
+    "general_web": 2
+  }
+}

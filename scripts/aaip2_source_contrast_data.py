@@ -45,6 +45,6 @@ def plan():
 def pair_metrics(result):
  groups={}
  for r in result['records']:
-  if 'pair_group' in r['item']:groups.setdefault(r['item']['pair_group'],[]).append(r['passed'])
+  if r['item'].get('slice')=='held_route' and 'pair_group' in r['item']:groups.setdefault(r['item']['pair_group'],[]).append(r['passed'])
  assert len(groups)==12 and all(len(v)==2 for v in groups.values())
  return {'total':12,'both_correct':sum(all(v) for v in groups.values()),'groups':{k:all(v) for k,v in groups.items()}}

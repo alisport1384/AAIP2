@@ -27,3 +27,9 @@ def test_source_plan_budget_and_joint_pairs():
  fake={'records':[{'item':r,'passed':i%2==0} for i,r in enumerate(d['held'])]};assert pair_metrics(fake)['both_correct']==0
  for x in fake['records']:x['passed']=True
  assert pair_metrics(fake)['both_correct']==12
+
+
+def test_pair_metrics_ignores_training_probe_in_full_main_result():
+ d=build();rows=d['held'];training=[r for r in d['route'] if r['id'].startswith('sc-v1-hand-')]
+ mixed={'records':[{'item':r,'passed':True} for r in training]+[{'item':r,'passed':False} for r in rows]}
+ assert pair_metrics(mixed)['total']==12 and pair_metrics(mixed)['both_correct']==0
