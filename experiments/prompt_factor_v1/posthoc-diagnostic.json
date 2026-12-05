@@ -1,0 +1,172 @@
+{
+  "original_compact": {
+    "routes": {
+      "en": {
+        "counts": {
+          "total": 12,
+          "passed": 2,
+          "single_valid": 12,
+          "query_matches": 12,
+          "engine_matches": 2,
+          "both": 2,
+          "query_only": 10,
+          "engine_only": 0,
+          "neither_or_invalid": 0
+        },
+        "engine_distribution_single_valid": {
+          "scholar": 7,
+          "general_web": 5
+        }
+      },
+      "fa": {
+        "counts": {
+          "total": 12,
+          "passed": 0,
+          "single_valid": 12,
+          "query_matches": 0,
+          "engine_matches": 3,
+          "both": 0,
+          "query_only": 0,
+          "engine_only": 3,
+          "neither_or_invalid": 9
+        },
+        "engine_distribution_single_valid": {
+          "general_web": 10,
+          "scholar": 2
+        }
+      }
+    },
+    "tool_input_tokens": {
+      "min": 527,
+      "max": 561,
+      "mean": 540.2777777777778
+    }
+  },
+  "original_described": {
+    "routes": {
+      "en": {
+        "counts": {
+          "total": 12,
+          "passed": 3,
+          "single_valid": 12,
+          "query_matches": 12,
+          "engine_matches": 3,
+          "both": 3,
+          "query_only": 9,
+          "engine_only": 0,
+          "neither_or_invalid": 0
+        },
+        "engine_distribution_single_valid": {
+          "general_web": 11,
+          "scholar": 1
+        }
+      },
+      "fa": {
+        "counts": {
+          "total": 12,
+          "passed": 0,
+          "single_valid": 12,
+          "query_matches": 0,
+          "engine_matches": 2,
+          "both": 0,
+          "query_only": 0,
+          "engine_only": 2,
+          "neither_or_invalid": 10
+        },
+        "engine_distribution_single_valid": {
+          "general_web": 12
+        }
+      }
+    },
+    "tool_input_tokens": {
+      "min": 1288,
+      "max": 1322,
+      "mean": 1301.2777777777778
+    }
+  },
+  "clarified_compact": {
+    "routes": {
+      "en": {
+        "counts": {
+          "total": 12,
+          "passed": 2,
+          "single_valid": 12,
+          "query_matches": 12,
+          "engine_matches": 2,
+          "both": 2,
+          "query_only": 10,
+          "engine_only": 0,
+          "neither_or_invalid": 0
+        },
+        "engine_distribution_single_valid": {
+          "scholar": 7,
+          "general_web": 5
+        }
+      },
+      "fa": {
+        "counts": {
+          "total": 12,
+          "passed": 0,
+          "single_valid": 10,
+          "query_matches": 0,
+          "engine_matches": 3,
+          "both": 0,
+          "query_only": 0,
+          "engine_only": 3,
+          "neither_or_invalid": 9
+        },
+        "engine_distribution_single_valid": {
+          "general_web": 8,
+          "scholar": 2
+        }
+      }
+    },
+    "tool_input_tokens": {
+      "min": 649,
+      "max": 683,
+      "mean": 662.2777777777778
+    }
+  },
+  "clarified_described": {
+    "routes": {
+      "en": {
+        "counts": {
+          "total": 12,
+          "passed": 3,
+          "single_valid": 12,
+          "query_matches": 12,
+          "engine_matches": 3,
+          "both": 3,
+          "query_only": 9,
+          "engine_only": 0,
+          "neither_or_invalid": 0
+        },
+        "engine_distribution_single_valid": {
+          "general_web": 11,
+          "scholar": 1
+        }
+      },
+      "fa": {
+        "counts": {
+          "total": 12,
+          "passed": 0,
+          "single_valid": 12,
+          "query_matches": 0,
+          "engine_matches": 2,
+          "both": 0,
+          "query_only": 0,
+          "engine_only": 2,
+          "neither_or_invalid": 10
+        },
+        "engine_distribution_single_valid": {
+          "general_web": 12
+        }
+      }
+    },
+    "tool_input_tokens": {
+      "min": 1410,
+      "max": 1444,
+      "mean": 1423.2777777777778
+    }
+  }
+}

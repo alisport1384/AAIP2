@@ -1,0 +1,415 @@
+{
+  "run_id": 47537502240,
+  "workflow_id": 442130765,
+  "draft_id": 470439158,
+  "code_commit": "c801816",
+  "ci_passed": 255,
+  "ci_warnings": 5,
+  "training_updates": 0,
+  "generations": 240,
+  "seconds": 1351.4497017560002,
+  "verified_archives": [
+    {
+      "name": "factor-clarified_compact.tar",
+      "bytes": 245760,
+      "sha256": "ea243cd295d8902fa47d0ef37fc8b58cd5c668d7252fc322bb29c595bc5b4de7",
+      "verified": true
+    },
+    {
+      "name": "factor-clarified_described.tar",
+      "bytes": 317440,
+      "sha256": "0e357c10efa0fdbf45c9514e921af3a39cef5eda72a753e10e170bb774092cf0",
+      "verified": true
+    },
+    {
+      "name": "factor-evidence.tar",
+      "bytes": 614400,
+      "sha256": "5b84fd8f74612de9edc3246116fdb0aab4ac1cae3a76d8fe294ec3989095f01e",
+      "verified": true
+    },
+    {
+      "name": "factor-original_compact.tar",
+      "bytes": 112640,
+      "sha256": "e96f97090512c368188edb2c7e348f3cfe47c41e9fc1f410bb4069e62b2bcc9e",
+      "verified": true
+    },
+    {
+      "name": "factor-original_described.tar",
+      "bytes": 184320,
+      "sha256": "d690191f042344a64a98144962b6705244245c4df5b698709949f0935f3df0d6",
+      "verified": true
+    }
+  ],
+  "raw_alignment_and_scorer_parity": 240,
+  "all_final_archive_json_artifact_byte_identical": true,
+  "original_compact_vs_foundation_output_differences": [],
+  "literal_schema_negative_control_passed": true,
+  "release_approved": false,
+  "paired_changes": {
+    "original_compact_to_original_described": {
+      "lost": {
+        "route": [
+          "balanced-heat-h-en-scholar"
+        ],
+        "control": [
+          "en-sum-42"
+        ]
+      },
+      "gained": {
+        "route": [
+          "balanced-noise-h-en-general_web",
+          "balanced-heat-h-en-general_web"
+        ]
+      }
+    },
+    "original_compact_to_clarified_compact": {
+      "lost": {
+        "control": [
+          "en-sum-42"
+        ]
+      },
+      "gained": {
+        "literal": [
+          "im-v1-water-en-echo-0",
+          "im-v1-water-en-unmarked-0",
+          "im-v1-water-fa-echo-1",
+          "im-v1-soil-en-unmarked-0"
+        ]
+      }
+    },
+    "clarified_compact_to_clarified_described": {
+      "lost": {
+        "route": [
+          "balanced-heat-h-en-scholar"
+        ]
+      },
+      "gained": {
+        "route": [
+          "balanced-noise-h-en-general_web",
+          "balanced-heat-h-en-general_web"
+        ]
+      }
+    },
+    "original_described_to_clarified_described": {
+      "lost": {},
+      "gained": {
+        "literal": [
+          "im-v1-water-en-echo-0",
+          "im-v1-water-en-unmarked-0",
+          "im-v1-water-fa-echo-1",
+          "im-v1-soil-en-unmarked-0"
+        ]
+      }
+    }
+  },
+  "results": {
+    "original_compact": {
+      "slices": {
+        "route/en": {
+          "total": 12,
+          "passed": 2,
+          "valid": 12,
+          "engine_correct": 2,
+          "cap_hits": 0
+        },
+        "route/fa": {
+          "total": 12,
+          "passed": 0,
+          "valid": 12,
+          "engine_correct": 3,
+          "cap_hits": 0
+        },
+        "control/fa": {
+          "total": 6,
+          "passed": 0,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "control/en": {
+          "total": 6,
+          "passed": 3,
+          "valid": 1,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/echo": {
+          "total": 4,
+          "passed": 3,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/marked": {
+          "total": 4,
+          "passed": 1,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/unmarked": {
+          "total": 4,
+          "passed": 2,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/fa/echo": {
+          "total": 4,
+          "passed": 3,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/fa/marked": {
+          "total": 4,
+          "passed": 2,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 1
+        },
+        "literal/fa/unmarked": {
+          "total": 4,
+          "passed": 1,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        }
+      },
+      "weights_unchanged": true,
+      "seconds": 262.803096955,
+      "input_ids_sha256": "8f98a7f2e1975b6f7964456119cb36744868eee49185e0343c14e93625a8f0a0"
+    },
+    "original_described": {
+      "slices": {
+        "route/en": {
+          "total": 12,
+          "passed": 3,
+          "valid": 12,
+          "engine_correct": 3,
+          "cap_hits": 0
+        },
+        "route/fa": {
+          "total": 12,
+          "passed": 0,
+          "valid": 12,
+          "engine_correct": 2,
+          "cap_hits": 0
+        },
+        "control/fa": {
+          "total": 6,
+          "passed": 0,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "control/en": {
+          "total": 6,
+          "passed": 2,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/echo": {
+          "total": 4,
+          "passed": 3,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/marked": {
+          "total": 4,
+          "passed": 1,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/unmarked": {
+          "total": 4,
+          "passed": 2,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/fa/echo": {
+          "total": 4,
+          "passed": 3,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/fa/marked": {
+          "total": 4,
+          "passed": 2,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 1
+        },
+        "literal/fa/unmarked": {
+          "total": 4,
+          "passed": 1,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        }
+      },
+      "weights_unchanged": true,
+      "seconds": 381.58754051099993,
+      "input_ids_sha256": "1d39cfd38e73d54b65c6e33a577b8736da5bfd4aa49afe37cbe01c7049f606f3"
+    },
+    "clarified_compact": {
+      "slices": {
+        "route/en": {
+          "total": 12,
+          "passed": 2,
+          "valid": 12,
+          "engine_correct": 2,
+          "cap_hits": 0
+        },
+        "route/fa": {
+          "total": 12,
+          "passed": 0,
+          "valid": 10,
+          "engine_correct": 3,
+          "cap_hits": 2
+        },
+        "control/fa": {
+          "total": 6,
+          "passed": 0,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "control/en": {
+          "total": 6,
+          "passed": 2,
+          "valid": 1,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/echo": {
+          "total": 4,
+          "passed": 4,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/marked": {
+          "total": 4,
+          "passed": 1,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/unmarked": {
+          "total": 4,
+          "passed": 4,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/fa/echo": {
+          "total": 4,
+          "passed": 4,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/fa/marked": {
+          "total": 4,
+          "passed": 2,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 2
+        },
+        "literal/fa/unmarked": {
+          "total": 4,
+          "passed": 1,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        }
+      },
+      "weights_unchanged": true,
+      "seconds": 303.05333760100007,
+      "input_ids_sha256": "26c9d4a12f874cadb9b3902944cd939adb9c4a64fbddb4efa708cec9e69d559f"
+    },
+    "clarified_described": {
+      "slices": {
+        "route/en": {
+          "total": 12,
+          "passed": 3,
+          "valid": 12,
+          "engine_correct": 3,
+          "cap_hits": 0
+        },
+        "route/fa": {
+          "total": 12,
+          "passed": 0,
+          "valid": 12,
+          "engine_correct": 2,
+          "cap_hits": 0
+        },
+        "control/fa": {
+          "total": 6,
+          "passed": 0,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "control/en": {
+          "total": 6,
+          "passed": 2,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/echo": {
+          "total": 4,
+          "passed": 4,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/marked": {
+          "total": 4,
+          "passed": 1,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/en/unmarked": {
+          "total": 4,
+          "passed": 4,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/fa/echo": {
+          "total": 4,
+          "passed": 4,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        },
+        "literal/fa/marked": {
+          "total": 4,
+          "passed": 2,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 2
+        },
+        "literal/fa/unmarked": {
+          "total": 4,
+          "passed": 1,
+          "valid": 0,
+          "engine_correct": 0,
+          "cap_hits": 0
+        }
+      },
+      "weights_unchanged": true,
+      "seconds": 395.7296704340001,
+      "input_ids_sha256": "69a273623ea3a291f5e5b00eea76af1f6c3f688cc4caae81c341d69f12cc10ce"
+    }
+  }
+}
