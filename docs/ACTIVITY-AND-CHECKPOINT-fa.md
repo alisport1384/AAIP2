@@ -2047,3 +2047,10 @@ https://arxiv.org/abs/1606.09282
 ۵. تشخیصپسین:queryENهرچهار۱۲/۱۲،FAهرچهار۰/۱۲؛schemaتوضیح‌دارFAهر۱۲موتورgeneral_web. description۷۶۱توکن/system۱۲۲توکناضافه‌کرد؛اثرطول/معناجدا‌نیست. قبلنتیجهرد، منابعچندزبان/حساسیتpromptM-IFEval/POSIXبازپژوهی؛یافته‌شاندرماناینمدلرااثباتنمی‌کند. هیچfewshot/train/epoch/base-switch/merge/export/publishنشد.
 ۶. RESULT/result-metrics/posthocdiagnostic درexperiments/prompt_factor_v1وکانونdocs/current-stageثبتوپوشمی‌شوند. قدمبعدپیشنهادیوهنوزاجرانشدهتفکیکحداقلیqueryفارسیبدونtoolsوengineباqueryآمادهاست؛وظیفهتشخیصیراrouteمحصولنمی‌نامیم. نیازارزیابیمستقلدست‌نخورده؛این۶۰developmentاند. هیچrunفعالباقینیست؛مرحله۵/۶وتکمیل‌محصول/آموزش‌نهاییادعانشد.
 منابع: https://docs.github.com/en/rest/actions/workflows ؛ https://github.blog/changelog/2025-06-03-releases-now-expose-digests-for-release-assets/ ؛ https://aclanthology.org/2025.findings-naacl.344/ ؛ https://aclanthology.org/2024.findings-emnlp.852.pdf
+
+## ادامهٔ کاربر: پیش‌قفل تشخیصcopy/extract/engine/fullroute
+۱. کاربر«ادامه»خواست؛پیشفعالیت وبچندزبان/تفکیکوظیفه،سپسمرجعموجودخواندهشد. نتیجهقبلیدرمانpromptرا‌تأییدنکرد؛تصمیماینمرحلهتشخیصحداقلیبدونآموزشاست.
+۲. مثالنقض«copyیاsubtaskموفقپسroutingحل‌است»باتفاوتprompt/tools/خروجیوoracletopicردشد؛مقالهdecompositionNLGjudgeبازپژوهی،حدتعمیمصریحشد. ۴copy+۲۴extract+۲۴engineباtopicآماده+۲۴fullrouteقدیمی=۷۶fresh،۳۸هرزبان؛فقطrouteابزاردارد. اینتسهیل‌وظیفهتشخیصی‌استنهpipelineمحصولیجدیدیاablationخالص.
+۳. امتیازcopy/extractexactبهcanonical،topic-aliasجدا؛engineexact؛routeهمانscorerقبلی. هیچscorer/schema/Golden/وزنعوضنشد. دوتستجدیدinventory/مرزexact/capواقعاًمحلیpass،compilepass. پروتکلcomponent_v1وکد/workflowپیشdispatchپوشمی‌شوند؛نتیجهنامعلوم،پایشتاپایانوتأییدشواهدالزاماست.
+۴. credentialخصوصیپسازجابجاییمحیطدرمسیرخصوصیموجودنبود؛ازمجوزودسترسیقبلیکاربربرایاحرازهویتمجددبدوندرجدرrepo/reportاستفادهمی‌شود. هیچنیازیدربارهتوکنبهکاربرتکرارنشد. بعدوبdispatchیکdraftمجزاویکdispatchخواهدبود؛آموزش/تعویضbase/انتشارصفر.
+منابع:https://aclanthology.org/2025.findings-naacl.344/ ؛ https://aclanthology.org/2026.emnlp-main.447/ ؛ https://docs.github.com/en/rest/actions/workflows
