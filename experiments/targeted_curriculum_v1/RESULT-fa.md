@@ -39,3 +39,6 @@ builderآرگومان `--targeted-data` دارد: فقط۱۸trainواردtrainو
 https://arxiv.org/pdf/2005.04118 — رفتارآزماییحداقل‌قابلیت/تغییرکنترل‌شده.
 https://www.iana.org/go/rfc2606 — دامنه‌هایساختگیبرایfixtureبدونبرخوردبامنبعواقعی.
 https://huggingface.co/docs/evaluate/considerations — تفکیکtrain/dev/testوحدودنتیجه‌گیری.
+
+## نتیجهٔ remote
+کد/بسته در `8888f41` پوش شد. دقیقاً یک dispatch از workflow442268836 انجام شد؛ run **47556079657** روی همان SHA تا پایان پایش و **success** شد. جزئیات در `remote-ci.json`؛ این اجرای۱۴تستداده‌است،نهآموزش/آزمونکیفیتمدل. هیچrunفعالینمانده است.

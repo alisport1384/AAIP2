@@ -1,0 +1,47 @@
+{
+  "run_id": 47556079657,
+  "head_sha": "8888f41188db396328521259bbcbd853428fb173",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/alisport1384/AAIP2/actions/runs/47556079657",
+  "jobs": [
+    {
+      "name": "regression",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install pytest numpy pyyaml pydantic",
+          "conclusion": "success"
+        },
+        {
+          "name": "Replay intake, corrected targets, DPO split and existing Phase5 gates",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}
