@@ -1,0 +1,61 @@
+name: AAIP2 real ARMv7 and Win32 build screening
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch fixed inference runtime
+        run: |
+          git clone --filter=blob:none https://github.com/ggml-org/llama.cpp runtime
+          git -C runtime checkout a4e5552dbbb8128d5a3335b7dafba40a45a24eac
+      - name: Build actual 32-bit ARMv7 ABI
+        run: |
+          mkdir -p public_reports/platform
+          NDK=$(find /usr/local/lib/android/sdk/ndk -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          echo "$NDK" > public_reports/platform/android-toolchain.txt
+          cmake -S runtime -B android-build -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" -DANDROID_ABI=armeabi-v7a -DANDROID_PLATFORM=android-24 -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_LLAMAFILE=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=OFF -DCMAKE_BUILD_TYPE=Release
+          cmake --build android-build --target llama-cli -j 2
+          file android-build/bin/llama-cli | tee public_reports/platform/android-file.txt
+          readelf -h android-build/bin/llama-cli > public_reports/platform/android-elf.txt
+          grep -q ELF32 public_reports/platform/android-elf.txt
+          grep -q ARM public_reports/platform/android-elf.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android32-build-evidence
+          path: public_reports/platform/
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch fixed inference runtime
+        run: |
+          git clone --filter=blob:none https://github.com/ggml-org/llama.cpp runtime
+          git -C runtime checkout a4e5552dbbb8128d5a3335b7dafba40a45a24eac
+      - name: Build and launch Win32 executable on 64-bit Windows host
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force public_reports/platform
+          cmake -S runtime -B win32-build -A Win32 -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_LLAMAFILE=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=OFF
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build win32-build --config Release --target llama-cli -j 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = 'win32-build/bin/Release/llama-cli.exe'
+          $b = [System.IO.File]::ReadAllBytes((Resolve-Path $exe))
+          $offset = [BitConverter]::ToInt32($b, 0x3c)
+          $machine = [BitConverter]::ToUInt16($b, $offset + 4)
+          "PE machine: $machine ; expected 332 (i386)" | Out-File public_reports/platform/windows-machine.txt
+          if ($machine -ne 332) { throw 'not an x86 32-bit executable' }
+          & $exe --version 2>&1 | Out-File public_reports/platform/windows-version.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows32-build-evidence
+          path: public_reports/platform/

@@ -1,0 +1,151 @@
+{
+  "run_id": 47559808095,
+  "head_sha": "44872737d625dba88272dfe850b25761cbd502e7",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "url": "https://github.com/alisport1384/AAIP2/actions/runs/47559808095",
+  "jobs": [
+    {
+      "name": "first (control_corrected_old)",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/cpu-env",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/aaip2_targeted_comparison.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/cpu-env",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "first (candidate_targeted)",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/cpu-env",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/aaip2_targeted_comparison.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/cpu-env",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "second (control_corrected_old)",
+      "conclusion": "cancelled",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/cpu-env",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/aaip2_targeted_comparison.py",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run ./.github/actions/cpu-env",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@v5",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "name": "second (candidate_targeted)",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/cpu-env",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/aaip2_targeted_comparison.py",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Post Run ./.github/actions/cpu-env",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@v5",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "evaluate",
+      "conclusion": "cancelled",
+      "steps": []
+    },
+    {
+      "name": "finalize",
+      "conclusion": "cancelled",
+      "steps": []
+    }
+  ]
+}

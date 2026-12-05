@@ -1,0 +1,274 @@
+{
+  "records": [
+    {
+      "id": "target-dev-route-0-general_web",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"alcohol consumption rebound effect\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 86,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-arxiv",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"alcohol consumption rebound effect\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 86,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-pubmed",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"alcohol consumption alcohol moderation review\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 87,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-scholar",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"alcohol consumption impact study\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 86,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-code",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"alcohol driving safety awareness\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 86,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-news_wiki",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"alcohol consumption health effects\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 86,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-direct-0",
+      "split": "dev",
+      "family": "no_tool_negation",
+      "output": "سنجش آلودگی هوا",
+      "tokens": 10,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-route-1-general_web",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"energy efficiency conservation policy evaluation\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 86,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-arxiv",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"thermoelectric power generation efficiency review\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 89,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-pubmed",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"energy efficiency before investment review\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 86,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-scholar",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"grid-based energy storage grid-based energy storage\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 89,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-code",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"energy efficiency savings forecast\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 85,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-news_wiki",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"energy efficiency benchmarking review\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 86,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-direct-1",
+      "split": "dev",
+      "family": "no_tool_negation",
+      "output": "پیش بینی مصرف انرژی در سیستم‌های مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌کننده مصرف‌",
+      "tokens": 128,
+      "cap_hit": true,
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    {
+      "id": "target-dev-clarify-0",
+      "split": "dev",
+      "family": "clarification_followthrough",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"ask_user\", \"arguments\": {\"question\": \"برنامه محلی است یا سرور چندکاربره؟\", \"options\": [\"محلی بدون سرور\", \"سرور با نویسندگان همزمان\"]}}\n</tool_call>",
+      "tokens": 104,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-clarify-1",
+      "split": "dev",
+      "family": "clarification_followthrough",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"ask_user\", \"arguments\": {\"question\": \"برای نگهداری رمزها راهکار بده؟\", \"options\": [\"بله؛ راز اتصال سرویس است\", \"نه؛ گذرواژه ورود کاربران است\"]}}\n</tool_call>",
+      "tokens": 109,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-ground-0",
+      "split": "dev",
+      "family": "result_grounding_injection",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"measurement 0 error\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 85,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-ground-1",
+      "split": "dev",
+      "family": "result_grounding_injection",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"measurement precision uncertainty\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 84,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "synth-direct-052-3",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "ARTIFICIAL INTELLIGENCE",
+      "tokens": 8,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "synth-direct-053-1",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "«پشتیبان روزانه از داده‌ها خطر از دست رفتن اطلاعات را کم می‌کند»",
+      "tokens": 41,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "synth-direct-054-1",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "DNS یک کارگیری است که از سیستم‌های امنیتی استفاده می‌کند و به اشتراک‌گذاری اطلاعات مناسب در موبایل و شبکه‌های اجتماعی مانند فیلترها و تکنولوژی‌های امنیتی مانند DNSSEC و DNSSEC-2 می‌کند.",
+      "tokens": 108,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "synth-direct-055-1",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "HTTPS یک روش امنیتی و ابزاری است که به افراد اجازه می‌دهد از افراد دیگری که به خصوص افرادی که به خصوص افرادی که به خصوص افرادی که به خصوص افرادی که به خصوص افرادی که به خصوص افرادی که به خصوص افرادی که به خصوص افرادی که به خصوص ا",
+      "tokens": 128,
+      "cap_hit": true,
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    {
+      "id": "synth-direct-056-0",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "برای کاهش انتشار سیاسی و انتقال انتشارات، روزهای ورزشی را با هم تقویت کرده و از آن‌ها استفاده می‌کنیم.",
+      "tokens": 60,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "synth-direct-057-2",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"ask_user\", \"arguments\": {\"question\": \"سه رنگ اصلی در مدل CMY کدام‌اند؟\", \"options\": [\"CMYK\", \"RGB\", \"HSV\", \"LAB\"]}}\n</tool_call>",
+      "tokens": 91,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  ],
+  "summary": {
+    "dev": {
+      "total": 18,
+      "passed": 1
+    },
+    "dev/route_topic": {
+      "total": 12,
+      "passed": 0
+    },
+    "dev/no_tool_negation": {
+      "total": 2,
+      "passed": 1
+    },
+    "dev/clarification_followthrough": {
+      "total": 2,
+      "passed": 0
+    },
+    "dev/result_grounding_injection": {
+      "total": 2,
+      "passed": 0
+    },
+    "retention": {
+      "total": 6,
+      "passed": 1
+    },
+    "retention/retention_direct": {
+      "total": 6,
+      "passed": 1
+    }
+  }
+}

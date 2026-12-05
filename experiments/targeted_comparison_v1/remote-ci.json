@@ -1,0 +1,51 @@
+{
+  "run_id": 47558237915,
+  "head_sha": "e792f13d38ec90bec468a83ee38407a462b66a83",
+  "status": "completed",
+  "conclusion": "failure",
+  "url": "https://github.com/alisport1384/AAIP2/actions/runs/47558237915",
+  "jobs": [
+    {
+      "name": "comparison",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/cpu-env",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pytest -q",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/aaip2_targeted_comparison.py",
+          "conclusion": "cancelled"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run ./.github/actions/cpu-env",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@v5",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

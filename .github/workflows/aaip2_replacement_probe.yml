@@ -1,0 +1,23 @@
+name: AAIP2 alternative model screening CPU (no replacement)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: src:scripts
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - run: python scripts/aaip2_replacement_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replacement-probe-evidence
+          path: public_reports/replacement-probe/

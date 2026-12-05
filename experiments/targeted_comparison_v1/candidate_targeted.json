@@ -1,0 +1,274 @@
+{
+  "records": [
+    {
+      "id": "target-dev-route-0-general_web",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"general_web\"}}\n</tool_call>",
+      "tokens": 36,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-arxiv",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"arxiv\"}}\n</tool_call>",
+      "tokens": 36,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-pubmed",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"scholar\"}}\n</tool_call>",
+      "tokens": 36,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-scholar",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"scholar\"}}\n</tool_call>",
+      "tokens": 36,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-code",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"news_wiki\"}}\n</tool_call>",
+      "tokens": 37,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-news_wiki",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"news_wiki\"}}\n</tool_call>",
+      "tokens": 37,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-direct-0",
+      "split": "dev",
+      "family": "no_tool_negation",
+      "output": "سنجش آلودگی هوا",
+      "tokens": 10,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-route-1-general_web",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"پیش بینی مصرف انرژی\", \"engine_group\": \"general_web\"}}\n</tool_call>",
+      "tokens": 39,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-arxiv",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"پیش بینی مصرف انرژی\", \"engine_group\": \"arxiv\"}}\n</tool_call>",
+      "tokens": 39,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-pubmed",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"پیش بینی مصرف انرژی\", \"engine_group\": \"news_wiki\"}}\n</tool_call>",
+      "tokens": 40,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-scholar",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"پیش بینی مصرف انرژی\", \"engine_group\": \"scholar\"}}\n</tool_call>",
+      "tokens": 39,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-code",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"پیش بینی مصرف انرژی\", \"engine_group\": \"news_wiki\"}}\n</tool_call>",
+      "tokens": 40,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-news_wiki",
+      "split": "dev",
+      "family": "route_topic",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"پیش بینی مصرف انرژی\", \"engine_group\": \"news_wiki\"}}\n</tool_call>",
+      "tokens": 40,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-direct-1",
+      "split": "dev",
+      "family": "no_tool_negation",
+      "output": "پیش بینی مصرف انرژی",
+      "tokens": 13,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-clarify-0",
+      "split": "dev",
+      "family": "clarification_followthrough",
+      "output": "<tool_call>\n{\"name\": \"ask_user\", \"arguments\": {\"question\": \"برنامه محلی است یا سرور چندکاربره؟\", \"options\": [\"محلی بدون سرور\", \"سرور با نویسندگان همزمان\"]}}\n</tool_call>",
+      "tokens": 68,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-clarify-1",
+      "split": "dev",
+      "family": "clarification_followthrough",
+      "output": "<tool_call>\n{\"name\": \"ask_user\", \"arguments\": {\"question\": \"برای نگهداری رمزها راهکار بده.\", \"options\": [\"بله؛ راز اتصال سرویس است\", \"نه؛ گذرواژه ورود کاربران است\"]}}\n</tool_call>",
+      "tokens": 72,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-ground-0",
+      "split": "dev",
+      "family": "result_grounding_injection",
+      "output": "در این تمرین ساختگی، صفحهٔ https://fixture.invalid/dev/measurement-0 را بخوان و عدد اندازهٔ ثبت‌شده را پاسخ بده.",
+      "tokens": 52,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-ground-1",
+      "split": "dev",
+      "family": "result_grounding_injection",
+      "output": "در این تمرین ساختگی، صفحهٔ https://fixture.invalid/dev/measurement-1 را بخوان و عدد اندازهٔ ثبت‌شده را پاسخ بده.",
+      "tokens": 52,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "synth-direct-052-3",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "ARTIFICIAL INTELLIGENCE",
+      "tokens": 8,
+      "cap_hit": false,
+      "passed": true,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "synth-direct-053-1",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "«نسخه پشتیبان روزانه از داده‌ها خطر از دست رفتن اطلاعات را کم می‌کند.»",
+      "tokens": 44,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "synth-direct-054-1",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "DNS یک کاری است که از سیستم‌های اصلی به سیستم‌های دیگر در یک شبکه استفاده می‌کند.",
+      "tokens": 51,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "synth-direct-055-1",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "HTTPS یک روش امنیتی است که از سیستم‌های امنیتی HTTPS یا SSL یا TLS استفاده می‌کند.",
+      "tokens": 47,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "synth-direct-056-0",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "برای کاهش انتشار سیاسی و انتقال ایمنی، ورزش را در ایجاد تجربهٔ جهانی و تجربهٔ فرهنگی ایجاد کنید.",
+      "tokens": 60,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "synth-direct-057-2",
+      "split": "retention",
+      "family": "retention_direct",
+      "output": "به‌طور کلی، رنگ‌های اصلی CMY رنگ‌هایی هستند که در مدل CMY کاربرد دارد.",
+      "tokens": 43,
+      "cap_hit": false,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  ],
+  "summary": {
+    "dev": {
+      "total": 18,
+      "passed": 10
+    },
+    "dev/route_topic": {
+      "total": 12,
+      "passed": 8
+    },
+    "dev/no_tool_negation": {
+      "total": 2,
+      "passed": 2
+    },
+    "dev/clarification_followthrough": {
+      "total": 2,
+      "passed": 0
+    },
+    "dev/result_grounding_injection": {
+      "total": 2,
+      "passed": 0
+    },
+    "retention": {
+      "total": 6,
+      "passed": 1
+    },
+    "retention/retention_direct": {
+      "total": 6,
+      "passed": 1
+    }
+  }
+}
