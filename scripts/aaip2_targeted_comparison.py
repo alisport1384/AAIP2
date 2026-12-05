@@ -94,12 +94,13 @@ def main():
   model=get_peft_model(model,LoraConfig(r=8,lora_alpha=16,lora_dropout=0.,target_modules=plan['target_modules'],task_type='CAUSAL_LM'))
   limit=int(os.environ.get('COMPARISON_STOP','18'));startstep=0;state=None
   available={a['name'] for a in store.assets()}
-  for checkpoint_step in [18,9]:
+  for checkpoint_step in range(18,0,-3):
    if checkpoint_step<=limit and label+'-step-'+str(checkpoint_step)+'.tar.sha256' in available:
     store.restore_directory(label+'-step-'+str(checkpoint_step)+'.tar',work)
     del model;gc.collect();model=PeftModel.from_pretrained(load(),work/(label+'-checkpoint'),is_trainable=True);model.config.use_cache=False
     state=torch.load(work/(label+'-checkpoint/training_state.pt'),map_location='cpu',weights_only=False)
     assert state['arm']==label and state['step']==checkpoint_step;startstep=checkpoint_step;break
+  model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant':False});model.enable_input_require_grads()
   params=[v for v in model.parameters() if v.requires_grad];opt=torch.optim.AdamW(params,lr=6e-5,weight_decay=.01);feats=features(rows);trace=[]
   if state is not None:
    opt.load_state_dict(state['optimizer']);torch.set_rng_state(state['torch_rng']);random.setstate(state['python_rng'])
@@ -112,9 +113,10 @@ def main():
     logits=model(input_ids=ids,attention_mask=torch.ones_like(ids),logits_to_keep=torch.tensor([j-1 for j in pos]),use_cache=False).logits
     loss=torch.nn.functional.cross_entropy(logits[0].float(),torch.tensor([feat['labels'][j] for j in pos]));assert torch.isfinite(loss)
     (loss/2).backward();losses.append(float(loss.detach()))
+    del logits,loss,ids
    grad=float(torch.nn.utils.clip_grad_norm_(params,1.));assert math.isfinite(grad) and grad>0;opt.step()
    trace.append({'step':i+1,'skill_loss':losses[0],'replay_loss':losses[1],'gradient_norm':grad});save(label+'-trace',trace);print('TRAIN',label,i+1,losses,flush=True)
-   if (i+1)%9==0:
+   if (i+1)%3==0:
     ck=work/(label+'-checkpoint');model.save_pretrained(ck);tok.save_pretrained(ck)
     torch.save({'step':i+1,'optimizer':opt.state_dict(),'torch_rng':torch.get_rng_state(),'python_rng':random.getstate(),'arm':label},ck/'training_state.pt');store.upload_directory(ck,label+'-step-'+str(i+1)+'.tar')
   if stage=='train':
