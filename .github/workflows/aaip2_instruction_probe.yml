@@ -1,0 +1,31 @@
+name: AAIP2 bilingual instruction matrix inference CPU
+on:
+  workflow_dispatch:
+    inputs:
+      probe_release_id:
+        type: string
+        required: true
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      PROBE_RELEASE_ID: ${{ inputs.probe_release_id }}
+      PYTHONPATH: src
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - run: PYTHONPATH=src pytest -q
+      - name: Bilingual instruction matrix no updates
+        run: python scripts/aaip2_instruction_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: instruction-evidence
+          path: public_reports/

@@ -1835,3 +1835,8 @@ https://arxiv.org/abs/2001.06782
 https://docs.pytorch.org/docs/main/notes/autograd.html
 https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow
 https://arxiv.org/abs/2401.05605
+
+## درخواست ادامه: تفکیک توان کپی، علامت‌خوانی و استخراج موضوع
+۱. قبلخواندنگزارشCheckListوب‌پژوهیشد؛آخریننتیجهcopy/gradientوگزارشواحدdocsخواندهشد. شروطکاربرنتیجهواقعی،جستجوپیشفعالیت،مثالنقض/بازپژوهی،ثبتعلل/تصمیموپایشتاپایانCPUفقطAAIP2حفظشدند.
+۲. فرض«copyحالتعلامتدارپاسپسفهممعنایی»بامثالبازگوییفقطعبارتنشانه‌گذاری‌شدهبدوناستخراجموضوعردشد؛taskهاجداقفلشدند. containsهمنمونهٔجملهطولانیراپاسمیکندولیextractonlyنیست؛IFEvalپیشپیاده‌سازیپژوهیشدوازابتداexactprimaryوcontainssecondaryجداماندند.
+۳. تصمیمبدونآموزش:ماتریس۲موضوع×۲زبان×۳task×۲formبرسهوزن،۷۲تولید. ۲تستمحلیpassوسینتکسpass؛پروتکلexperiments/instruction_matrix_v1/PROTOCOL-fa.mdقبلنتیجه؛توصیفینهrelease. کپیعلامتدارعمداًپاسخرادرمتنمی‌دهد،به‌عنوانتستecho/سطحیبرچسبخورده،نهشاهدتعمیمموضوعیابزار.
