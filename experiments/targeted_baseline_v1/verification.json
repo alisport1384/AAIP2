@@ -1,0 +1,116 @@
+{
+  "records": 36,
+  "unique_ids": 36,
+  "rescoring_parity": true,
+  "weight_matches_prior_foundation_audit": true,
+  "dev_routes": [
+    {
+      "id": "target-dev-route-0-general_web",
+      "expected_engine": "general_web",
+      "actual_engine": "general_web",
+      "query": "alcohol consumption rebound effect",
+      "expected_topic": "سنجش آلودگی هوا",
+      "engine_correct": true,
+      "exact_topic_correct": false
+    },
+    {
+      "id": "target-dev-route-0-arxiv",
+      "expected_engine": "arxiv",
+      "actual_engine": "general_web",
+      "query": "alcohol consumption rebound effect",
+      "expected_topic": "سنجش آلودگی هوا",
+      "engine_correct": false,
+      "exact_topic_correct": false
+    },
+    {
+      "id": "target-dev-route-0-pubmed",
+      "expected_engine": "pubmed",
+      "actual_engine": "general_web",
+      "query": "alcohol consumption alcohol moderation review",
+      "expected_topic": "سنجش آلودگی هوا",
+      "engine_correct": false,
+      "exact_topic_correct": false
+    },
+    {
+      "id": "target-dev-route-0-scholar",
+      "expected_engine": "scholar",
+      "actual_engine": "general_web",
+      "query": "alcohol consumption impact study",
+      "expected_topic": "سنجش آلودگی هوا",
+      "engine_correct": false,
+      "exact_topic_correct": false
+    },
+    {
+      "id": "target-dev-route-0-code",
+      "expected_engine": "code",
+      "actual_engine": "general_web",
+      "query": "alcohol driving safety awareness",
+      "expected_topic": "سنجش آلودگی هوا",
+      "engine_correct": false,
+      "exact_topic_correct": false
+    },
+    {
+      "id": "target-dev-route-0-news_wiki",
+      "expected_engine": "news_wiki",
+      "actual_engine": "general_web",
+      "query": "alcohol consumption health effects",
+      "expected_topic": "سنجش آلودگی هوا",
+      "engine_correct": false,
+      "exact_topic_correct": false
+    },
+    {
+      "id": "target-dev-route-1-general_web",
+      "expected_engine": "general_web",
+      "actual_engine": "general_web",
+      "query": "energy efficiency conservation policy evaluation",
+      "expected_topic": "پیش بینی مصرف انرژی",
+      "engine_correct": true,
+      "exact_topic_correct": false
+    },
+    {
+      "id": "target-dev-route-1-arxiv",
+      "expected_engine": "arxiv",
+      "actual_engine": "general_web",
+      "query": "thermoelectric power generation efficiency review",
+      "expected_topic": "پیش بینی مصرف انرژی",
+      "engine_correct": false,
+      "exact_topic_correct": false
+    },
+    {
+      "id": "target-dev-route-1-pubmed",
+      "expected_engine": "pubmed",
+      "actual_engine": "general_web",
+      "query": "energy efficiency before investment review",
+      "expected_topic": "پیش بینی مصرف انرژی",
+      "engine_correct": false,
+      "exact_topic_correct": false
+    },
+    {
+      "id": "target-dev-route-1-scholar",
+      "expected_engine": "scholar",
+      "actual_engine": "general_web",
+      "query": "grid-based energy storage grid-based energy storage",
+      "expected_topic": "پیش بینی مصرف انرژی",
+      "engine_correct": false,
+      "exact_topic_correct": false
+    },
+    {
+      "id": "target-dev-route-1-code",
+      "expected_engine": "code",
+      "actual_engine": "general_web",
+      "query": "energy efficiency savings forecast",
+      "expected_topic": "پیش بینی مصرف انرژی",
+      "engine_correct": false,
+      "exact_topic_correct": false
+    },
+    {
+      "id": "target-dev-route-1-news_wiki",
+      "expected_engine": "news_wiki",
+      "actual_engine": "general_web",
+      "query": "energy efficiency benchmarking review",
+      "expected_topic": "پیش بینی مصرف انرژی",
+      "engine_correct": false,
+      "exact_topic_correct": false
+    }
+  ]
+}

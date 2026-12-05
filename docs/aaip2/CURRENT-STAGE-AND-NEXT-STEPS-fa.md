@@ -92,3 +92,6 @@ run47519349372 با کد24e7661 موفق تمام شد؛ ۲۵۰تستCI،۱۸۰�
 ## بستهٔ توسعهٔ هدفمند افزوده شد
 ۱۸trainو۱۸devساختگیبابررسیengine+موضوع،عدمابزار،ادامهaskuserوgroundingباتزریق؛builderوprepareواقعیبهآنوصلشدند. بازسازی۷۲۳train/۴۹valباoverlapexactصفر،۱۴تستمحلیpass.گیتبی‌ربط/JSONموضوعغلط/۹۹۹را۰از۳۶پاسمی‌دهد؛اینارزیاب‌تستاستنهکیفیتمدل.گامبعدbaselinecheckpoint/runtimeدقیقپیشازtrain؛آموزشجدیدهنوزشروع‌نشده. گزارشexperiments/targeted_curriculum_v1/RESULT-fa.md.
 تأییدremoteبستهٔهدفمند:run47556079657روی8888f41موفقوتاپایانپایششد؛اینفقط۱۴تسترگرسیونبدونمدلاست.
+
+## baseline واقعی تکمیل شد
+run47556307618موفق؛fullpytestدرCI۲۶۷pass۵warning.اماdevمدلproject_after110فقط۱/۱۸:route۰/۱۲،no-tool۱/۲،askfollowthrough۰/۲،grounding۰/۲.۳۶generationصفرupdate،وزنثابتوهشقبلیبرابر؛گواهفاز۱اصلییاپروژهشخصیدیگرنیست. گزارشexperiments/targeted_baseline_v1/RESULT-fa.md. مرحلهبعدtrainمقایسه‌ایمحدودباگیتعدم‌افت؛هنوزtrainجدیدdispatchنشدهوهیچrunفعالنیست.
