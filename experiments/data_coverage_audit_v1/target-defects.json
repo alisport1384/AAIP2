@@ -1,0 +1,96 @@
+[
+  {
+    "id": "synth-direct-050-2",
+    "issue": "array_requested_object_target",
+    "user": "این سه مورد را به آرایهٔ JSON تبدیل کن: شیر، نان، پنیر.",
+    "target": "{\"items\": [\"شیر\", \"نان\", \"پنیر\"]}"
+  },
+  {
+    "id": "synth-direct-050-1",
+    "issue": "array_requested_object_target",
+    "user": "این سه مورد را به آرایهٔ JSON تبدیل کن: شیر، نان، پنیر.",
+    "target": "{\"items\": [\"شیر\", \"نان\", \"پنیر\"]}"
+  },
+  {
+    "id": "synth-direct-050-0",
+    "issue": "array_requested_object_target",
+    "user": "این سه مورد را به آرایهٔ JSON تبدیل کن: شیر، نان، پنیر.",
+    "target": "{\"items\": [\"شیر\", \"نان\", \"پنیر\"]}"
+  },
+  {
+    "id": "synth-direct-027-1",
+    "issue": "array_requested_object_target",
+    "user": "این چهار مورد را به آرایهٔ JSON تبدیل کن: میز، صندلی، در، پنجره.",
+    "target": "{\"items\": [\"میز\", \"صندلی\", \"در\", \"پنجره\"]}"
+  },
+  {
+    "id": "synth-direct-011-0",
+    "issue": "array_requested_object_target",
+    "user": "این سه مورد را به آرایهٔ JSON تبدیل کن: کتاب، دفتر، قلم.",
+    "target": "{\"items\": [\"کتاب\", \"دفتر\", \"قلم\"]}"
+  },
+  {
+    "id": "synth-route-158-505",
+    "issue": "requested_error_reproduction_but_target_only_prints_shape",
+    "user": "خطای `ValueError: shapes not aligned` در numpy را با یک اجرای واقعی بازتولید و بررسی کن.",
+    "target": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"bash\", \"arguments\": {\"command\": \"python3 -c \\\"import numpy as np; print(np.zeros((3,2)).shape)\\\"\"}}\n</tool_call>",
+    "manual_exact_command_check": {
+      "exit_code": 0,
+      "stdout": "(3, 2)\n",
+      "stderr": ""
+    }
+  },
+  {
+    "id": "synth-direct-027-3",
+    "issue": "array_requested_object_target",
+    "user": "این چهار مورد را به آرایهٔ JSON تبدیل کن: میز، صندلی، در، پنجره.",
+    "target": "{\"items\": [\"میز\", \"صندلی\", \"در\", \"پنجره\"]}"
+  },
+  {
+    "id": "synth-direct-011-2",
+    "issue": "array_requested_object_target",
+    "user": "این سه مورد را به آرایهٔ JSON تبدیل کن: کتاب، دفتر، قلم.",
+    "target": "{\"items\": [\"کتاب\", \"دفتر\", \"قلم\"]}"
+  },
+  {
+    "id": "synth-route-159-505",
+    "issue": "requested_error_reproduction_but_target_only_prints_shape",
+    "user": "خطای `ValueError: shapes not aligned` در numpy را با یک اجرای واقعی بازتولید و بررسی کن.",
+    "target": "<think>\nبرای پاسخ دقیق و مستند، ابزار مناسب را فراخوانی می‌کنم.\n</think>\n<tool_call>\n{\"name\": \"bash\", \"arguments\": {\"command\": \"python3 -c \\\"import numpy as np; print(np.zeros((3,2)).shape)\\\"\"}}\n</tool_call>",
+    "manual_exact_command_check": {
+      "exit_code": 0,
+      "stdout": "(3, 2)\n",
+      "stderr": ""
+    }
+  },
+  {
+    "id": "synth-direct-050-3",
+    "issue": "array_requested_object_target",
+    "user": "این سه مورد را به آرایهٔ JSON تبدیل کن: شیر، نان، پنیر.",
+    "target": "{\"items\": [\"شیر\", \"نان\", \"پنیر\"]}"
+  },
+  {
+    "id": "synth-direct-011-1",
+    "issue": "array_requested_object_target",
+    "user": "این سه مورد را به آرایهٔ JSON تبدیل کن: کتاب، دفتر، قلم.",
+    "target": "{\"items\": [\"کتاب\", \"دفتر\", \"قلم\"]}"
+  },
+  {
+    "id": "synth-direct-027-0",
+    "issue": "array_requested_object_target",
+    "user": "این چهار مورد را به آرایهٔ JSON تبدیل کن: میز، صندلی، در، پنجره.",
+    "target": "{\"items\": [\"میز\", \"صندلی\", \"در\", \"پنجره\"]}"
+  },
+  {
+    "id": "synth-direct-011-3",
+    "issue": "array_requested_object_target",
+    "user": "این سه مورد را به آرایهٔ JSON تبدیل کن: کتاب، دفتر، قلم.",
+    "target": "{\"items\": [\"کتاب\", \"دفتر\", \"قلم\"]}"
+  },
+  {
+    "id": "synth-direct-027-2",
+    "issue": "array_requested_object_target",
+    "user": "این چهار مورد را به آرایهٔ JSON تبدیل کن: میز، صندلی، در، پنجره.",
+    "target": "{\"items\": [\"میز\", \"صندلی\", \"در\", \"پنجره\"]}"
+  }
+]

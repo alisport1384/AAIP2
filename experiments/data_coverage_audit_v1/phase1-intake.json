@@ -1,0 +1,63 @@
+{
+  "train": {
+    "rows": 13544,
+    "unique_messages": 12322,
+    "sha256": "0a624717ba8f9f2a683b66405a793955d24dca72dfb548e025e48b21bdf4ea35",
+    "keys": [
+      "id",
+      "source",
+      "language",
+      "has_thinking",
+      "is_multiturn",
+      "estimated_tokens",
+      "messages"
+    ],
+    "roles": {
+      "system": 13544,
+      "user": 16941,
+      "assistant": 16941
+    },
+    "metadata_language": {
+      "en": 1741,
+      "fa": 11803
+    }
+  },
+  "filter_estimate": {
+    "eligible_by_loader_conditions": 12076,
+    "empty_or_over_2500_chars": 1435,
+    "cjk_by_actual_loader_regex": 33
+  },
+  "actual_loader_default": {
+    "returned": 120,
+    "unique_messages": 118,
+    "all_marked_fa": true,
+    "original_metadata_languages": {
+      "fa": 108,
+      "en": 12
+    }
+  },
+  "val": {
+    "rows": 500,
+    "unique_messages": 500,
+    "sha256": "52dc9cd7b2c5be91a8947113cfceb7b8a12798797643c1a763b5e362216c4d3b",
+    "keys": [
+      "id",
+      "source",
+      "language",
+      "has_thinking",
+      "is_multiturn",
+      "estimated_tokens",
+      "messages"
+    ],
+    "roles": {
+      "system": 500,
+      "user": 645,
+      "assistant": 645
+    },
+    "metadata_language": {
+      "fa": 429,
+      "en": 71
+    }
+  },
+  "train_val_exact_messages_overlap": 0
+}

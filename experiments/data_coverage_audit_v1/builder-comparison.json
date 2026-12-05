@@ -1,0 +1,35 @@
+{
+  "default": {
+    "core_train_rows": 696,
+    "replay": {
+      "train_rows": 237,
+      "unique_conversations": 25,
+      "unique_user_turn_texts": 29,
+      "val_rows": 4,
+      "sample_train_ids": [
+        "ep5-replay-seed-direct-04-rp55",
+        "ep5-replay-seed-direct-01",
+        "ep5-replay-seed-direct-02-rp161"
+      ]
+    },
+    "core_exact_split_overlap": 0,
+    "core_normalized_user_overlap": 0,
+    "archive_default_train_sha_equal": true
+  },
+  "external_default_cap": {
+    "core_train_rows": 696,
+    "replay": {
+      "train_rows": 237,
+      "unique_conversations": 125,
+      "unique_user_turn_texts": 144,
+      "val_rows": 22,
+      "sample_train_ids": [
+        "ep5-ext-replay-4884",
+        "ep5-replay-seed-think-07",
+        "ep5-ext-replay-2055"
+      ]
+    },
+    "core_exact_split_overlap": 0,
+    "core_normalized_user_overlap": 0
+  }
+}
