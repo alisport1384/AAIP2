@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import defaultdict
 import torch
 from transformers import AutoTokenizer,AutoModelForCausalLM,GenerationConfig,set_seed
-from peft import LoraConfig,get_peft_model
+from peft import LoraConfig,get_peft_model,PeftModel
 import aaip2_run as p
 from aaip.training.durable import DraftStore,sha256
 from aaip.training.loss_masking import build_masked_example
@@ -50,7 +50,9 @@ def main():
   return result
  replayf=features(replay);arms={'control_corrected_old':control,'candidate_targeted':target}
  plan={'steps_per_arm':STEPS,'examples_per_update':2,'target_replay_ratio_rows':.5,'lr':6e-5,'optimizer':'AdamW','rank':8,'alpha':16,'dropout':0.,'target_modules':['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'],'loss':'equal per-conversation mean assistant-only causal cross entropy','seed':42,'source_weights_sha256':expected,'tokenizer_revision':p.MODEL_REVISION,'training_updates_planned':36,'release_approved':False,'scope':'Bounded data-content comparison, not full 723-row training or final certification','replay_ids':[r['id'] for r in replay],'arm_ids':{k:[r['id'] for r in rows] for k,rows in arms.items()},'retention_ids':[r['id'] for r in retention],'dev_ids':[r['row']['id'] for r in dev]}
- save('plan',plan);store.upload_directory(out,'comparison-plan.tar')
+ save('plan',plan)
+ stage=os.environ.get('COMPARISON_STAGE','all');arm=os.environ.get('COMPARISON_ARM','candidate_targeted')
+ if stage=='all':store.upload_directory(out,'comparison-plan.tar')
  cfg=GenerationConfig(do_sample=False,num_beams=1,use_cache=True,max_new_tokens=128,repetition_penalty=1.,bos_token_id=tok.bos_token_id,eos_token_id=tok.eos_token_id,pad_token_id=tok.pad_token_id)
  inputs=[]
  for item in checks:
@@ -66,13 +68,43 @@ def main():
    for k in [r['split'],r['split']+'/'+r['family']]:summary[k]['total']+=1;summary[k]['passed']+=int(r['passed'])
   result={'records':rs,'summary':dict(summary)};save(label,result);store.upload_directory(out,'comparison-'+label+'.tar');return result
  def load():return AutoModelForCausalLM.from_pretrained(base,dtype=torch.float32,attn_implementation='eager')
- model=load();model.requires_grad_(False);before=evaluate(model,'before');del model;gc.collect()
+ if stage=='all':
+  model=load();model.requires_grad_(False);before=evaluate(model,'before');del model;gc.collect()
+ else:
+  store.restore_directory('comparison-before.tar',out.parent)
+  before=json.loads((out/'before.json').read_text())
+ if stage=='eval':
+  store.restore_directory(arm+'-step-18.tar',work)
+  model=PeftModel.from_pretrained(load(),work/(arm+'-checkpoint'));model.requires_grad_(False)
+  evaluate(model,arm);print('EVAL_STAGE_COMPLETE',arm,flush=True);return
+ if stage=='final':
+  results={}
+  for label in arms:
+   store.restore_directory('comparison-'+label+'.tar',out.parent)
+   results[label]=json.loads((out/(label+'.json')).read_text())
+  baseline_pass={r['id'] for r in before['records'] if r['passed']}
+  retained=all(r['passed'] for r in results['candidate_targeted']['records'] if r['id'] in baseline_pass)
+  c=results['candidate_targeted']['summary']['dev']['passed'];k=results['control_corrected_old']['summary']['dev']['passed'];b=before['summary']['dev']['passed']
+  report={'before':before,'arms':results,'steps_per_arm':18,'total_optimizer_updates_completed':36,'generations':72,'base_weights_unchanged':sha256(base/'model.safetensors')==expected,'candidate_improves_dev':c>max(b,k),'preserves_all_previously_passing_dev_and_retention':retained,'release_approved':False,'caveat':'Small development comparison, not final certification; original runner lost 3 non-durable control updates; resumed from full step9 state.'}
+  save('report',report);store.upload_directory(out,'comparison-final.tar');print('COMPARISON_COMPLETE',c,k,b,retained,flush=True);return
  results={};start=time.monotonic()
  for label,rows in arms.items():
+  if stage=='train' and label!=arm:continue
   set_seed(42);model=load();model.config.use_cache=False
   model=get_peft_model(model,LoraConfig(r=8,lora_alpha=16,lora_dropout=0.,target_modules=plan['target_modules'],task_type='CAUSAL_LM'))
+  limit=int(os.environ.get('COMPARISON_STOP','18'));startstep=0;state=None
+  available={a['name'] for a in store.assets()}
+  for checkpoint_step in [18,9]:
+   if checkpoint_step<=limit and label+'-step-'+str(checkpoint_step)+'.tar.sha256' in available:
+    store.restore_directory(label+'-step-'+str(checkpoint_step)+'.tar',work)
+    del model;gc.collect();model=PeftModel.from_pretrained(load(),work/(label+'-checkpoint'),is_trainable=True);model.config.use_cache=False
+    state=torch.load(work/(label+'-checkpoint/training_state.pt'),map_location='cpu',weights_only=False)
+    assert state['arm']==label and state['step']==checkpoint_step;startstep=checkpoint_step;break
   params=[v for v in model.parameters() if v.requires_grad];opt=torch.optim.AdamW(params,lr=6e-5,weight_decay=.01);feats=features(rows);trace=[]
-  for i in range(STEPS):
+  if state is not None:
+   opt.load_state_dict(state['optimizer']);torch.set_rng_state(state['torch_rng']);random.setstate(state['python_rng'])
+   print('RESUMED_FULL_STATE',label,startstep,flush=True)
+  for i in range(startstep,limit):
    model.train();opt.zero_grad(set_to_none=True);losses=[]
    for feat in [feats[i],replayf[i]]:
     pos=[j for j,labelid in enumerate(feat['labels']) if j>0 and labelid!=-100]
@@ -85,6 +117,8 @@ def main():
    if (i+1)%9==0:
     ck=work/(label+'-checkpoint');model.save_pretrained(ck);tok.save_pretrained(ck)
     torch.save({'step':i+1,'optimizer':opt.state_dict(),'torch_rng':torch.get_rng_state(),'python_rng':random.getstate(),'arm':label},ck/'training_state.pt');store.upload_directory(ck,label+'-step-'+str(i+1)+'.tar')
+  if stage=='train':
+   print('TRAIN_STAGE_COMPLETE',label,limit,flush=True);return
   results[label]=evaluate(model,label);del opt,params,model;gc.collect()
  assert sha256(base/'model.safetensors')==expected
  baseline_pass={r['id'] for r in before['records'] if r['passed']};retained=all(r['passed'] for r in results['candidate_targeted']['records'] if r['id'] in baseline_pass)
