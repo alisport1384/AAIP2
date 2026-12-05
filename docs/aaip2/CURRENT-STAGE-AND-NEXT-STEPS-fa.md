@@ -1,5 +1,8 @@
 # کجای پروژه هستیم و چه چیزهایی باقی مانده؟
 
+## تازه‌ترین بررسی: تشخیص اجزا بدون آموزش
+run47549741832/کد7c3548f موفق کامل؛CI۲۵۷pass،۷۶generation،صفرupdate. copyEN۲/۲FA۱/۲؛extractexactEN۷/۱۲FA۰/۱۲ ولیtopic-matchEN۸/۱۲FA۶/۱۲؛engineباtopicآمادهEN۲/۱۲FA۰/۱۲با۱۱capفارسی؛routeEN۲/۱۲FA۰/۱۲عینbaselineبازتولیدشد. سهtarSHAتأییدو۷۶raw/scorerبررسی. مشکلصرفاًwrapperنیست،ولیصفرexactاثباتفقدانخالصدرکفارسی/دانشموتورهمنیست. گزارش `experiments/component_v1/RESULT-fa.md`. قدمبعدپیشنهادی ممیزیداده/هدف‌های۱۱۰گاماست؛هنوزاجرانشده. هیچrunفعال/train/base-switch/انتشارنداریم؛مرحله۵/۶.
+
 ## تازه‌ترین نتیجه: آزمایش۲×۲prompt/schema کامل شد؛ درمان رد شد
 run47537502240/کدc801816 تاsuccessپایش،CI۲۵۵pass،۲۴۰پاسخ تازه،صفرupdate. چهارسلول اصلیcompact/اصلیشرح‌دار/روشن‌ترcompact/روشن‌ترشرح‌دار: routeEN۲/۳/۲/۳از۱۲ وFAهمه۰/۱۲؛controls۳/۲/۲/۲از۱۲؛literal۱۲/۱۲/۱۶/۱۶از۲۴. بهبودliteralباافتکنترلوروترگرسیونهمراهشد؛هیچpromptبرندهیاپایه‌جدیدخودکارنشد. پنجآرشیوSHAتأییدو۲۴۰raw/scorerبررسی؛baselineباfoundationهر۶۰outputبرابر. گزارش `experiments/prompt_factor_v1/RESULT-fa.md`. قدمبعدپیشنهادیتشخیصجداگانهqueryفارسی/انتخابengineاست،هنوزاجرانشده؛مرحله۵/۶وهیچrunفعالنیست. بخش‌هایپایینتاریخچه‌اند.
 

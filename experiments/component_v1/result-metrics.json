@@ -1,0 +1,83 @@
+{
+  "run_id": 47549741832,
+  "workflow_id": 442232212,
+  "draft_id": 470530230,
+  "code_commit": "7c3548f",
+  "ci_passed": 257,
+  "ci_warnings": 5,
+  "training_updates": 0,
+  "generations": 76,
+  "seconds": 321.28689014799994,
+  "weights_unchanged_runtime_verified": true,
+  "verified_archives": [
+    {
+      "name": "component-evidence.tar",
+      "bytes": 266240,
+      "sha256": "99a79a00c403437fcff125fc136a300e15eeedc6051c19d1461d77f851befd51",
+      "verified": true
+    },
+    {
+      "name": "component-progress-52.tar",
+      "bytes": 122880,
+      "sha256": "16caf9179941f8252990ac2421296f9fc84d716aa8001401170fb75d20181641",
+      "verified": true
+    },
+    {
+      "name": "component-progress-76.tar",
+      "bytes": 163840,
+      "sha256": "e4aa0f06f988df0316d061bde33d755fc68d19dc9029c47dfa4708694d4e442b",
+      "verified": true
+    }
+  ],
+  "all_final_json_artifact_byte_identical": true,
+  "raw_alignment_and_scorer_parity": 76,
+  "route_input_hashes_match_previous": 24,
+  "route_output_differences_from_factor_original_compact": [],
+  "summary": {
+    "copy/en": {
+      "total": 2,
+      "passed": 2,
+      "cap_hits": 0
+    },
+    "extract/en": {
+      "total": 12,
+      "passed": 7,
+      "cap_hits": 0
+    },
+    "engine/en": {
+      "total": 12,
+      "passed": 2,
+      "cap_hits": 0
+    },
+    "copy/fa": {
+      "total": 2,
+      "passed": 1,
+      "cap_hits": 0
+    },
+    "extract/fa": {
+      "total": 12,
+      "passed": 0,
+      "cap_hits": 0
+    },
+    "engine/fa": {
+      "total": 12,
+      "passed": 0,
+      "cap_hits": 11
+    },
+    "route/en": {
+      "total": 12,
+      "passed": 2,
+      "cap_hits": 0
+    },
+    "route/fa": {
+      "total": 12,
+      "passed": 0,
+      "cap_hits": 0
+    }
+  },
+  "extract_topic_match_diagnostic": {
+    "en": 8,
+    "fa": 6
+  },
+  "release_approved": false
+}

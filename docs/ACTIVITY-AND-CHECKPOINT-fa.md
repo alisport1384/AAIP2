@@ -2054,3 +2054,11 @@ https://arxiv.org/abs/1606.09282
 ۳. امتیازcopy/extractexactبهcanonical،topic-aliasجدا؛engineexact؛routeهمانscorerقبلی. هیچscorer/schema/Golden/وزنعوضنشد. دوتستجدیدinventory/مرزexact/capواقعاًمحلیpass،compilepass. پروتکلcomponent_v1وکد/workflowپیشdispatchپوشمی‌شوند؛نتیجهنامعلوم،پایشتاپایانوتأییدشواهدالزاماست.
 ۴. credentialخصوصیپسازجابجاییمحیطدرمسیرخصوصیموجودنبود؛ازمجوزودسترسیقبلیکاربربرایاحرازهویتمجددبدوندرجدرrepo/reportاستفادهمی‌شود. هیچنیازیدربارهتوکنبهکاربرتکرارنشد. بعدوبdispatchیکdraftمجزاویکdispatchخواهدبود؛آموزش/تعویضbase/انتشارصفر.
 منابع:https://aclanthology.org/2025.findings-naacl.344/ ؛ https://aclanthology.org/2026.emnlp-main.447/ ؛ https://docs.github.com/en/rest/actions/workflows
+
+## نتیجهٔ تشخیص اجزا —۷۶خروجی کامل و تأییدشده
+۱. کد7c3548fپیشنتیجهپوششد؛ پسوبdispatchازفهرستAPIworkflow442232212گرفته،draft470530230ساختهودقیقاًیکdispatch۲۰۴؛run47549741832تاcompleted/successپایش،پایاندرمانیتور17:53:41UTC. CI۲۵۷pass۵هشدار؛۷۶generationواقعی،صفرupdate؛۳۲۱٫۲۹ثانیهrunnerپسآماده‌سازی. وزن/gradassertپاس.
+۲. پیشتأییدGitHubdigestsوب‌پژوهی؛۳tarباSHA/size/digestموجودتأیید،تمامJSONنهاییباartifactbyte-identical،تمام۷۶item/scorerبازاجراوبرابر. routeهر۲۴inputhash/outputباfactororiginalcompactبرابربود. خروجیایساختهیابازنویسینشد؛وزن‌سنگینمحلیدانلودنشد.
+۳. copyEN۲/۲FA۱/۲،extractEN۷/۱۲FA۰/۱۲،engineEN۲/۱۲FA۰/۱۲،fullrouteEN۲/۱۲FA۰/۱۲. engineفارسی۱۱capدارد. تشخیصtopic-matchازقبلقفل‌شدهextractEN۸/۱۲FA۶/۱۲؛صفرexactفارسیبه‌معنایصفرحفظموضوعنیست. هیچalias/scoreمحصولعوضنشد.
+۴. مثالنقض«فارسیاصلاًکپینمی‌شود»:تنشگرماییعیناًدرcopyدرست؛مواجههباصدانادرست. مثالنقض«فقطwrapperرا‌حذفکنیمکافی‌است»:extractبدونtools۰exactفارسی. مثالنقض«queryآمادهengineراحل‌می‌کند»:۰exactفارسیبا۱۱cap؛عدم‌رعایتقالب/توقفرا‌فقداندانشخالصننامیدیم. ENpreprintبهnews_wikiگفت،پسبرخیخطاهامعنایی‌اند.
+۵. پسازردexact=فهم،وبstrict/looseinstructionmetricsبازپژوهی؛reportمعیارموضوعرا‌جداازexactبیانکرد،نهlooseنجات‌دهندهپسین. RESULT/metricsوcurrent-stageثبتوپوشمی‌شوند. مرحله۵/۶؛هیچtrain/base-switch/merge/export/publishیارانفعالنداریم. قدمبعدپیشنهادیوهنوزاجرانشده ممیزیداده/اهداف۱۱۰گامومنشأ/زبان/think/queryاست؛نهتکرارpromptیاترینبی‌مدرک.
+منابع:https://aclanthology.org/2025.acl-long.1172.pdf ؛ https://aclanthology.org/2025.naacl-long.425.pdf ؛ https://github.blog/changelog/2025-06-03-releases-now-expose-digests-for-release-assets/
