@@ -19,9 +19,9 @@ jobs:
           NDK=$(find /usr/local/lib/android/sdk/ndk -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
           echo "$NDK" > public_reports/platform/android-toolchain.txt
           cmake -S runtime -B android-build -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" -DANDROID_ABI=armeabi-v7a -DANDROID_PLATFORM=android-24 -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_LLAMAFILE=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=OFF -DCMAKE_BUILD_TYPE=Release
-          cmake --build android-build --target llama-cli -j 2
-          file android-build/bin/llama-cli | tee public_reports/platform/android-file.txt
-          readelf -h android-build/bin/llama-cli > public_reports/platform/android-elf.txt
+          cmake --build android-build --target llama-completion -j 2
+          file android-build/bin/llama-completion | tee public_reports/platform/android-file.txt
+          readelf -h android-build/bin/llama-completion > public_reports/platform/android-elf.txt
           grep -q ELF32 public_reports/platform/android-elf.txt
           grep -q ARM public_reports/platform/android-elf.txt
       - uses: actions/upload-artifact@v4
@@ -44,9 +44,9 @@ jobs:
           New-Item -ItemType Directory -Force public_reports/platform
           cmake -S runtime -B win32-build -A Win32 -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_LLAMAFILE=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=OFF
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake --build win32-build --config Release --target llama-cli -j 2
+          cmake --build win32-build --config Release --target llama-completion -j 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $exe = 'win32-build/bin/Release/llama-cli.exe'
+          $exe = 'win32-build/bin/Release/llama-completion.exe'
           $b = [System.IO.File]::ReadAllBytes((Resolve-Path $exe))
           $offset = [BitConverter]::ToInt32($b, 0x3c)
           $machine = [BitConverter]::ToUInt16($b, $offset + 4)
