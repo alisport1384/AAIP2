@@ -1301,3 +1301,10 @@ rest شامل سایر توکن‌های مجاز assistant و EOS است؛ تم
 - https://arxiv.org/abs/2001.06782
 - https://docs.github.com/en/rest/releases/assets
 - https://arxiv.org/abs/2004.02709
+
+## درخواست ادامه: ارزیابی انتقال بدون آموزش
+۱. قبل از خواندن گزارش/کد،contrastsetsوب‌پژوهی شد؛آخریننتیجهوتصمیمگزارشمرکزیخواندهشد. سپسکدdataset/evaluate/TOOLSوworkflowوDraftStoreبررسیشد.
+۲. پیشنهاد«صرفاًenginecorrectبرایانتقالکافی‌است»باqueryثابتairpollutionردشد؛تطبیقqueryهمالزامی. مثالqueryفارسیصحیحکهscorerانگلیسیردکندنیزطرحانگلیسی‌محورراردکرد؛پسCheckListبازپژوهیشدوالگویزبان/موضوع/بازنویسیجداشد. مثالshotgunششcallباعثشرطدقیقاًیکcallشد.
+۳. پیشازپیاده‌سازی،PEFTfrom_pretrainedinferenceبررسیشد؛مدلباis_trainableFalseوrequires_gradFalseوinference_modeارزیابیمی‌شود؛هیچoptimizer/backwardنیست.
+۴. تصمیم:وزننهایی۴۸ازdraft469977771بدونانتخابپسینیباbase468938755مقایسه؛۵۴×۲تولید،دوموضوعجدیددوزبانه،بازنویسی،seenوکنترلnonrouting؛همهداده/alias/گیتقبلازنتیجهدرexperiments/transfer_v1/PROTOCOL-fa.mdوscripts/aaip2_transfer_data.pyثابتشد. بودجه۹۰دقیقهCPU؛releasefalse. محلی۲تستداده/aliasپاس،syntaxپاس؛CIکاملقبلارزیابیالزامی.
+۵. صرفموفقیتworkflowمعادلگیتکیفیتنیست؛scorerدوگانهlegacyوbilingualوrawحفظمی‌شود. نگفتیماینموضوعاتدرکلپیش‌آموزشندیده‌اند؛فقطدرششردیفadapterنیستند. گزارشنتیجهوبازپژوهیبعدیپسازمشاهده.
