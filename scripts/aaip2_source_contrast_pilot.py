@@ -13,6 +13,7 @@ from aaip2_retention_data import build as retention_data
 from aaip2_retention_plan import retention_gates
 from aaip2_semantic_joint_data import build as previous_joint_data
 from aaip2_source_contrast_data import build as joint_data,plan,pair_metrics
+from aaip2_budget_stop import enforce_budget
 from aaip2_bilingual_pilot import TOOLS,tests,SYSTEM
 from aaip2_semantic_pilot import evaluate
 from aaip2_transfer_eval import score
@@ -61,9 +62,12 @@ def main():
   result={'records':records,'slices':slices};save(label,result);return result
  before=ev('before',items);legacy_before=ev('legacy-before',legacyheld);previous_before=ev('previous-before',previousheld);rb=rev('retention-before');ab=auxev('aux-before');store.upload_directory(out,'contrast-before.tar')
  model=get_peft_model(model,LoraConfig(r=8,lora_alpha=16,lora_dropout=0.,target_modules=['q_proj','v_proj'],task_type='CAUSAL_LM'));params=[v for v in model.parameters() if v.requires_grad];opt=torch.optim.AdamW(params,lr=.0003,weight_decay=0.);trace=[];train_start=time.monotonic()
+ def persist_budget_stop(completed):
+  ck=work/f'contrast-budget-step-{completed}';model.save_pretrained(ck);torch.save({'step':completed,'optimizer':opt.state_dict(),'torch_rng':torch.get_rng_state(),'plan_sha256':hashlib.sha256(json.dumps(schedule,sort_keys=True).encode()).hexdigest()},ck/'training_state.pt');store.upload_directory(ck,f'contrast-budget-step-{completed}.tar')
+  save('budget-stop',{'status':'incomplete_budget','completed_steps':completed,'planned_steps':len(schedule),'training_seconds':time.monotonic()-train_start,'quality_evaluated':False,'pilot_passed':None,'release_approved':False});store.upload_directory(out,'contrast-budget-evidence.tar')
  for step,batch in enumerate(schedule,1):
   # Hard budget applies between updates: never claim an interrupted run passed.
-  if time.monotonic()-train_start>3600:raise TimeoutError('60 minute training budget exceeded before next step')
+  enforce_budget(time.monotonic()-train_start,3600,len(trace),persist_budget_stop)
   model.train();opt.zero_grad(set_to_none=True);losses={k:[] for k in kinds}
   for kind,weight in [('route',.45/6),('extract',.15/2),('intent',.2/2),('direct',.1),('echo',.1)]:
    offset=offsets[kind]

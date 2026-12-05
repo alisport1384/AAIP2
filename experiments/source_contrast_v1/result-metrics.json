@@ -1,0 +1,169 @@
+{
+  "run_id": 47508190242,
+  "workflow_id": 441885778,
+  "draft_id": 470214443,
+  "executed_code_commit": "acec813",
+  "execution_status": "failure",
+  "failure_reason": "preregistered 3600-second training budget exceeded before update41",
+  "planned_steps": 48,
+  "completed_updates": 40,
+  "durable_adapter_step": 24,
+  "updates_25_through_40_weights_not_persisted": true,
+  "training_seconds_lower_bound": 3600,
+  "workflow_created_at": "2026-12-05T10:12:43Z",
+  "workflow_updated_at": "2026-12-05T11:47:32Z",
+  "ci_passed": 243,
+  "ci_warnings": 5,
+  "baseline_generations": 214,
+  "post_training_generations": 0,
+  "quality_evaluated": false,
+  "pilot_passed": null,
+  "gates": null,
+  "release_approved": false,
+  "before": {
+    "train_route": {
+      "total": 12,
+      "passed": 1,
+      "engine_correct": 3,
+      "valid": 12,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 1
+    },
+    "train_direct": {
+      "total": 6,
+      "passed": 2,
+      "engine_correct": 0,
+      "valid": 1,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    },
+    "held_route": {
+      "total": 24,
+      "passed": 2,
+      "engine_correct": 4,
+      "valid": 23,
+      "cap_hits": 1,
+      "fa_passed": 0,
+      "en_passed": 2
+    },
+    "controls": {
+      "total": 12,
+      "passed": 3,
+      "engine_correct": 0,
+      "valid": 1,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 3
+    }
+  },
+  "aux_before": {
+    "en/extract": {
+      "total": 12,
+      "exact": 0,
+      "cap_hits": 0
+    },
+    "en/intent": {
+      "total": 12,
+      "exact": 2,
+      "cap_hits": 0
+    },
+    "fa/extract": {
+      "total": 12,
+      "exact": 0,
+      "cap_hits": 9
+    },
+    "fa/intent": {
+      "total": 12,
+      "exact": 0,
+      "cap_hits": 12
+    }
+  },
+  "retention_before": {
+    "with_tools/en/echo": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 1
+    },
+    "with_tools/en/extract": {
+      "total": 8,
+      "exact": 5,
+      "cap_hits": 0
+    },
+    "with_tools/fa/echo": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 4
+    },
+    "with_tools/fa/extract": {
+      "total": 8,
+      "exact": 1,
+      "cap_hits": 4
+    },
+    "no_tools/en/echo": {
+      "total": 8,
+      "exact": 4,
+      "cap_hits": 0
+    },
+    "no_tools/en/extract": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 0
+    },
+    "no_tools/fa/echo": {
+      "total": 8,
+      "exact": 6,
+      "cap_hits": 0
+    },
+    "no_tools/fa/extract": {
+      "total": 8,
+      "exact": 4,
+      "cap_hits": 0
+    }
+  },
+  "trace_last": {
+    "step": 40,
+    "route": 0.33363395029058057,
+    "extract": 0.03175509348511696,
+    "intent": 0.35873235762119293,
+    "direct": 2.292348623275757,
+    "echo": 0.004604096990078688,
+    "grad_norm_before_clip": 3.775151491165161,
+    "update_norm": 0.07097972155518983
+  },
+  "verified_archives": [
+    {
+      "name": "contrast-before.tar",
+      "asset_id": 836295524,
+      "bytes": 993280,
+      "sha256": "e5355418065131468f2204628342a143973e4c1ab48db0aff919dcd77ea1e474",
+      "verified": true
+    },
+    {
+      "name": "contrast-progress-24.tar",
+      "asset_id": 836407402,
+      "bytes": 1003520,
+      "sha256": "8f2e72dbfe679c626b32f36efe016697f75cc83d7222bd0ed4631fa0c0bd9752",
+      "verified": true
+    },
+    {
+      "name": "contrast-step-24.tar",
+      "asset_id": 836407291,
+      "bytes": 6604800,
+      "sha256": "59640190efe741c72f784c6835961000300b97e08822fd481a2212b23b53108e",
+      "verified": true
+    }
+  ],
+  "artifact_draft_parity": {
+    "before.json": true,
+    "legacy-before.json": true,
+    "previous-before.json": true,
+    "retention-before.json": true,
+    "aux-before.json": true,
+    "trace24_prefix": true
+  },
+  "resume_tested": false,
+  "step_2_to_40_median_completion_interval_seconds": 90.094736,
+  "completed_microexamples": 480
+}
