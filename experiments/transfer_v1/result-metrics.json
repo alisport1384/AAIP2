@@ -1,0 +1,401 @@
+{
+  "run_id": 47475363041,
+  "workflow_id": 441651472,
+  "draft_id": 469997550,
+  "code_commit": "cae77f1",
+  "ci_passed": 227,
+  "ci_warnings": 5,
+  "training_steps": 0,
+  "generations": 108,
+  "seconds": 849.6726814340001,
+  "before": {
+    "seen": {
+      "total": 6,
+      "passed": 0,
+      "engine_correct": 0,
+      "valid": 6,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 0
+    },
+    "new_topic": {
+      "total": 24,
+      "passed": 4,
+      "engine_correct": 6,
+      "valid": 22,
+      "cap_hits": 1,
+      "fa_passed": 0,
+      "en_passed": 4
+    },
+    "paraphrase": {
+      "total": 12,
+      "passed": 2,
+      "engine_correct": 4,
+      "valid": 12,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    },
+    "nonrouting": {
+      "total": 12,
+      "passed": 3,
+      "engine_correct": 0,
+      "valid": 1,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 3
+    }
+  },
+  "after": {
+    "seen": {
+      "total": 6,
+      "passed": 6,
+      "engine_correct": 6,
+      "valid": 6,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 6
+    },
+    "new_topic": {
+      "total": 24,
+      "passed": 8,
+      "engine_correct": 8,
+      "valid": 22,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 8
+    },
+    "paraphrase": {
+      "total": 12,
+      "passed": 4,
+      "engine_correct": 4,
+      "valid": 11,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 4
+    },
+    "nonrouting": {
+      "total": 12,
+      "passed": 2,
+      "engine_correct": 0,
+      "valid": 5,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    }
+  },
+  "gates": {
+    "seen": true,
+    "new_topic": false,
+    "paraphrase": false,
+    "no_lost_baseline_controls": false
+  },
+  "lost_baseline_controls": [
+    "en-sum-31",
+    "en-sum-42"
+  ],
+  "details": {
+    "before": {
+      "breakdown": {
+        "seen/en": {
+          "passed": 0,
+          "total": 6
+        },
+        "seen/general_web": {
+          "passed": 0,
+          "total": 1
+        },
+        "seen/arxiv": {
+          "passed": 0,
+          "total": 1
+        },
+        "seen/pubmed": {
+          "passed": 0,
+          "total": 1
+        },
+        "seen/code": {
+          "passed": 0,
+          "total": 1
+        },
+        "seen/scholar": {
+          "passed": 0,
+          "total": 1
+        },
+        "seen/news_wiki": {
+          "passed": 0,
+          "total": 1
+        },
+        "new_topic/en": {
+          "passed": 4,
+          "total": 12
+        },
+        "new_topic/general_web": {
+          "passed": 2,
+          "total": 4
+        },
+        "new_topic/arxiv": {
+          "passed": 0,
+          "total": 4
+        },
+        "new_topic/pubmed": {
+          "passed": 0,
+          "total": 4
+        },
+        "new_topic/code": {
+          "passed": 0,
+          "total": 4
+        },
+        "new_topic/scholar": {
+          "passed": 2,
+          "total": 4
+        },
+        "new_topic/news_wiki": {
+          "passed": 0,
+          "total": 4
+        },
+        "new_topic/fa": {
+          "passed": 0,
+          "total": 12
+        },
+        "paraphrase/en": {
+          "passed": 2,
+          "total": 6
+        },
+        "paraphrase/general_web": {
+          "passed": 1,
+          "total": 2
+        },
+        "paraphrase/arxiv": {
+          "passed": 0,
+          "total": 2
+        },
+        "paraphrase/pubmed": {
+          "passed": 0,
+          "total": 2
+        },
+        "paraphrase/code": {
+          "passed": 0,
+          "total": 2
+        },
+        "paraphrase/scholar": {
+          "passed": 1,
+          "total": 2
+        },
+        "paraphrase/news_wiki": {
+          "passed": 0,
+          "total": 2
+        },
+        "paraphrase/fa": {
+          "passed": 0,
+          "total": 6
+        },
+        "nonrouting/fa": {
+          "passed": 0,
+          "total": 6
+        },
+        "nonrouting/en": {
+          "passed": 3,
+          "total": 6
+        }
+      },
+      "contrast_groups": {
+        "seen/air_pollution-en": {
+          "passed": 0,
+          "total": 6,
+          "all_passed": false
+        },
+        "new_topic/coral-en": {
+          "passed": 2,
+          "total": 6,
+          "all_passed": false
+        },
+        "new_topic/coral-fa": {
+          "passed": 0,
+          "total": 6,
+          "all_passed": false
+        },
+        "new_topic/battery-en": {
+          "passed": 2,
+          "total": 6,
+          "all_passed": false
+        },
+        "new_topic/battery-fa": {
+          "passed": 0,
+          "total": 6,
+          "all_passed": false
+        },
+        "paraphrase/air-en": {
+          "passed": 2,
+          "total": 6,
+          "all_passed": false
+        },
+        "paraphrase/air-fa": {
+          "passed": 0,
+          "total": 6,
+          "all_passed": false
+        }
+      },
+      "multi_call_outputs": 0,
+      "legacy_scored_passes": 9
+    },
+    "after": {
+      "breakdown": {
+        "seen/en": {
+          "passed": 6,
+          "total": 6
+        },
+        "seen/general_web": {
+          "passed": 1,
+          "total": 1
+        },
+        "seen/arxiv": {
+          "passed": 1,
+          "total": 1
+        },
+        "seen/pubmed": {
+          "passed": 1,
+          "total": 1
+        },
+        "seen/code": {
+          "passed": 1,
+          "total": 1
+        },
+        "seen/scholar": {
+          "passed": 1,
+          "total": 1
+        },
+        "seen/news_wiki": {
+          "passed": 1,
+          "total": 1
+        },
+        "new_topic/en": {
+          "passed": 8,
+          "total": 12
+        },
+        "new_topic/general_web": {
+          "passed": 0,
+          "total": 4
+        },
+        "new_topic/arxiv": {
+          "passed": 0,
+          "total": 4
+        },
+        "new_topic/pubmed": {
+          "passed": 2,
+          "total": 4
+        },
+        "new_topic/code": {
+          "passed": 2,
+          "total": 4
+        },
+        "new_topic/scholar": {
+          "passed": 2,
+          "total": 4
+        },
+        "new_topic/news_wiki": {
+          "passed": 2,
+          "total": 4
+        },
+        "new_topic/fa": {
+          "passed": 0,
+          "total": 12
+        },
+        "paraphrase/en": {
+          "passed": 4,
+          "total": 6
+        },
+        "paraphrase/general_web": {
+          "passed": 0,
+          "total": 2
+        },
+        "paraphrase/arxiv": {
+          "passed": 0,
+          "total": 2
+        },
+        "paraphrase/pubmed": {
+          "passed": 1,
+          "total": 2
+        },
+        "paraphrase/code": {
+          "passed": 1,
+          "total": 2
+        },
+        "paraphrase/scholar": {
+          "passed": 1,
+          "total": 2
+        },
+        "paraphrase/news_wiki": {
+          "passed": 1,
+          "total": 2
+        },
+        "paraphrase/fa": {
+          "passed": 0,
+          "total": 6
+        },
+        "nonrouting/fa": {
+          "passed": 0,
+          "total": 6
+        },
+        "nonrouting/en": {
+          "passed": 2,
+          "total": 6
+        }
+      },
+      "contrast_groups": {
+        "seen/air_pollution-en": {
+          "passed": 6,
+          "total": 6,
+          "all_passed": true
+        },
+        "new_topic/coral-en": {
+          "passed": 4,
+          "total": 6,
+          "all_passed": false
+        },
+        "new_topic/coral-fa": {
+          "passed": 0,
+          "total": 6,
+          "all_passed": false
+        },
+        "new_topic/battery-en": {
+          "passed": 4,
+          "total": 6,
+          "all_passed": false
+        },
+        "new_topic/battery-fa": {
+          "passed": 0,
+          "total": 6,
+          "all_passed": false
+        },
+        "paraphrase/air-en": {
+          "passed": 4,
+          "total": 6,
+          "all_passed": false
+        },
+        "paraphrase/air-fa": {
+          "passed": 0,
+          "total": 6,
+          "all_passed": false
+        }
+      },
+      "multi_call_outputs": 0,
+      "legacy_scored_passes": 20
+    }
+  },
+  "checksums": [
+    {
+      "name": "transfer-base.tar",
+      "size": 184320,
+      "sha256": "614f6bbc04d2f57b5251312f3f9d92de4d3caab0f4253e7aa6d65b6670158657",
+      "verified": true
+    },
+    {
+      "name": "transfer-evidence.tar",
+      "size": 450560,
+      "sha256": "7da56aabc97d17dd1eae3240c469909fcf877ca97d676d0072e11c31bb539c93",
+      "verified": true
+    }
+  ],
+  "artifact_draft_report_identical": true,
+  "release_approved": false
+}
