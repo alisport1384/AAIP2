@@ -1,0 +1,1 @@
+android-build/bin/llama-completion: ELF 32-bit LSB pie executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /system/bin/linker, for Android 24, built by NDK r30 (16248370), BuildID[sha1]=aa5f9fe6b6ddd0fb7116304d72608c88dce2489f, with debug_info, not stripped

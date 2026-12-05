@@ -1,0 +1,28 @@
+{
+  "verified": [
+    {
+      "file": "experiments/targeted_comparison_v1/before.json",
+      "records": 24,
+      "sha256": "1923d06b3f88c5516b423f0d35796df94a84de90564fcad10bc078a41a5b9f52",
+      "scorer_recomputed": true
+    },
+    {
+      "file": "experiments/targeted_comparison_v1/control_corrected_old.json",
+      "records": 24,
+      "sha256": "1fbf6f1e1f6931a5504d8f546502a36114f646b8131a32b66042bf64fdbce3ff",
+      "scorer_recomputed": true
+    },
+    {
+      "file": "experiments/targeted_comparison_v1/candidate_targeted.json",
+      "records": 24,
+      "sha256": "0b0ede19a59fe9d8b4f56a3a9a1937a5937edd68eac4a5a819c6a4741f9f5db2",
+      "scorer_recomputed": true
+    },
+    {
+      "file": "experiments/replacement_screen_v1/replacement-probe-evidence/report.json",
+      "records": 24,
+      "sha256": "31f7bd33d34496ca3d6058f36ec88c4375b90600274891018cae73db7886d103",
+      "scorer_recomputed": true
+    }
+  ]
+}
