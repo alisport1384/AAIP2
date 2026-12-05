@@ -1,0 +1,67 @@
+................ssss..s.......s...sss................................... [ 29%]
+..F....................s............F................................... [ 59%]
+........................................................................ [ 89%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+_________________ test_real_cpu_trainer_exact_optimizer_resume _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_real_cpu_trainer_exact_op0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f74dbb3b2f0>
+
+    def test_real_cpu_trainer_exact_optimizer_resume(tmp_path,monkeypatch):
+>       import torch
+E       ModuleNotFoundError: No module named 'torch'
+
+tests/test_aaip2_verified_repairs.py:110: ModuleNotFoundError
+_______ test_cycle56_heartbeat_callback_checkpoints_and_is_version_safe ________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_cycle56_heartbeat_callbac0')
+
+    def test_cycle56_heartbeat_callback_checkpoints_and_is_version_safe(tmp_path):
+        """Run #19 regression: `trainer.train(max_steps=...)` is not a valid transformers 4.x call.
+
+        The lost-runner protection (run #14 lost 147 min) must come from a callback instead.
+        """
+        from types import SimpleNamespace
+
+        from aaip.training.train_sft import make_heartbeat_callback
+
+        class _StubModel:
+            def __init__(self) -> None:
+                self.calls = 0
+
+            def save_pretrained(self, path, **kwargs):  # noqa: ANN001
+                self.calls += 1
+                out = tmp_path / ".adapter_checkpoint"
+                out.mkdir(parents=True, exist_ok=True)
+                (out / "adapter_model.safetensors").write_bytes(b"stub")
+
+        model = _StubModel()
+>       cb = make_heartbeat_callback(model, tmp_path, every=2)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_epistemic_golden250_and_deploy_sync.py:1128:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+model_ref = <test_epistemic_golden250_and_deploy_sync.test_cycle56_heartbeat_callback_checkpoints_and_is_version_safe.<locals>._StubModel object at 0x7f74de747380>
+out_dir = PosixPath('/tmp/pytest-of-user/pytest-2/test_cycle56_heartbeat_callbac0')
+every = 2
+
+    def make_heartbeat_callback(model_ref: Any, out_dir: Path, every: int = 10) -> Any:
+        """Return a TrainerCallback that checkpoints weights and prints a heartbeat.
+
+        Why a callback and not a segmented `trainer.train(max_steps=...)` loop: transformers 4.46
+        `Trainer.train()` has NO `max_steps` parameter and raises
+        `TypeError: train() got unexpected keyword arguments: max_steps` (this killed run #19 after
+        19 seconds). The requirement it was meant to serve is real though - run #14 lost 147 minutes
+        of CPU when the hosted runner vanished, leaving no checkpoint and no heartbeat - and a
+        callback satisfies it on every transformers 4.x/5.x version.
+        """
+>       from transformers import TrainerCallback
+E       ModuleNotFoundError: No module named 'transformers'
+
+src/aaip/training/train_sft.py:298: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_aaip2_verified_repairs.py::test_real_cpu_trainer_exact_optimizer_resume
+FAILED tests/test_epistemic_golden250_and_deploy_sync.py::test_cycle56_heartbeat_callback_checkpoints_and_is_version_safe
+2 failed, 230 passed, 10 skipped in 9.43s

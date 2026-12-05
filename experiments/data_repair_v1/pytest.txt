@@ -1,0 +1,52 @@
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/test_aaip2_bilingual_pilot.py _____________
+ImportError while importing test module '/home/user/AAIP2/tests/test_aaip2_bilingual_pilot.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_aaip2_bilingual_pilot.py:4: in <module>
+    spec=importlib.util.spec_from_file_location('pilot',root/'scripts/aaip2_bilingual_pilot.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/aaip2_bilingual_pilot.py:4: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+_______ ERROR collecting tests/test_epistemic_e2e_server_and_runtime.py ________
+ImportError while importing test module '/home/user/AAIP2/tests/test_epistemic_e2e_server_and_runtime.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_epistemic_e2e_server_and_runtime.py:7: in <module>
+    from fastapi.testclient import TestClient
+E   ModuleNotFoundError: No module named 'fastapi'
+________________ ERROR collecting tests/test_phase6_web_app.py _________________
+ImportError while importing test module '/home/user/AAIP2/tests/test_phase6_web_app.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase6_web_app.py:23: in <module>
+    from fastapi.testclient import TestClient
+E   ModuleNotFoundError: No module named 'fastapi'
+__________ ERROR collecting tests/test_phase7_e2e_gguf_and_deploy.py ___________
+ImportError while importing test module '/home/user/AAIP2/tests/test_phase7_e2e_gguf_and_deploy.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase7_e2e_gguf_and_deploy.py:23: in <module>
+    from fastapi.testclient import TestClient
+E   ModuleNotFoundError: No module named 'fastapi'
+=========================== short test summary info ============================
+ERROR tests/test_aaip2_bilingual_pilot.py
+ERROR tests/test_epistemic_e2e_server_and_runtime.py
+ERROR tests/test_phase6_web_app.py
+ERROR tests/test_phase7_e2e_gguf_and_deploy.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 1.30s

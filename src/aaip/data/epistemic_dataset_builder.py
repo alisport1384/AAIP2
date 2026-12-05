@@ -900,7 +900,13 @@ def _load_persian_replay(
     external_replay_path: Path | None = None,
     max_external: int = 120,
     seed: int = 42,
+    audit: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
+    if max_external < 1:
+        raise ValueError("max_external must be positive")
+    intake = Counter()
+    if external_replay_path is not None and not external_replay_path.is_file():
+        raise FileNotFoundError(f"required external replay not found: {external_replay_path}")
     rows: list[dict[str, Any]] = []
     if seeds_path.exists():
         for line in seeds_path.read_text(encoding="utf-8").splitlines():
@@ -924,23 +930,31 @@ def _load_persian_replay(
                 }
             )
 
-    if external_replay_path and external_replay_path.exists():
+    if external_replay_path is not None:
         ext_rows: list[dict[str, Any]] = []
         for idx, line in enumerate(external_replay_path.read_text(encoding="utf-8").splitlines()):
             line = line.strip()
             if not line:
                 continue
             obj = json.loads(line)
+            intake["input_rows"] += 1
+            if obj.get("language") != "fa":
+                intake["dropped_non_fa_or_unknown_metadata"] += 1
+                continue
             msgs = obj.get("messages", [])
             if len(msgs) < 2:
+                intake["dropped_short_messages"] += 1
                 continue
             # Filter out any CJK-contaminated, oversized, or malformed think rows
             asst_text = "\n".join(m.get("content", "") for m in msgs if m.get("role") == "assistant")
             if not asst_text.strip() or len(asst_text) > 2500:
+                intake["dropped_empty_or_long"] += 1
                 continue
             if _CJK_RE.search(asst_text):
+                intake["dropped_cjk"] += 1
                 continue
             if asst_text.count("<think>") != asst_text.count("</think>"):
+                intake["dropped_think_balance"] += 1
                 continue
             cleaned_msgs = (
                 [{"role": "system", "content": EPISTEMIC_CORE_SYSTEM_PROMPT}, *msgs[1:]]
@@ -956,9 +970,27 @@ def _load_persian_replay(
                     "messages": cleaned_msgs,
                 }
             )
+        # Deduplicate normalized conversations BEFORE sampling/splitting.
+        unique = {}
+        for row in ext_rows:
+            fingerprint = json.dumps(row["messages"], ensure_ascii=False, sort_keys=True)
+            unique.setdefault(fingerprint, row)
+        intake["eligible_rows"] = len(ext_rows)
+        intake["eligible_unique"] = len(unique)
+        ext_rows = list(unique.values())
         rng = random.Random(seed)
         rng.shuffle(ext_rows)
         rows.extend(ext_rows[:max_external])
+        intake["selected_external"] = min(len(ext_rows), max_external)
+        if not ext_rows:
+            raise ValueError("external replay has no eligible Persian rows")
+    # A seed may duplicate an external example: group it before the split as well.
+    rows = list({json.dumps(r["messages"], ensure_ascii=False, sort_keys=True): r for r in rows}.values())
+    if audit is not None:
+        audit.update(dict(intake))
+        audit.update({"max_external": max_external, "seed": seed,
+                      "external_sha256": hashlib.sha256(external_replay_path.read_bytes()).hexdigest() if external_replay_path else None,
+                      "returned_unique": len(rows), "language_policy": "require source language=fa; metadata is not semantic validation"})
 
     return rows
 
@@ -1413,7 +1445,7 @@ _SYNTH_DIRECT_ANSWERS: list[tuple[str, str]] = [
     ("این واژه را با حروف بزرگ بنویس: machine learning", "MACHINE LEARNING"),
     (
         "این سه مورد را به آرایهٔ JSON تبدیل کن: کتاب، دفتر، قلم.",
-        '{"items": ["کتاب", "دفتر", "قلم"]}',
+        '["کتاب", "دفتر", "قلم"]',
     ),
     ("یک جملهٔ کوتاه دربارهٔ فواید پیاده‌روی بنویس.", "پیاده‌روی روزانه قلب را سالم و خلق را بهتر می‌کند."),
     (
@@ -1441,7 +1473,7 @@ _SYNTH_DIRECT_ANSWERS: list[tuple[str, str]] = [
     ("جذر ۱۴۴ را بنویس.", "۱۲"),
     ("سه رنگ اصلی در مدل RGB کدام‌اند؟", "سرخ، سبز و آبی"),
     ("این چهار مورد را به آرایهٔ JSON تبدیل کن: میز، صندلی، در، پنجره.",
-     '{"items": ["میز", "صندلی", "در", "پنجره"]}'),
+     '["میز", "صندلی", "در", "پنجره"]'),
     ("این واژه را با حروف بزرگ بنویس: natural language processing", "NATURAL LANGUAGE PROCESSING"),
     ("در یک جمله بگو RAID چیست.", "RAID آرایه‌ای از دیسک‌ها برای سرعت و تحمل خطاست."),
     ("تفاوت کش و رم را در یک جمله بگو.", "کش سریع‌تر و کوچک‌تر از رم است و نزدیک پردازنده."),
@@ -1470,7 +1502,7 @@ _SYNTH_DIRECT_ANSWERS: list[tuple[str, str]] = [
     ("۵۰ درجه فارنهایت چند درجه سلسیوس است؟", "۱۰"),
     ("یک کیلومتر چند متر است؟", "۱۰۰۰ متر"),
     ("این سه مورد را به آرایهٔ JSON تبدیل کن: شیر، نان، پنیر.",
-     '{"items": ["شیر", "نان", "پنیر"]}'),
+     '["شیر", "نان", "پنیر"]'),
     ("این دو مورد را به JSON تبدیل کن: نام و سن.", '{"name": "", "age": 0}'),
     ("این واژه را با حروف بزرگ بنویس: artificial intelligence", "ARTIFICIAL INTELLIGENCE"),
     ("این متن را در یک جمله خلاصه کن: «نسخه پشتیبان روزانه از داده‌ها خطر از دست رفتن اطلاعات را کم می‌کند.»",
@@ -1506,7 +1538,7 @@ _SYNTH_BASH: list[tuple[str, str]] = [
     ("چند عدد اول بین ۱۰۰۰ و ۱۱۰۰ وجود دارد؟ دقیق بشمار.",
      'python3 -c "from sympy import primerange; print(len(list(primerange(1000,1100))))"'),
     ("خطای `ValueError: shapes not aligned` در numpy را با یک اجرای واقعی بازتولید و بررسی کن.",
-     'python3 -c "import numpy as np; print(np.zeros((3,2)).shape)"'),
+     'python3 -c "import numpy as np; np.dot(np.zeros((3,2)), np.zeros((3,2)))"'),
 ]
 
 # Browse shapes -> read_webpage.
@@ -1660,6 +1692,14 @@ def validate_epistemic_row(row: dict[str, Any], *, allow_commit: bool = False) -
         sys_words = len(str(msgs[0].get("content", "")).split())
         if sys_words > 260:
             errors.append(f"system prompt exceeds distillation budget ({sys_words} words > 260)")
+
+    for user, assistant in zip(msgs, msgs[1:]):
+        if user.get("role") == "user" and assistant.get("role") == "assistant" and "آرایهٔ JSON" in user.get("content", ""):
+            try:
+                if not isinstance(json.loads(assistant["content"]), list):
+                    errors.append("JSON array requested but target root is not an array")
+            except (ValueError, KeyError):
+                errors.append("JSON array requested but target is not valid bare JSON")
 
     assistant_turns = [m for m in msgs if m.get("role") == "assistant"]
     if not assistant_turns:
@@ -1818,6 +1858,7 @@ def build_epistemic_phase5_datasets(
     output_dir: str | Path = "data/epistemic_phase5",
     persian_seeds_path: str | Path = "data/seeds/persian_deep_thinking_seeds.jsonl",
     external_persian_replay_path: str | Path | None = None,
+    max_external_replay: int = 120,
     golden_eval_path: str | Path = "eval/golden_eval_250.jsonl",
     epistemic_repeat: int = 2,
     seed: int = 42,
@@ -1838,12 +1879,13 @@ def build_epistemic_phase5_datasets(
     epistemic_base.extend(_build_stop_resume_examples())
     epistemic_base.extend(critique_and_routing)
 
+    replay_intake: dict[str, Any] = {}
     replay_rows = [
         *direct_replay,
         *_load_persian_replay(
             Path(persian_seeds_path),
             Path(external_persian_replay_path) if external_persian_replay_path else None,
-            seed=seed,
+            seed=seed, max_external=max_external_replay, audit=replay_intake,
         ),
     ]
 
@@ -1926,6 +1968,9 @@ def build_epistemic_phase5_datasets(
 
     adv_sft_val = adv_sft_all[:2]
     adv_sft_train = adv_sft_all[2:]
+    val_prompts = {json.dumps([m for m in r["messages"] if m["role"] != "assistant"], ensure_ascii=False, sort_keys=True) for r in adv_sft_val}
+    adv_dpo_val = [d for d in adv_dpo_all if json.dumps(d["prompt"], ensure_ascii=False, sort_keys=True) in val_prompts]
+    adv_dpo_train = [d for d in adv_dpo_all if json.dumps(d["prompt"], ensure_ascii=False, sort_keys=True) not in val_prompts]
 
     # Leakage Firewall against frozen Phase 0 Golden-250
     golden_items = load_golden_eval_250(golden_eval_path)
@@ -1951,7 +1996,8 @@ def build_epistemic_phase5_datasets(
     _write_jsonl(core_val_path, val_rows)
     _write_jsonl(adv_sft_train_path, adv_sft_train)
     _write_jsonl(adv_sft_val_path, adv_sft_val)
-    _write_jsonl(adv_dpo_path, adv_dpo_all)
+    _write_jsonl(adv_dpo_path, adv_dpo_train)
+    _write_jsonl(out_root / "adversarial_dpo_val.jsonl", adv_dpo_val)
 
     bucket_counts = dict(Counter(r["bucket"] for r in core_train))
     replay_ratio = round(bucket_counts.get("persian_replay", 0) / max(1, len(core_train)), 4)
@@ -1965,7 +2011,9 @@ def build_epistemic_phase5_datasets(
         "persian_replay_ratio": replay_ratio,
         "adversarial_sft_train_count": len(adv_sft_train),
         "adversarial_sft_val_count": len(adv_sft_val),
-        "adversarial_dpo_pairs_count": len(adv_dpo_all),
+        "adversarial_dpo_pairs_count": len(adv_dpo_train),
+        "adversarial_dpo_val_count": len(adv_dpo_val),
+        "replay_intake": replay_intake,
         "system_prompt_words": len(EPISTEMIC_CORE_SYSTEM_PROMPT.split()),
         "golden_250_leakage": leakage,
         "files": {
@@ -1987,6 +2035,7 @@ def main() -> None:
     parser.add_argument("--output-dir", default="data/epistemic_phase5")
     parser.add_argument("--persian-seeds", default="data/seeds/persian_deep_thinking_seeds.jsonl")
     parser.add_argument("--external-persian-replay", default=None)
+    parser.add_argument("--max-external-replay", type=int, default=120)
     parser.add_argument("--golden-eval", default="eval/golden_eval_250.jsonl")
     parser.add_argument("--epistemic-repeat", type=int, default=2)
     parser.add_argument("--seed", type=int, default=42)
@@ -1995,6 +2044,7 @@ def main() -> None:
         output_dir=args.output_dir,
         persian_seeds_path=args.persian_seeds,
         external_persian_replay_path=args.external_persian_replay,
+        max_external_replay=args.max_external_replay,
         golden_eval_path=args.golden_eval,
         epistemic_repeat=args.epistemic_repeat,
         seed=args.seed,

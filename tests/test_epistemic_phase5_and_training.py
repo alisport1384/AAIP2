@@ -152,6 +152,7 @@ def test_external_replay_cannot_dilute_epistemic_routing_share(tmp_path: Path) -
     rows = [
         json.dumps(
             {
+                "language": "fa",
                 "messages": [
                     {"role": "user", "content": f"توضیح کوتاه فارسی درباره مفهوم شماره {i} بده."},
                     {"role": "assistant", "content": f"مفهوم شماره {i} در مهندسی نرم‌افزار کاربرد زیادی دارد و یادگیری آن مفید است."},

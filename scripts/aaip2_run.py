@@ -3,7 +3,7 @@
 
 The source AAIP repository is read-only. All writes are draft release assets in AAIP2.
 This continues the completed source run 20 from its F16 (NOT Q4) GGUF; it does not
-pretend to have access to the private Phase-1 HF token or its replay dataset.
+resume the historical source optimizer. A verified local Persian replay file is required.
 """
 from __future__ import annotations
 import argparse
@@ -43,7 +43,19 @@ def experiment_id() -> str:
     return h.hexdigest()
 
 
+def required_replay() -> Path:
+    raw = os.environ.get("AAIP2_PERSIAN_REPLAY")
+    expected = os.environ.get("AAIP2_PERSIAN_REPLAY_SHA256")
+    if not raw or not expected:
+        raise RuntimeError("set AAIP2_PERSIAN_REPLAY and AAIP2_PERSIAN_REPLAY_SHA256 explicitly")
+    path = Path(raw)
+    if not path.is_file() or sha256(path) != expected:
+        raise RuntimeError("Persian replay missing or checksum mismatch")
+    return path
+
+
 def prepare(source: Path, store: DraftStore) -> None:
+    replay_path = required_replay()  # fail before expensive model loading
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from aaip.training.train_sft import _load_jsonl, _tokenize_split
@@ -95,14 +107,15 @@ def prepare(source: Path, store: DraftStore) -> None:
     source_manifest = {"source_repository": "alisport1384/AAIP", "source_run": 47283644993,
         "source_artifact": 15822083545, "source_gguf": gguf.name, "sha256": sha256(gguf),
         "source_dtype": "F16/F32 only", "verified_tensor_count": verified_tensors, "tokenizer_revision": MODEL_REVISION,
-        "experiment": experiment_id(), "private_hf_replay_available": False,
+        "experiment": experiment_id(), "private_hf_replay_available": True, "replay_sha256": sha256(replay_path),
         "continuation_not_exact_resume_of_source": True}
     (BASE / "aaip2_base_manifest.json").write_text(json.dumps(source_manifest, indent=2))
     del model
     import gc
     gc.collect()
     run(sys.executable, "-m", "aaip.data.epistemic_dataset_builder", "--output-dir", str(DATA),
-        "--epistemic-repeat", "1")
+        "--epistemic-repeat", "1", "--external-persian-replay", str(replay_path),
+        "--max-external-replay", os.environ.get("AAIP2_MAX_EXTERNAL_REPLAY", "120"))
     features, stats = _tokenize_split(_load_jsonl(DATA / "core_sft_train.jsonl"), tokenizer,
                                      max_length=3072, verify_first=True)
     if stats["kept_rows"] != stats["input_rows"]:

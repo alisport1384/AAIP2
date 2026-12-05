@@ -1,0 +1,19 @@
+name: AAIP2 data repair regression (no training)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest numpy pyyaml pydantic
+      - name: Replay intake, corrected targets, DPO split and existing Phase5 gates
+        env:
+          PYTHONPATH: src:scripts
+        run: pytest -q tests/test_aaip2_data_coverage_audit.py tests/test_epistemic_phase5_and_training.py
