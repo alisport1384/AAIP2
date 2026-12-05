@@ -1,0 +1,237 @@
+{
+  "run_id": 47499841915,
+  "workflow_id": 441820615,
+  "draft_id": 470155737,
+  "code_commit": "3842416",
+  "ci_passed": 239,
+  "ci_warnings": 5,
+  "steps": 24,
+  "training_seconds": 942.629741854,
+  "seconds": 1704.596736811,
+  "gates": {
+    "train_route": false,
+    "train_direct": true,
+    "held_route": false,
+    "controls": true,
+    "retention_floor": false,
+    "retention_no_lost_base": false
+  },
+  "pilot_passed": false,
+  "lost_baseline_controls": [],
+  "lost_baseline_retention": [
+    "retention-v1-wetland-en-2",
+    "retention-v1-wetland-en-3",
+    "retention-v1-coast-fa-2",
+    "retention-v1-insect-en-1",
+    "retention-v1-insect-en-2",
+    "retention-v1-insect-en-2",
+    "retention-v1-insect-fa-0",
+    "retention-v1-garden-fa-3"
+  ],
+  "before": {
+    "train_route": {
+      "total": 12,
+      "passed": 1,
+      "engine_correct": 3,
+      "valid": 12,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 1
+    },
+    "train_direct": {
+      "total": 6,
+      "passed": 2,
+      "engine_correct": 0,
+      "valid": 1,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    },
+    "held_route": {
+      "total": 24,
+      "passed": 2,
+      "engine_correct": 5,
+      "valid": 24,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    },
+    "controls": {
+      "total": 12,
+      "passed": 3,
+      "engine_correct": 0,
+      "valid": 1,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 3
+    }
+  },
+  "after": {
+    "train_route": {
+      "total": 12,
+      "passed": 8,
+      "engine_correct": 8,
+      "valid": 11,
+      "cap_hits": 0,
+      "fa_passed": 3,
+      "en_passed": 5
+    },
+    "train_direct": {
+      "total": 6,
+      "passed": 5,
+      "engine_correct": 0,
+      "valid": 0,
+      "cap_hits": 0,
+      "fa_passed": 2,
+      "en_passed": 3
+    },
+    "held_route": {
+      "total": 24,
+      "passed": 4,
+      "engine_correct": 7,
+      "valid": 21,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 4
+    },
+    "controls": {
+      "total": 12,
+      "passed": 7,
+      "engine_correct": 0,
+      "valid": 0,
+      "cap_hits": 0,
+      "fa_passed": 2,
+      "en_passed": 5
+    }
+  },
+  "retention_before": {
+    "with_tools/en/echo": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 1
+    },
+    "with_tools/en/extract": {
+      "total": 8,
+      "exact": 5,
+      "cap_hits": 0
+    },
+    "with_tools/fa/echo": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 4
+    },
+    "with_tools/fa/extract": {
+      "total": 8,
+      "exact": 1,
+      "cap_hits": 4
+    },
+    "no_tools/en/echo": {
+      "total": 8,
+      "exact": 4,
+      "cap_hits": 0
+    },
+    "no_tools/en/extract": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 0
+    },
+    "no_tools/fa/echo": {
+      "total": 8,
+      "exact": 6,
+      "cap_hits": 0
+    },
+    "no_tools/fa/extract": {
+      "total": 8,
+      "exact": 4,
+      "cap_hits": 0
+    }
+  },
+  "retention_after": {
+    "with_tools/en/echo": {
+      "total": 8,
+      "exact": 6,
+      "cap_hits": 0
+    },
+    "with_tools/en/extract": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 0
+    },
+    "with_tools/fa/echo": {
+      "total": 8,
+      "exact": 8,
+      "cap_hits": 0
+    },
+    "with_tools/fa/extract": {
+      "total": 8,
+      "exact": 1,
+      "cap_hits": 0
+    },
+    "no_tools/en/echo": {
+      "total": 8,
+      "exact": 8,
+      "cap_hits": 0
+    },
+    "no_tools/en/extract": {
+      "total": 8,
+      "exact": 4,
+      "cap_hits": 0
+    },
+    "no_tools/fa/echo": {
+      "total": 8,
+      "exact": 6,
+      "cap_hits": 0
+    },
+    "no_tools/fa/extract": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 0
+    }
+  },
+  "checksums": [
+    {
+      "name": "retention-before.tar",
+      "asset_id": 835938538,
+      "bytes": 358400,
+      "sha256": "2831aef1f53067635999476d0d9466db3b971531b228298fa2a4431239fc7b0d",
+      "verified": true
+    },
+    {
+      "name": "retention-evidence.tar",
+      "asset_id": 835996444,
+      "bytes": 757760,
+      "sha256": "67f8d2e981fcde0801fcc4ea667759acc45e3232322ee885babb7e93ad23e8e6",
+      "verified": true
+    },
+    {
+      "name": "retention-progress-12.tar",
+      "asset_id": 835960456,
+      "bytes": 368640,
+      "sha256": "79acd7eea5ddbbde36ea97cede8a161734d73d14d99f36694ba51f32f7c29dd5",
+      "verified": true
+    },
+    {
+      "name": "retention-progress-24.tar",
+      "asset_id": 835982918,
+      "bytes": 368640,
+      "sha256": "995f3928d0d8d796878db695fc82d358364eaaedcdffda537d66aaa3e8b251a5",
+      "verified": true
+    },
+    {
+      "name": "retention-step-12.tar",
+      "asset_id": 835960389,
+      "bytes": 6604800,
+      "sha256": "45f3cd15e0a86430cc63898b827b6e3cb190a7ff92c32e8fbce39cf4f2e414fd",
+      "verified": true
+    },
+    {
+      "name": "retention-step-24.tar",
+      "asset_id": 835982814,
+      "bytes": 6604800,
+      "sha256": "9125d60c3b7e850b0f81aebf949d2a0e815bd849a1dcfe2e7fbf4a9591282f09",
+      "verified": true
+    }
+  ],
+  "artifact_draft_report_identical": true,
+  "release_approved": false
+}
