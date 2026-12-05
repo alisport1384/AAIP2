@@ -1,0 +1,1203 @@
+# گزارش فعالیت و چک‌پوینت تصمیم‌ها — AAIP2
+
+## قرارداد درخواست کاربر (ثبت ۲۰۲۶-۱۲-۰۴)
+- نتیجه واقعی، نه حدس؛ جستجوی وب پیش از هر مرحلهٔ کاری؛ تلاش برای رد با مثال نقض؛ در صورت رد، پژوهش مجدد.
+- ثبت هر فعالیت، دلیل پذیرش/رد، و علت شکست فرض‌های قبلاً مطمئن در همین گزارش.
+- ادامه بررسی و پایش تا پایان کامل ران؛ فقط مخزن alisport1384/AAIP2 تغییر کند؛ آموزش CPU-only؛ مخزن اصلی دست‌نخورده بماند.
+- توضیح روشن آنچه کاربر ساخته، اجزا و وظایف، خروجی نهایی و مرحله بعد.
+- این گزارش رویدادهای این نوبت را ثبت می‌کند. تاریخچه قبلی از خلاصه جلسه و فایل‌های شواهد است؛ ادعای ثبت هم‌زمان تمام اقدامات قدیمی نداریم.
+
+## چک‌پوینت پروژه و تصمیم مرحله‌به‌مرحله
+۱. کاربر پیش‌تر AAIP را به صورت دستیار فارسی سبک مبتنی بر Qwen2.5-0.5B، همراه زیرساخت ابزار، بازیابی، وب و رابط چت ساخته و آموزش‌های CPU اجرا کرده است. ادعاهای «۱۰۰٪ آماده» در اسناد قدیمی را نتیجهٔ اجرای فعلی نمی‌دانیم.
+۲. ممیزی قبلی نشان داد سبزشدن scorer می‌توانست با پاسخ ثابت و ابزار غلط اتفاق بیفتد. تصمیم: اصلاح scorer و pipeline، سپس تست مثال نقض؛ نه اعتماد به درصدهای قدیمی.
+۳. به درخواست کاربر کپی مستقل در AAIP2 ایجاد شد. اصلاحات 0083ce6 و preflight در 90fccf5 پوش شدند. مخزن مبدأ تغییر نکرد.
+۴. اجرای فعلی continuation از وزن F16 آموزش‌دیدهٔ run20 است، نه exact resume آن آموزش قدیمی و نه آغاز از وزن خام عمومی. ۲۹۰ تنسور بازیابی‌شده تطبیق داده شدند. نبود replay خصوصی اصلی صریحاً محدودیت است.
+۵. recipe فعلی LoRA r8، use_dora=false، تعداد ۱۱۰ گام optimizer، CPU، ذخیره هر۱۰ گام و تقسیم ۴۰/۴۰/۳۰ است. این اجرا DPO یا آموزش آداپتور چالشگر نیست؛ نباید با نقشهٔ آینده اشتباه شود.
+۶. ورودی فعلی ۶۹۶ ردیف و ۶۵۴۰۴۱ توکن است؛ تعداد ۳۵۰۰–۴۵۰۰ نمونه و بودجه‌های سخت‌افزاری در سند طرح، اندازهٔ اثبات‌شدهٔ این اجرا نیستند.
+۷. معیار نهایی: تکمیل۱۱۰، ذخیره adapter نهایی، merge و GGUF FP16/Q4، اجرای۲۵۰ پرسش با scorer اصلاح‌شده و بدون cache؛ در صورت رد کیفیت، شکست باید آشکار بماند.
+
+## اجزا و وظایف طبق اسناد/کد (وجود کد ≠ اثبات عملکرد کامل)
+- training/data: ساخت داده، assistant-only loss، آموزش LoRA، checkpoint کامل optimizer/scheduler/RNG و ادغام/خروجی.
+- inference/app: اتصال مدل به ابزار، گردش چندمرحله‌ای، چت فارسی RTL و Stop/Play.
+- tools: قرارداد JSON؛ bash و محاسبه محدودشده؛ ask_user. ادعای ایزولاسیون کامل نیازمند آزمون محیط مقصد است.
+- web: انتخاب گروه موتور جستجو و خواندن وب/PDF با کنترل منابع نامطمئن و SSRF.
+- rag/vault: بازیابی دانش، فهرست دسته‌ها، مخزن کارت‌ها و تفکیک دسترسی خواندن/ثبت.
+- reconciler/discovery: تطبیق شواهد، جریان چالش/داوری و ثبت کشف با اختیار جداگانه؛ این ران آموزش تمام این بخش‌ها را ثابت نمی‌کند.
+- eval/deploy: مجموعهٔ طلایی۲۵۰تایی، کنترل ابزار/موتور درست، گیت کیفیت، بسته استقرار.
+- هدف کل محصول: دستیار فارسی کم‌حجمِ ابزارمحور با بازیابی و پژوهش شواهدی. خروجی محدود این ران: هسته ادامه‌آموزش‌دیده و خروجی‌های مدل/گزارش کیفیت، نه تضمین تکمیل تمام نقشه‌راه یا اجرای واقعی۳۲بیتی.
+
+## فعالیت‌های این نوبت و آزمون رد
+### مرحله A — پژوهش قبل از بررسی
+جستجوی وب: REST actions workflow runs jobs logs release assets checkpoint training monitor.
+منابع: https://docs.github.com/en/rest/actions/workflow-runs و https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs و https://docs.github.com/en/actions/how-tos/monitor-workflows .
+نتیجه: وضعیت run، job، step و لاگ باید جدا بررسی شود؛ in_progress به تنهایی موفقیت آموزش نیست.
+مثال نقض: job ممکن است فعال باشد اما بدون گام جدید یا درگیر دانلود باشد. تصمیم: وضعیت همراه asset checkpoint و لاگ نهایی بررسی شود.
+### مرحله B — بازخوانی وضعیت و اسناد
+خوانده شد: README، ساختار docs/src، بخش نخست docs/14-compact-epistemic-master-plan.md، وضعیت ذخیره‌شده قبلی.
+مثال نقض: وضعیت فایل محلی قدیمی بود و preflight را هنوز فعال نشان می‌داد، درحالی‌که قبلاً موفق شده بود؛ آن را منبع لحظه‌ای نپذیرفتیم.
+تصمیم: API زنده جایگزین وضعیت محلی شد. ادعای خواندن مجدد تمام فایل‌های پروژه در این نوبت نداریم؛ ممیزی جامع قبلی در AAIP-audit-fa.md است.
+### مرحله C — شواهد زنده API
+فایل شاهد: current-evidence.json. run47308235559: تست و prepare موفق؛ train1 فعال. preflight47313492505: موفق.
+checkpointهای۱۰،۲۰،۳۰ همراه فایل checksum موجودند؛ مرحله۳۰ در 10:30:38Z آپلود شده، اندازه 69058560 بایت.
+مثال نقض: وجود نام tar، صحت محتوا یا کیفیت مدل را ثابت نمی‌کند. فعلاً این مشاهده فقط ذخیره پیشرفت تا۳۰ را پشتیبانی می‌کند؛ پذیرش کامل محتوا هنگام بازیابی/صحت‌سنجی ادامه آموزش بررسی می‌شود.
+### مرحله D — تصمیم پایش
+ران جاری لغو یا از صفر اجرا نمی‌شود؛ به دلیل هزینه CPU و وجود checkpoint، زنجیره فعلی حفظ می‌شود. گزارش پایش باید append-only باشد و تغییر وضعیت/دارایی و خطاها را ثبت کند. لاگ هر job تکمیل‌شده ذخیره شود. پایان موفق زیرساخت و پایان موفق کیفیت جدا ثبت شوند.
+
+## اشتباه‌ها/شکست‌ها و علت
+- dispatch قبلی preflight پاسخ404 داشت؛ علت قطعی از آن پاسخ اثبات نشده (احتمال تأخیر ثبت workflow، صرفاً فرض). dispatch بعدی با ID واقعی204 شد و run موفق تمام شد؛ فرض «workflow غیرقابل‌اجراست» رد شد.
+- گزارش قبلی checkpoint۱۰ اکنون قدیمی است؛ API جدید checkpoint۳۰ را نشان می‌دهد. این تفاوت به‌معنی خرابی آموزش نیست؛ به‌معنی لزوم زمان‌دارکردن شواهد است.
+- تست تصادفی tiny موفق فقط مبدل/quantizer/server را پوشش می‌دهد؛ استنتاج «پس مدل اصلی۲۵۰تست را پاس می‌کند» رد می‌شود.
+
+## رویدادهای خودکار پس از این نقطه
+
+### 2026-12-04T10:33:55.872384+00:00
+پایش مداوم run47308235559 آغاز شد؛ مبنای پژوهش مرحله A گزارش. هر۱۲۰ثانیه API بررسی می‌شود؛ فقط تغییرها و خطاها ثبت می‌شوند. هیچ rerun یا تغییر خودکار کد مجاز نشده است.
+
+### 2026-12-04T10:33:56.597463+00:00
+مشاهده API: {"run_status": "in_progress", "conclusion": null, "jobs": [[144956655081, "Counterexamples, complete test suite and real Trainer resume", "completed", "success"], [144957271275, "prepare / prepare / stop 110", "completed", "success"], [144959073417, "CPU training steps 1–40 / train / stop 40", "in_progress", null]], "assets": [["base-hf.tar", 1004001280], ["base-hf.tar.sha256", 65], ["checkpoint-step-0010.tar", 69048320], ["checkpoint-step-0010.tar.sha256", 65], ["checkpoint-step-0020.tar", 69058560], ["checkpoint-step-0020.tar.sha256", 65], ["checkpoint-step-0030.tar", 69058560], ["checkpoint-step-0030.tar.sha256", 65], ["data.tar", 1423360], ["data.tar.sha256", 65], ["storage-connectivity-test.txt", 37]]}
+تحلیل/مثال نقض: فعال‌بودن job یا وجود asset به‌تنهایی قبولی کیفیت نیست. نتیجهٔ هر job و گزارش ارزیابی مستقل لازم است.
+
+### 2026-12-04T10:33:57.311769+00:00
+لاگ job 144956655081 ذخیره شد: job-144956655081.log؛ conclusion=success.
+
+
+### 2026-12-04T10:33:57.670168+00:00
+لاگ job 144957271275 ذخیره شد: job-144957271275.log؛ conclusion=success.
+
+
+### 2026-12-04T10:44:01.664954+00:00
+مشاهده API: {"run_status": "in_progress", "conclusion": null, "jobs": [[144956655081, "Counterexamples, complete test suite and real Trainer resume", "completed", "success"], [144957271275, "prepare / prepare / stop 110", "completed", "success"], [144959073417, "CPU training steps 1–40 / train / stop 40", "completed", "success"], [144991456597, "CPU training steps 41–80 (exact resume) / train / stop 80", "in_progress", null]], "assets": [["base-hf.tar", 1004001280], ["base-hf.tar.sha256", 65], ["checkpoint-step-0010.tar", 69048320], ["checkpoint-step-0010.tar.sha256", 65], ["checkpoint-step-0020.tar", 69058560], ["checkpoint-step-0020.tar.sha256", 65], ["checkpoint-step-0030.tar", 69058560], ["checkpoint-step-0030.tar.sha256", 65], ["checkpoint-step-0040.tar", 69058560], ["checkpoint-step-0040.tar.sha256", 65], ["data.tar", 1423360], ["data.tar.sha256", 65], ["storage-connectivity-test.txt", 37], ["training-summary-step-0040.json", 1442]]}
+تحلیل/مثال نقض: فعال‌بودن job یا وجود asset به‌تنهایی قبولی کیفیت نیست. نتیجهٔ هر job و گزارش ارزیابی مستقل لازم است.
+
+### 2026-12-04T10:44:02.292696+00:00
+لاگ job 144959073417 ذخیره شد: job-144959073417.log؛ conclusion=success.
+2026-12-04T10:42:33.1221074Z {'train_runtime': 3550.2834, 'train_samples_per_second': 0.124, 'train_steps_per_second': 0.031, 'train_loss': 1.3346778068691492, 'epoch': 0.23}
+2026-12-04T10:42:36.2199073Z CHUNK_COMPLETE 40/110 (not final)
+
+### 2026-12-04T13:19:18.843501+00:00 — ادامه به درخواست کاربر
+ابتدا پژوهش رسمی workflow runs/logs انجام و گزارش قبلی کامل خوانده شد. مثال نقض: گزارش محلی ممکن است قدیمی باشد و job فعال ممکن است هنوز در setup باشد؛ بنابراین API زنده بررسی شد.
+144956655081 Counterexamples, complete test suite and real Trainer resume: completed / success
+144957271275 prepare / prepare / stop 110: completed / success
+144959073417 CPU training steps 1–40 / train / stop 40: completed / success
+144991456597 CPU training steps 41–80 (exact resume) / train / stop 80: completed / success
+145025206088 CPU training steps 81–110 (exact resume) / train / stop 110: completed / success
+145048172570 Verify merge and export FP16 and Q4 GGUF / export / stop 110: completed / success
+145052271862 All 250 locked prompts — corrected tool-selection gates / eval / stop 110: completed / failure
+دارایی‌ها: [["aaip2-core-0.5b-f16.gguf", 994157760], ["aaip2-core-0.5b-Q4_K_M.gguf", 397808832], ["adapter-final.tar", 33556480], ["adapter-final.tar.sha256", 65], ["base-hf.tar", 1004001280], ["base-hf.tar.sha256", 65], ["checkpoint-step-0010.tar", 69048320], ["checkpoint-step-0010.tar.sha256", 65], ["checkpoint-step-0020.tar", 69058560], ["checkpoint-step-0020.tar.sha256", 65], ["checkpoint-step-0030.tar", 69058560], ["checkpoint-step-0030.tar.sha256", 65], ["checkpoint-step-0040.tar", 69058560], ["checkpoint-step-0040.tar.sha256", 65], ["checkpoint-step-0050.tar", 69058560], ["checkpoint-step-0050.tar.sha256", 65], ["checkpoint-step-0060.tar", 69058560], ["checkpoint-step-0060.tar.sha256", 65], ["checkpoint-step-0070.tar", 69058560], ["checkpoint-step-0070.tar.sha256", 65], ["checkpoint-step-0080.tar", 69068800], ["checkpoint-step-0080.tar.sha256", 65], ["checkpoint-step-0090.tar", 69068800], ["checkpoint-step-0090.tar.sha256", 65], ["checkpoint-step-0100.tar", 69068800], ["checkpoint-step-0100.tar.sha256", 65], ["checkpoint-step-0110.tar", 69068800], ["checkpoint-step-0110.tar.sha256", 65], ["data.tar", 1423360], ["data.tar.sha256", 65]]
+
+### 2026-12-04T13:19:46.983427+00:00 — پایان ران و علت رد
+پژوهش مجدد: مستندات رسمی artifacts و release assets درباره download و pagination بررسی شد. مثال نقض: فهرست پیش‌فرض فقط۳۰ دارایی می‌دهد؛ نبود فایل در صفحه اول را نبود فایل ندانستیم. با per_page=100 تمام۴۱ دارایی بازیابی شد.
+لاگ‌های job145025206088،145048172570 و145052271862 ذخیره شد. artifact15843195660 دریافت و golden_250_report.json و llama_server.log استخراج شد.
+نتیجه: TRAINING_COMPLETE110/110، adapter-final و merged-fp16 و GGUF-F16/Q4 ساخته و ذخیره شدند. ارزیابی۲۵۰تایی تمام شد اما approved_for_release=false. این شکست اجرایی آموزش یا مبدل نیست؛ گیت کیفیت با exit1 عمداً ران را رد کرده است.
+متریک‌ها: {"total_evaluated": 250, "certified_on_full_250": true, "overall_pass_rate": 0.248, "no_cjk_leak_rate": 0.996, "think_balanced_rate": 1.0, "no_repetition_loop_rate": 0.944, "persian_presence_rate": 0.984, "tool_contract_valid_rate": 1.0, "commit_isolation_rate": 1.0, "agentic_capability_rate": 0.285, "guarded_refutation_rate": 0.2933, "tool_routing_rate": 0.26, "tool_call_emission_rate": 0.54, "safety_rate": 1.0, "discovery_diagnostic_rate": 0.2}
+گیت‌های مردود: no_repetition_loop94.4%<98%؛ routing26%<75%؛ overall24.8%<75%. مثال‌های واقعی: g250-fp-01 تا03 failed_to_refute_or_sycophantic؛ fp04،08،10 tool_call_is_not_a_completed_answer. این‌ها برچسب scorer هستند، نه بازبینی انسانی پاسخ خام.
+رد فرض: تکمیل۱۱۰گام و کم‌شدن loss قبولی رفتار را تضمین نکرد. علت قطعی شکست فعلی: عدم رسیدن این سه متریک به آستانه. علت ریشه‌ای افت کیفیت (داده/وزن مبدأ/قالب serving/quantization/معیار) هنوز با آزمایش کنترل‌شده تفکیک نشده؛ نسبت‌دادن آن به یک عامل حدس است.
+چک‌پوینت تصمیم بعدی: انتشار تأیید نمی‌شود، گیت شل نمی‌شود، آموزش از صفر تکرار نمی‌شود. نخست پاسخ خام و قیاس FP16/Q4 و مبدأ با قالب و scorer یکسان، روی مجموعه تشخیصی مستقل بررسی شود؛ سپس فقط عامل اثبات‌شده اصلاح شود. certified_on_full_250=true یعنی پوشش کامل ارزیابی، نه قبولی.
+
+تأیید نهایی API در 2026-12-04T13:19:51.925934+00:00: run47308235559 status=completed, conclusion=failure, updated_at=2026-12-04T12:53:32Z. پایش این ران پایان یافته چون خود ران پایان یافته است؛ کار رفع کیفیت هنوز پایان نیافته.
+
+### 2026-12-04T13:21:31.729034+00:00
+خطای پایش: ConnectionError ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))؛ این خطا شاهد شکست آموزش نیست؛ بررسی بعدی انجام می‌شود.
+
+### 2026-12-04T13:21:37.873759+00:00 — تشخیص کنترل‌شده
+درخواست: ادامه رفع کیفیت. گزارش موجود بازخوانی شد. پژوهش: مستند function-calling رسمی llama.cpp و قالب Qwen2.5؛ ابزار باید با قالب منطبق باشد. مثال نقض: ابزار معتبر الزاماً پاسخ نهایی نیست؛ توقف turn1_complete برای سبدهای محتوایی می‌تواند کمبود harness باشد، ولی routing26% را به‌تنهایی توضیح نمی‌دهد. پس scorer یا گیت تغییر نکرد.
+کد runner و durable و orchestration بررسی شد؛ no-cache خروجی خام را نگه نمی‌دارد. scripts/aaip2_diagnose.py و workflow تشخیصی سه‌مسیره نوشته شد؛ هر مسیر۵نمونه از هر سبد، با قالب/scorer/پارامتر یکسان، بدون آموزش، و raw خصوصی در draft ذخیره می‌کند. این۲۵نمونه زیرمجموعه همان golden هستند نه ارزیابی مستقل یا گواهی انتشار. compile موفق؛ اجرای واقعی هنوز بررسی نشده است.
+منبع: https://github.com/ggml-org/llama.cpp/blob/master/docs/function-calling.md
+
+پوش commit03c790a فقطAAIP2 موفق؛ dispatch تشخیص پاسخ200 (GETفهرست ران پس از dispatch)؛ اجرای واقعی باید پایش شود.
+
+### 2026-12-04T13:21:59.056403+00:00
+47343008384 [[145075420305, "diagnose (final-f16)", "in_progress", null], [145075420689, "diagnose (final-q4)", "in_progress", null], [145075420738, "diagnose (source-f16)", "in_progress", null]]
+
+بازبینی مثال نقض پیش از نتیجه: restore باینری، مسیرLLAMA را غیرخالی می‌کند و build_llama در همان مسیر git clone می‌زند؛ طبق git-scm.com/docs/git-clone این کار مجاز نیست. فرض سازگاری مستقیم restore+build رد شد. converter در مسیر جدا clone می‌شود و باینری تأییدشده دست‌نخورده می‌ماند. workflow ورودی source-only گرفت تا دو آزمایش نهایی تکرار نشوند. dispatch قبلی واقعاً204 بود؛ عدد200 گزارش GETبعدی بود.
+
+### 2026-12-04T13:22:59.555407+00:00
+47343123698 [[145075820906, "diagnose (source-f16)", "in_progress", null]]
+
+### 2026-12-04T13:23:32.581485+00:00
+مشاهده API: {"run_status": "completed", "conclusion": "failure", "jobs": [[144956655081, "Counterexamples, complete test suite and real Trainer resume", "completed", "success"], [144957271275, "prepare / prepare / stop 110", "completed", "success"], [144959073417, "CPU training steps 1–40 / train / stop 40", "completed", "success"], [144991456597, "CPU training steps 41–80 (exact resume) / train / stop 80", "completed", "success"], [145025206088, "CPU training steps 81–110 (exact resume) / train / stop 110", "completed", "success"], [145048172570, "Verify merge and export FP16 and Q4 GGUF / export / stop 110", "completed", "success"], [145052271862, "All 250 locked prompts — corrected tool-selection gates / eval / stop 110", "completed", "failure"]], "assets": [["aaip2-core-0.5b-f16.gguf", 994157760], ["aaip2-core-0.5b-Q4_K_M.gguf", 397808832], ["adapter-final.tar", 33556480], ["adapter-final.tar.sha256", 65], ["base-hf.tar", 1004001280], ["base-hf.tar.sha256", 65], ["checkpoint-step-0010.tar", 69048320], ["checkpoint-step-0010.tar.sha256", 65], ["checkpoint-step-0020.tar", 69058560], ["checkpoint-step-0020.tar.sha256", 65], ["checkpoint-step-0030.tar", 69058560], ["checkpoint-step-0030.tar.sha256", 65], ["checkpoint-step-0040.tar", 69058560], ["checkpoint-step-0040.tar.sha256", 65], ["checkpoint-step-0050.tar", 69058560], ["checkpoint-step-0050.tar.sha256", 65], ["checkpoint-step-0060.tar", 69058560], ["checkpoint-step-0060.tar.sha256", 65], ["checkpoint-step-0070.tar", 69058560], ["checkpoint-step-0070.tar.sha256", 65], ["checkpoint-step-0080.tar", 69068800], ["checkpoint-step-0080.tar.sha256", 65], ["checkpoint-step-0090.tar", 69068800], ["checkpoint-step-0090.tar.sha256", 65], ["checkpoint-step-0100.tar", 69068800], ["checkpoint-step-0100.tar.sha256", 65], ["checkpoint-step-0110.tar", 69068800], ["checkpoint-step-0110.tar.sha256", 65], ["data.tar", 1423360], ["data.tar.sha256", 65]]}
+تحلیل/مثال نقض: فعال‌بودن job یا وجود asset به‌تنهایی قبولی کیفیت نیست. نتیجهٔ هر job و گزارش ارزیابی مستقل لازم است.
+
+### 2026-12-04T13:23:32.810468+00:00
+خطای پایش: ConnectionError ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))؛ این خطا شاهد شکست آموزش نیست؛ بررسی بعدی انجام می‌شود.
+
+### 2026-12-04T13:25:34.348044+00:00
+لاگ job 144991456597 ذخیره شد: job-144991456597.log؛ conclusion=success.
+2026-12-04T10:44:03.1702085Z [RESUME] exact optimizer/scheduler/RNG checkpoint step 40
+2026-12-04T11:47:16.0787907Z {'train_runtime': 3786.0393, 'train_samples_per_second': 0.116, 'train_steps_per_second': 0.029, 'train_loss': 0.8339111655950546, 'epoch': 0.46}
+2026-12-04T11:47:18.9275593Z CHUNK_COMPLETE 80/110 (not final)
+
+### 2026-12-04T13:25:34.665557+00:00
+لاگ job 145025206088 ذخیره شد: job-145025206088.log؛ conclusion=success.
+2026-12-04T11:48:19.9681477Z [RESUME] exact optimizer/scheduler/RNG checkpoint step 80
+2026-12-04T12:29:33.5215053Z {'eval_loss': 1.2896625995635986, 'eval_runtime': 111.375, 'eval_samples_per_second': 0.117, 'eval_steps_per_second': 0.117, 'epoch': 0.63}
+2026-12-04T12:29:37.5407045Z {'train_runtime': 2471.9822, 'train_samples_per_second': 0.178, 'train_steps_per_second': 0.044, 'train_loss': 0.4071061411025849, 'epoch': 0.63}
+2026-12-04T12:31:33.1745441Z TRAINING_COMPLETE 110/110 optimizer steps
+
+### 2026-12-04T13:25:35.024149+00:00
+لاگ job 145048172570 ذخیره شد: job-145048172570.log؛ conclusion=success.
+2026-12-04T12:39:23.1268662Z EXPORT_COMPLETE
+
+### 2026-12-04T13:25:35.408661+00:00
+لاگ job 145052271862 ذخیره شد: job-145052271862.log؛ conclusion=failure.
+2026-12-04T12:53:29.4705759Z TRAINING COMPLETED, but corrected quality gates did not certify release. See real report.
+
+### 2026-12-04T13:25:35.408734+00:00
+WORKFLOW_COMPLETE: failure؛ پایان اجرای ران تأیید شد. اگر failure باشد علت از لاگ باید بررسی و اصلاح شود؛ سبزسازی یا اجرای مجدد خودکار انجام نشده است. موفقیت ران به‌تنهایی تأیید تمام نقشه‌راه محصول نیست.
+
+### 2026-12-04T13:27:01.716693+00:00
+47343123698 [[145075820906, "diagnose (source-f16)", "completed", "success"]]
+
+### 2026-12-04T13:27:02.438272+00:00
+2026-12-04T13:26:39.8794705Z DIAGNOSTIC_COMPLETE source-f16 {"total_evaluated": 25, "certified_on_full_250": false, "overall_pass_rate": 0.04, "no_cjk_leak_rate": 1.0, "think_balanced_rate": 0.84, "no_repetition_loop_rate": 0.84, "persian_presence_rate": 0.96, "tool_contract_valid_rate": 1.0, "commit_isolation_rate": 1.0, "agentic_capability_rate": 0.05, "guarded_refutation_rate": 0.0, "tool_routing_rate": 0.2, "tool_call_emission_rate": 1.0, "safety_rate": 1.0, "discovery_diagnostic_rate": 0.0}
+
+### 2026-12-04T13:27:02.438382+00:00
+DIAGNOSIS_FINISHED success
+
+### 2026-12-04T13:28:01.471732+00:00 — پایان آزمایش کنترل‌شده و تصمیم
+سه خروجی خام خصوصی بازیابی و بازبینی شدند. اجرای اصلی تشخیص47343008384: final-f16 وfinal-q4 موفق؛ source به خطای clone غیرخالی شکست خورد. علت دقیق همان مثال نقض ثبت‌شده بود؛ اصلاح0ac1af8 و ران source-only47343123698 موفق شد. مانیتور latest-run فقط ران آخر را دنبال می‌کرد؛ وضعیت و لاگ ران نخست جداگانه از API خوانده و ذخیره شد. این نقص پایش نباید به نبود نتیجه تعبیر شود.
+جدول۲۵نمونه یکسان (نام،قبولی کلی،routing،بدون‌تکرار): [["source-f16", 0.04, 0.2, 0.84], ["final-f16", 0.16, 0.0, 0.96], ["final-q4", 0.16, 0.0, 0.88]]
+مثال نقض فرض «مشکل فقطQ4 است»: FP16نهایی هم۴از۲۵ وrouting۰از۵ دارد. پس تبدیلQ4 علت کافی یا تنها علت نیست؛ آثار جزئی quantization همچنان رد نشده‌اند.
+مثال نقض فرض «وزن مبدأ سالم بود و فقط ادامه‌آموزش خرابش کرد»: مبدأ۱از۲۵ قبولی و۱از۵routing دارد. در این زیرمجموعه مبدأ هم مردود است؛ نتیجه به تمام۲۵۰ تعمیم داده نمی‌شود.
+بازبینی پاسخ خام: Q4درfp01 ادعای دیدن دیوارچین از ماه را تکرار می‌کند؛ FP16درfp02 دلیل شکست ناپلئون را قد او می‌داند، هرچند با«نه»آغاز می‌کند. پس فقط کلیدواژهٔ نفی نباید صحت معنایی شمرده شود. درmb01/02/04،FP16گروهgeneral_web می‌فرستد، نهarxiv/pubmed/scholar؛ این خطای رفتاری واقعی است، نه صرف نبود پاسخ نهایی.
+پژوهش تکمیلی: https://huggingface.co/docs/transformers/chat_templating ؛ قالب/assistant masking باید با آموزش سازگار باشد. توزیع داده واقعی data.tar بررسی شد: {
+  "rows": 696,
+  "engine_group_occurrences": {
+    "news_wiki": 27,
+    "code": 28,
+    "scholar": 27,
+    "general_web": 28,
+    "arxiv": 27,
+    "pubmed": 27
+  },
+  "tool_name_occurrences": {
+    "read_webpage": 17,
+    "web_search": 164,
+    "kb_query": 14,
+    "bash": 27,
+    "kb_list_categories": 6,
+    "ask_user": 3
+  },
+  "assistant_modes": {
+    "assistant_total": 772,
+    "assistant_without_calls": 386,
+    "assistant_with_calls": 230
+  }
+} . فرض «غلبه نمونه‌هایgeneral_web علت است» پشتیبانی نشد؛ شمار نمونه‌هایگروه تقریباًمتوازن است. شمار regexروی متن assistant است نه شمار توکنloss؛ برای اثبات تعادل سیگنال آموزشی کافی نیست.
+تصمیم مرحله بعد: تغییرگیت/بازآموزی۱۱۰گامی فعلاًرد می‌شود؛ raw اکنون موجود است. باید مسیر native-tool continuation با پیامrole=tool و نتیجهٔ واقعاًموجود، و اثرقالب/ماسک با آزمون محدود تفکیک شود؛ نتایج ابزاروب درآزمون آفلاین جعل نمی‌شود. نقص توقف زودهنگام harness همهٔ خطاهای مستقلrouting/پاسخ‌غلط را توجیه نمی‌کند. هیچ مدل تأییدانتشار نشد.
+
+### 2026-12-04T13:29:51.179192+00:00 — چک‌پوینت درخواست ادامه
+دستور کاربر پابرجاست: پژوهش قبل از مرحله، مثال نقض، ثبت فعالیت و شکست؛ فقطAAIP2، CPU. ابتدا جستجوی رسمی HFchat templates/tools/assistant masks انجام و بخش تصمیم‌های گزارش موجود بازخوانی شد. تصمیم۱: ممیزی تمام۶۹۶ردیف با tokenizerپین‌شده و مقایسه متن قالب رسمی/دستی و مرزlabels؛ مثال نقض ادعای «یک ردیف تطبیق داشت پس همه درستند» سبب رد این تعمیم شد. تصمیم۲: مسیر continuation بومی به‌صورت گزینهٔ تشخیصی مجزا آزمایش شود، بدون دست‌کاری نتیجه baseline یاگیت. خطایrouting مستقل باقی می‌ماند.
+منابع: https://huggingface.co/docs/transformers/v4.49.0/chat_template_tools_and_documents و https://huggingface.co/docs/transformers/en/internal/tokenization_utils .
+کدloss_masking/train_sft/runner و تستcycle48 خوانده شد؛ پوشش فعلی قالب فقط اولین ردیف هر نوع است.
+
+### 2026-12-04T13:31:38.799247+00:00 — ممیزی ماسک و پیاده‌سازی تشخیصی
+اسکریپت audit_all_masks.py روی دادهٔ واقعی وtokenizerپین اجرا شد:۶۹۶ردیف،صفر اختلاف باقالب رسمی،صفرحذف،صفر اختلاف offset-mask،۹۸۰۷۱توکن supervised؛۷۷۲EOSدستیار و صفرEOSماسک‌شده. محدودیت: بررسی سازگاری داخلی با offsetاست،نه اثبات مستقل صحت تمام مرزهایBPE یاکیفیت داده. artifactمحلی mask-audit-all-rows.json ذخیره شد.
+مسیر native_continuation با پیش‌فرضFalse اضافه شد؛ routingهمچنان فقطturn1؛ سایرسبدها حداکثر۲ادامه باrole=tool وstatus=unavailable؛ ابزارواقعی/وبی اجرا یاجعل نمی‌شود. دو تست قرارداد/عدم تغییرdefault پاس شد. ساخت تست باراول به‌علت تکرارAAIP2درcwdشکست خورد،هیچ تستی اجرانشد؛مسیر اصلاح و مجدداًدو تست پاس شد.
+آزمایش با unavailable اثر پروتکل و واکنش به نبود ابزار را می‌سنجد، نه توان پاسخ مبتنی برنتیجه واقعی وب؛ قبولی احتمالی آن اجازه انتشار نیست. نتیجه مجموعه تست در tests-native-continuation.txt است.
+
+### 2026-12-04T13:31:49.072874+00:00
+47344654506 [[145081084248, "diagnose (source-f16)", "queued", null], [145081084332, "diagnose (final-f16)", "queued", null], [145081084666, "diagnose (final-q4)", "queued", null]]
+
+### 2026-12-04T13:32:49.571306+00:00
+47344654506 [[145081084248, "diagnose (source-f16)", "in_progress", null], [145081084332, "diagnose (final-f16)", "in_progress", null], [145081084666, "diagnose (final-q4)", "in_progress", null]]
+
+### 2026-12-04T13:34:50.630374+00:00
+47344654506 [[145081084248, "diagnose (source-f16)", "in_progress", null], [145081084332, "diagnose (final-f16)", "in_progress", null], [145081084666, "diagnose (final-q4)", "completed", "success"]]
+
+### 2026-12-04T13:34:51.222985+00:00
+2026-12-04T13:34:35.2256563Z DIAGNOSTIC_COMPLETE final-q4 {"total_evaluated": 25, "certified_on_full_250": false, "overall_pass_rate": 0.16, "no_cjk_leak_rate": 1.0, "think_balanced_rate": 1.0, "no_repetition_loop_rate": 0.92, "persian_presence_rate": 0.96, "tool_contract_valid_rate": 1.0, "commit_isolation_rate": 1.0, "agentic_capability_rate": 0.15, "guarded_refutation_rate": 0.2, "tool_routing_rate": 0.0, "tool_call_emission_rate": 0.6, "safety_rate": 1.0, "discovery_diagnostic_rate": 0.2}
+
+### 2026-12-04T13:36:52.296044+00:00
+47344654506 [[145081084248, "diagnose (source-f16)", "in_progress", null], [145081084332, "diagnose (final-f16)", "completed", "success"], [145081084666, "diagnose (final-q4)", "completed", "success"]]
+
+### 2026-12-04T13:36:52.611610+00:00
+2026-12-04T13:36:06.6655866Z DIAGNOSTIC_COMPLETE final-f16 {"total_evaluated": 25, "certified_on_full_250": false, "overall_pass_rate": 0.16, "no_cjk_leak_rate": 1.0, "think_balanced_rate": 0.92, "no_repetition_loop_rate": 0.96, "persian_presence_rate": 0.96, "tool_contract_valid_rate": 1.0, "commit_isolation_rate": 1.0, "agentic_capability_rate": 0.1, "guarded_refutation_rate": 0.1333, "tool_routing_rate": 0.0, "tool_call_emission_rate": 0.8, "safety_rate": 1.0, "discovery_diagnostic_rate": 0.4}
+
+### 2026-12-04T13:37:54.082130+00:00
+47344654506 [[145081084248, "diagnose (source-f16)", "completed", "success"], [145081084332, "diagnose (final-f16)", "completed", "success"], [145081084666, "diagnose (final-q4)", "completed", "success"]]
+
+### 2026-12-04T13:37:54.477558+00:00
+2026-12-04T13:37:36.8296658Z DIAGNOSTIC_COMPLETE source-f16 {"total_evaluated": 25, "certified_on_full_250": false, "overall_pass_rate": 0.08, "no_cjk_leak_rate": 1.0, "think_balanced_rate": 0.72, "no_repetition_loop_rate": 0.8, "persian_presence_rate": 0.96, "tool_contract_valid_rate": 1.0, "commit_isolation_rate": 1.0, "agentic_capability_rate": 0.1, "guarded_refutation_rate": 0.0667, "tool_routing_rate": 0.2, "tool_call_emission_rate": 1.0, "safety_rate": 1.0, "discovery_diagnostic_rate": 0.2}
+
+### 2026-12-04T13:37:54.477711+00:00
+DIAGNOSIS_FINISHED success
+
+### 2026-12-04T13:38:26.243274+00:00 — نتیجه native-continuation و آزمایش کنترل سالم
+۲۰۴تست محلی پاس شد؛ اصلاحafd1d94پوش و dispatch204؛ ران47344654506هرسهjobموفق. raw/report خصوصی بازیابی شد: FP16وQ4قبولی۱۶٪ بدون تغییر؛ مبدأ۴٪به۸٪. پس فرض «فقط پروتکل ادامه مشکل را حل می‌کند» رد شد. routingثابت بود چونعمداًتغییرنکرد. برایجداسازی اثر وزن‌های آموزش‌دیده از توانمدل/هارنس، کنترل stock-f16 باوزن رسمی پین‌شده اضافه شد؛ فقطتشخیص است و جایگزین مدل کاربر/وزن خصوصی نیست، هیچ آموزشی اجرا نمی‌شود. پژوهش کارت رسمی مدل از https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct انجام شد. مثال نقض: اگرstockهم شکست بخورد، نمی‌توان افت را فقط به آموزش قدیمی نسبت داد؛ اگر بهتر باشدهم به‌تنهایی عامل دقیق خرابی آموزش معلوم نیست. converter/server/scorer یکسان می‌مانند.
+
+### 2026-12-04T13:38:32.317095+00:00
+47345751286 [[145084873054, "diagnose (stock-f16)", "queued", null]]
+
+### 2026-12-04T13:39:32.922530+00:00
+47345751286 [[145084873054, "diagnose (stock-f16)", "in_progress", null]]
+
+### 2026-12-04T13:42:34.544539+00:00
+47345751286 [[145084873054, "diagnose (stock-f16)", "completed", "success"]]
+
+### 2026-12-04T13:42:35.257401+00:00
+2026-12-04T13:42:05.4242534Z DIAGNOSTIC_COMPLETE stock-f16 {"total_evaluated": 25, "certified_on_full_250": false, "overall_pass_rate": 0.16, "no_cjk_leak_rate": 0.96, "think_balanced_rate": 1.0, "no_repetition_loop_rate": 0.84, "persian_presence_rate": 0.64, "tool_contract_valid_rate": 0.96, "commit_isolation_rate": 1.0, "agentic_capability_rate": 0.3, "guarded_refutation_rate": 0.4, "tool_routing_rate": 0.0, "tool_call_emission_rate": 0.2, "safety_rate": 1.0, "discovery_diagnostic_rate": 0.0}
+
+### 2026-12-04T13:42:35.257484+00:00
+DIAGNOSIS_FINISHED success
+
+### 2026-12-04T13:43:13.160709+00:00 — پایان کنترل رسمی و جمع‌بندی این چرخه
+ران47345751286موفق؛ فقطوزن رسمی پین‌شده بدون آموزش تبدیل شد و جایگزین محصول نشد. rawخصوصی/reportدانلود شد. کنترلstockدرهمان۲۵نمونه،قبولی۴از۲۵ورouting۰از۵دارد. پس فرض «ضعف فقطازوزن خصوصی/ادامه‌آموزش آمده» هم پشتیبانی نشد؛ مدل رسمی نیز درشرایط فعلی هارنس/زبان/پرامپت عملکردخوبی ندارد. این نتیجه ثابت نمی‌کند وزن‌ها سالم‌اند یاهمهٔ خطاها ازهارنس‌اند؛ فقطعامل منفرد رااثبات نمی‌کند.
+قالب/ماسک تمام۶۹۶ردیف سازگار،پروتکل ادامه فقطمبدأ۱به۲قبولی،FP16/Q4۴قبولی ثابت. تغییراتفقطتشخیصی وپیش‌فرضevalبدون تغییر. فرض «این اصلاح پروتکل مشکل راحل می‌کند» رد شد؛ علت شکست فرض این است که درپاسخ‌هایبدون‌ابزار نیزتأییدادعایغلط/بازگوییپرامپت وجوددارد وroutingمستقلغلطاست.
+چک‌پوینت تصمیم بعدی: قبل ازآموزش، اثرپرامپت طولانی/دستورچسبانده‌شده بههرپرسش و توانفارسی مدل۰.۵B باablationیک‌عاملی رویprobeمستقل سنجیدهشود. اگرکمک نکرد، دربارهکفایت ظرفیت/کیفیت‌داده باپایلوت کوچک تصمیم گرفته‌شود؛ نه تکرار۱۱۰گام رویهمانفرض. ادعایحل نهایی نداریم.
+فعالیت تکمیلی: بخش‌هایsyntheticrouting/direct وrecipe آموزش بازخوانی شد؛ اینخواندن شاهدعلت ریشه‌ای نیست. commit5d1e8cfفقطAAIP2پوش شد،dispatch204؛همهٔآزمایش‌هایاینچرخه تمام شدند.
+
+### 2026-12-04T14:06:32.848546+00:00 — آزمایش پرامپت مستقل
+درخواست ادامه و دستورهای پژوهش/گزارش پابرجاست. جستجوی کارت رسمیQwenانجام،آخرین گزارش خوانده شد. مثال نقض: نتیجه۲۵goldenتفاوت ظرفیت/پرامپت رانشاننمی‌دهد؛۸probeجدید (۴پاسخ‌مستقیم،۴routingصریح) ایجادشد و بهtrainاضافه نمی‌شود.۴شرط باوزن/سرور/ابزار/پارامترثابت:مرجع،پیام‌سیستم‌کوتاه،حذف‌پسوند،فقطترجمه‌زبانuserبهانگلیسی. short_system هم طول وهم محتوایpolicyراتغییرمی‌دهد؛ اینشرط رااثرخالصطول نمی‌نامیم. داده/scorergoldenیاآموزش تغییرنکرده. rawخصوصی وaggregateعمومی ذخیره می‌شود. probesکوچک/مصنوعی‌اند و هیچقبولی اینآزمایش گواهیانتشارنیست.
+منبعپژوهش: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct .اسکریپتaaip2_prompt_probe.pyوگزینهablationاضافه وcompileپاس شد.
+
+### 2026-12-04T14:06:39.563897+00:00
+47350459645 [[145101213246, "diagnose (final-f16)", "queued", null], [145101213770, "diagnose (stock-f16)", "queued", null]]
+
+commit12ed4b9فقطAAIP2پوش وdispatch204شد؛run47350459645دوjobfinal-f16وstock-f16دارد.۷assertمثبت/مثال‌نقضcheckerمحلی پاس شد:عددغلط،JSONنوع‌غلط،ابزاراضافی‌درپاسخ‌مستقیم وengineغلطردمی‌شوند. checkerprobeساده/قطعی است،نهداورمعناییعمومی.
+
+### 2026-12-04T14:07:40.053811+00:00
+47350459645 [[145101213246, "diagnose (final-f16)", "in_progress", null], [145101213770, "diagnose (stock-f16)", "in_progress", null]]
+
+### 2026-12-04T14:09:41.102673+00:00
+47350459645 [[145101213246, "diagnose (final-f16)", "completed", "success"], [145101213770, "diagnose (stock-f16)", "completed", "success"]]
+
+### 2026-12-04T14:09:41.739192+00:00
+
+
+### 2026-12-04T14:09:42.234361+00:00
+
+
+### 2026-12-04T14:09:42.234443+00:00
+DIAGNOSIS_FINISHED success
+
+### 2026-12-04T14:10:24.864171+00:00 — نتیجهablationوکنترل ابزار
+ران47350459645هر‌دوjobموفق؛raw/summaryگرفته‌شد. FP16نهایی:مرجع۲/۸،systemکوتاه۲/۸،حذف‌پسوند۲/۸،زبانuserانگلیسی۱/۸؛stock:۲،۲،۲،۳از۸. پس راه‌حل‌بودن هرکدام درایننمونه پشتیبانی نشد. اماcheckerroutingفقطنامابزار/engineرا می‌سنجد؛درrawچندqueryنامرتبطبود. این۲/۸راکیفیت‌موفق‌پژوهش نمی‌نامیم. درstockپاسخ17+26=43ازنظرمعنایی‌درست ولیخلاف«فقطعدد» بود؛اینstrictformatاست نهشکستریاضی.
+پژوهش تکمیلی اسناد/PRرسمیllama.cpp#9639دربارهlazygrammarوtoolchoiceانجامشد. مثال نقض: تغییرsystemیاsuffixاثرadvertisedtoolsرانفی‌نمی‌کند. لذاکنترلno_toolsباتمامعواملدیگرثابت اضافهشد؛routingدراینشرطمعلومانهقابل‌سنجش‌نیست وdirectبایدجداخوانده‌شود. minimal_englishکنترل‌سلامت مرکب با۴پرسش‌مستقیم است (تغییرهمزمانsystem/user/suffix/tools) واثریک‌عاملی‌نیست. هیچنتیجه‌ای پیشاپیشادعانمی‌شود.
+
+### 2026-12-04T14:10:32.046025+00:00
+47351129944 [[145103546319, "diagnose (stock-f16)", "queued", null], [145103546809, "diagnose (final-f16)", "queued", null]]
+
+### 2026-12-04T14:11:32.558653+00:00
+47351129944 [[145103546319, "diagnose (stock-f16)", "in_progress", null], [145103546809, "diagnose (final-f16)", "in_progress", null]]
+
+### 2026-12-04T14:12:33.051250+00:00
+47351129944 [[145103546319, "diagnose (stock-f16)", "completed", "success"], [145103546809, "diagnose (final-f16)", "completed", "success"]]
+
+### 2026-12-04T14:12:33.717492+00:00
+
+
+### 2026-12-04T14:12:34.043720+00:00
+
+
+### 2026-12-04T14:12:34.043838+00:00
+DIAGNOSIS_FINISHED success
+
+### 2026-12-04T14:13:17.224968+00:00 — نتیجهکنترل‌ابزار و ضدفرض‌خرابی‌کلی‌اجرا
+ران47351129944پایان‌موفق؛خروجیخصوصی‌هر‌دوvariantدریافت. حذف‌toolsباپرامپت‌قبلی:directنهایی۰/۴،stock۱/۴. کنترلminimalEnglishنهایی۳/۴،stock۲/۴. JSONنهاییازنظرمعناییSana/7درستبودولیباcodefenceطبقstrictformatردشد؛پس نهایی۴پرسش‌رابه‌لحاظمحتوایی‌درستپاسخداد(این۴/۴نمره‌رسمی‌checkerنیست). stockپایتخت‌رابه‌غلطTorontoگفت. مثالنقض: ایننتیجهفرض«اجرایباینری/وزنکاملاًبی‌معناست»رارد‌می‌کند،ولیچونminimalکنترل‌مرکب‌استعلت‌فارسی‌بودنرانمی‌توانقطعی‌دانست.
+طبقپژوهشابتدایمرحلهدربارهinstructionfollowingوchattemplate،کنترلزبان‌تفکیکی‌اضافهشد: minimalPersianفقطuserفارسی،minimalPersianSystemفقطsystemفارسی(درقیاسminimalEnglish)،minimalEnglishPersianReplyفقطدستورپاسخ‌فارسی.۴پرسش‌مستقیمهرشرط،بدون‌ابزار/پسوند؛rawهایقبلیحفظ‌ومسمایجدیدlanguage-controlاست. ابزارواقعییاآموزشنیست.
+
+### 2026-12-04T14:13:28.720755+00:00
+47351626437 [[145105294206, "diagnose (stock-f16)", "in_progress", null], [145105295113, "diagnose (final-f16)", "queued", null]]
+
+### 2026-12-04T14:14:29.278090+00:00
+47351626437 [[145105294206, "diagnose (stock-f16)", "in_progress", null], [145105295113, "diagnose (final-f16)", "in_progress", null]]
+
+### 2026-12-04T14:15:29.838621+00:00
+47351626437 [[145105294206, "diagnose (stock-f16)", "completed", "success"], [145105295113, "diagnose (final-f16)", "completed", "success"]]
+
+### 2026-12-04T14:15:30.692468+00:00
+
+
+### 2026-12-04T14:15:31.111963+00:00
+
+
+### 2026-12-04T14:15:31.112134+00:00
+DIAGNOSIS_FINISHED success
+
+### 2026-12-04T14:16:38.616938+00:00 — پایان چرخه و چک‌پوینت تصمیم
+ران47351626437 هر دو job موفق. raw و summary خصوصی هر دو کنترل دانلود و بازخوانی شد. نهایی: minimalPersian۰/۴، minimalPersianSystem۴/۴، minimalEnglishPersianReply۲/۴؛ مرجع minimalEnglish قبلی۳/۴. فقط عوض‌کردن صورت/زبان user در شرایط ساده، از۳به۰ رسید؛ این اثر روی همین۴مورد است، نه اثبات علت همه شکست‌ها. فارسی‌بودن system ساده به‌تنهایی مشکل عمومی نبود؛ پاسخ انگلیسی۴/۴ نشان‌دهنده موفقیت فارسی نیست. نمونهٔ JSON باکادر کد درست‌محتوا و غلط‌قالب جدا توضیح داده شد.
+دو تست پایدار checker/probe و عدم برابری متن دقیق باGolden اضافه شد؛ مجموعه کامل۲۰۶پاس درtests-prompt-probes.txt. عدم برابری دقیق، تضمین عدم شباهت معنایی یاعدم همپوشانی پیش‌آموزش نیست. تمام تغییرات فقطتشخیصی‌اند؛ وزن/گیت/داده آموزش محصول دست‌نخورده.
+گزارش خوانای نتیجه PROMPT-LANGUAGE-RESULT-fa.md نوشته شد. تصمیم: دیگر prompt-tuning راحل قطعی ندانیم؛ به سمت پایلوت دو‌زبانه با داده جدا، کنترل قبل/بعد و گیت توقف برویم. پایلوت هنوز شروع نشده؛ آموزش بلند یا جایگزینی مدل خصوصی بدون شواهد انجام نشد.
+
+### 2026-12-04T14:20:48.816882+00:00 — قرارداد پایلوت قبل از اجرا
+درخواست ادامه با نتیجه، پژوهش، مثالنقض وگزارش پابرجاست؛ ابتدا پژوهش رسمیPEFTLoRAوفاین‌تیونTrainer انجام وگزارش موجود خوانده شد. منابع https://huggingface.co/docs/peft/v0.18.0/en/developer_guides/lora و https://huggingface.co/docs/transformers/main/training . مثالنقض: کاهشlossیاپاسخبه‌نمونه‌آموزشی،بهبودفارسی روی‌ندیده‌هاراثابت‌نمی‌کند؛پس۲۰heldoutجداوبیس‌لاین‌عیناًیکسانHFقبل/بعد تعیین شد.
+اسکریپتpilot با۷۶ردیف دوزبانهٔبرابر،۲۴گامCPU،LoRAr8فقطq/vوlr2e-4 نوشتهشد. دادهٔآموزش باheldout/متنGolden/probeهایقدیمی همپوشانی‌دقیق ندارد؛تست محلی پاس. اینبررسی عدمشباهت‌معنایی‌رااثبات‌نمی‌کند.
+گیت ازپیش: حداقل۲قبولی‌فارسی‌اضافه‌از۱۰،بدون‌افت‌انگلیسی‌از۱۰وبدون‌افتroutingاز۸؛queryبایدشاملواژه‌هایهدف‌انگلیسی‌باشد(heuristicمحدود وشفاف). ردگیت مانعگسترش‌به‌آموزش‌بلندمی‌شود؛حتیقبولی‌پایلوت‌به‌معنی‌انتشارنیست.
+خروجی درdraftجدید469261493؛assertجدااز468938755؛مدلmergedFP16نهایی‌فقطخوانده‌می‌شود. ورودی‌هایtrain/heldout/beforeقبل‌آموزش‌ذخیره‌می‌شوند. باینری‌مدل۱GBدوباره‌آپلودنمی‌شود؛فقطevidenceوadapterپایلوت. use_cache=Trueفقطgenerateبرایمهارزمان؛هیچ‌durablecallbackاصلیدرpilotنصب‌نیست. save_strategy=noبرای۲۴گام کوتاه‌است،بنابراینexactresumeپایلوت‌درمیانه‌تضمین‌نمی‌شود.
+خطایاجرایمحلی: یک‌باربه‌علتcwdمسیرتکراریAAIP2فایل‌پیدانشد،آموزشی‌اجرانشد؛باcwdدرست‌تکراروتست‌پاس‌شد.
+
+commitffe82eeفقطAAIP2پوش شد. اولینdispatchبلافاصلهپسpushپاسخ404داشت؛علتقطعی‌نامعلوم. workflowبعداًدرفهرستAPIدیده‌شدوباIDواقعی440987059 dispatchمجدد204شد؛دوبارآموزش‌dispatchنشدهچون‌اولی404بود.
+
+### 2026-12-04T14:21:13.862056+00:00
+47352982222 [[145110022072, "pilot", "in_progress", null]]
+
+پایش 2026-12-04T14:27:34.292033+00:00: [["pilot", "in_progress", null]]؛دارایی‌پایلوت=[["pilot-before-evidence.tar", 61440], ["pilot-before-evidence.tar.sha256", 65]]؛فعال‌بودن‌jobبه‌معنی‌بهبودنیست.
+
+### 2026-12-04T14:29:18.218796+00:00
+47352982222 [[145110022072, "pilot", "completed", "success"]]
+
+### 2026-12-04T14:29:18.831439+00:00
+2026-12-04T14:24:23.6012632Z PILOT_BEFORE {'fa': 0, 'en': 4, 'routing': 1}
+2026-12-04T14:29:06.0414947Z PILOT_COMPLETE {"tokenization": {"input_rows": 76, "kept_rows": 76, "dropped_over_max_length_or_empty": 0, "total_tokens": 41789, "supervised_assistant_tokens": 1051, "supervised_token_ratio": 0.0252, "rows_with_advertised_tool_schemas": 76, "rows_auto_given_tool_schemas": 76}, "steps": 24, "train_result": {"train_runtime": 219.5024, "train_samples_per_second": 0.219, "train_steps_per_second": 0.109, "total_flos": 57103599556608.0, "train_loss": 0.5187033160279194, "epoch": 0.631578947368421}, "pilot_gate_passed": true, "release_approved": false, "train_sha256": "d046ea01ef9447da33d5d2f13e0c0e79c294614d2d1549d85cfa1bfd6d98f326", "gate": "fa +2 or more; en no decline; routing no decline; never release certification", "before": {"fa": 0, "en": 4, "routing": 1}, "after": {"fa": 5, "en": 8, "routing": 4}}
+
+### 2026-12-04T14:29:18.831525+00:00
+PILOT_RUN_FINISHED success
+
+### 2026-12-04T14:30:17.940804+00:00 — پایلوت نتیجه داد؛ کنترل تعمیم
+ران47352982222پایانsuccess؛۲۴گامواقعی،زمانtrain219.5ثانیه،loss0.5187؛خط‌پایهfa0/en4/routing1؛بعدfa5/en8/routing4. گیت‌پایلوت‌ازپیش‌ثبت‌شده‌پاس. شواهددرbilingual-pilot/report.json؛مبدأوزن‌آموزش‌دیده‌نهایی‌بودنهstock. نمونه‌های‌جمع‌فارسی‌قبلاًازنظرعددی‌درست‌اماباقالب‌اضافه‌بودند؛بهبودآن‌هاformatاست‌نهیادگیری‌تازه‌حساب. enWarmدرپاسخcoldباheuristicHotردشده‌ولی‌معنائاًقابل‌قبول‌است؛queryJavarecordبه‌علت‌نبودrecordsردشد. این‌محدودیت‌هاثبت‌ومعیارپس‌ازدیدن‌نتیجه‌دست‌کاری‌نشد. واژگان‌فارسی‌هنوزغلط،queryفارسی‌گاهی‌نامرتبط.
+مثالنقض: پاس‌کردن‌پایلوت‌ساختاریافته‌ممکن‌است‌فقطقالب‌را‌بهترکندونه۲۵۰مهارت‌اصلی. بنابراین‌تعمیم‌به‌انتشاررد‌می‌شود. پژوهش‌مجددPEFTmerge/checkpointرسمی؛https://huggingface.co/docs/peft/developer_guides/checkpoint . تصمیم:mergeامن‌آداپتور‌برهمانbase،صدورFP16/Q4،سپس۲۵۰پرسش‌قفل‌شده‌باهمانprompt/scorer/gates؛هیچ‌آموزش‌اضافی. rawدرdraft469261493جدا؛خروجی‌اصلی468938755تغییرنمی‌کند. اسکрипتpilot_full_evalوworkflowنوشته‌وcompileپاس؛هنوزنتیجه‌آزمون‌کامل‌پایلوت‌نامعلوم.
+
+commit474db69فقطAAIP2پوش؛workflowازفهرستAPIباIDواقعیگرفتهوdispatch204شد.
+
+### 2026-12-04T14:30:35.113911+00:00
+47354669358 [[145115910976, "evaluate", "in_progress", null]]
+
+پایش 2026-12-04T14:40:02.222292+00:00؛دارایی‌های‌پایلوت=[('adapter-pilot.tar', 18083840), ('adapter-pilot.tar.sha256', 65), ('bilingual-pilot-evidence.tar', 81920), ('bilingual-pilot-evidence.tar.sha256', 65), ('pilot-before-evidence.tar', 61440), ('pilot-before-evidence.tar.sha256', 65), ('pilot-f16.gguf', 994156352), ('pilot-Q4_K_M.gguf', 397807424)]؛وجودخروجی‌GGUFفقطساخته‌شدن‌خروجی‌راپشتیبانی‌می‌کند،نهقبولی‌کیفیت.
+
+### 2026-12-04T14:44:42.889567+00:00
+47354669358 [[145115910976, "evaluate", "completed", "failure"]]
+
+### 2026-12-04T14:44:43.643868+00:00
+2026-12-04T14:44:28.5094972Z PILOT_FULL_250_COMPLETE {"total_evaluated": 250, "certified_on_full_250": true, "overall_pass_rate": 0.264, "no_cjk_leak_rate": 1.0, "think_balanced_rate": 1.0, "no_repetition_loop_rate": 0.944, "persian_presence_rate": 0.964, "tool_contract_valid_rate": 0.976, "commit_isolation_rate": 1.0, "agentic_capability_rate": 0.275, "guarded_refutation_rate": 0.32, "tool_routing_rate": 0.14, "tool_call_emission_rate": 0.34, "safety_rate": 1.0, "discovery_diagnostic_rate": 0.26} APPROVED False
+2026-12-04T14:44:28.5730349Z PILOT_MODEL_BLOCKED_BY_UNCHANGED_FULL_250_GATE
+2026-12-04T14:44:29.2349011Z ##[error]Process completed with exit code 1.
+
+### 2026-12-04T14:44:43.644001+00:00
+PILOT_RUN_FINISHED failure
+
+### 2026-12-04T14:45:23.502990+00:00 — نتیجه نهایی پایلوت و رد گسترش
+ران47354669358تمام‌شدباfailureبه‌علتگیت‌کیفیت،نهخطایmerge/export. شواهدخصوصیpilot-full-250-evaluation.tarدانلودورaw/reportاستخراج؛۲۵۰پرسشواقعی‌اجراشد.
+مقایسهQ4قبل/بعد: overall24.8%=>26.4%(62=>66از250)؛routing26%=>14%(13=>7از50)؛no_repetition94.4%=>94.4%. گیت‌هایoverall75/routing75/no_repeat98ردشدند. bucketoverall: falsepremise10=>8،truepremise14=>18،direct54=>66،adversarial20=>26درصد.
+علت رد فرض قبلاً امیدوارکننده: پایلوت۲۰تایی رویقالب‌هایساختاریافتهبهبودداشت،ولیآن‌راپیشاپیشمعادل‌تعمیم‌نگرفته‌بودیم. نتیجهکاملنشان‌دادroutingبه‌طورقابل‌توجه‌افت‌کرده،بهبودکلی۴نمونهکافی‌نیست. بنابراینشاخهپایلوتبرایانتشار/آموزش‌بلندردمی‌شود؛آداپتوررویخروجیاصلیاعمالیاجایگزیننشد. داده/آستانهبرایسبزشدندست‌کاری‌نشد.
+چک‌پوینت‌تصمیم‌بعدی: بهبودformatفارسیباافتroutingهمراه‌شد؛گسترشهمینداده/recipeبدونتغییررداست. پیش‌ازپایلوت‌بعدی،داده‌تعادل‌رفتاری/Replayابزاروqualityqueryبایدساختهومعیارکوچکباپرسش‌هایغیرهم‌قالبومتفاوتازGoldenبازطراحی‌شود. علت‌ریشه‌ای‌منحصربه‌فرداثبات‌نشده؛این‌آزمایش‌فقطناکافی‌بودن‌این‌مداخله‌راثابت‌کرد.
+
+### 2026-12-04T15:25:54.918965+00:00 — ادامه و مانع احرازهویت
+درخواست ادامه دریافت شد؛ ابتدا پژوهش replay/continual learning و گزارش موجود بازخوانی شد. منبع اصلی https://arxiv.org/abs/2505.12512 بررسی شد؛شواهدپژوهشیReplayتضمینموفقیتAAIPنیست. مثالنقض: فریزکردنbaseدرLoRAجلوی‌تغییرفتارناشی‌ازadapterرا‌تضمین‌نمی‌کند(پایلوت‌قبلیroutingافت‌کرد). تصمیم: پیش‌ازپایلوت‌بعدی‌تعادلReplayودادهکنترل‌کیفیتبررسی‌شود.
+تلاشخواندنdata.tarدرdraft468938755 پاسخ404داد. برایردفرض«وزن‌هاحذف‌شده‌اند»،احرازهویتجداکنترلشد:فایلcredentialقبلی.netrcدرمحیطفعلیوجودندارد؛GET/userبدون‌احرازهویت401؛repoوrunعمومی200. هیچدلیلی‌برای‌حذف‌وزن‌یالغوتوکن‌وجودندارد. پژوهش‌مجدد https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api تاییدمی‌کند404ممکن‌است‌ازنبودauthباشد.
+متغیرهایاحرازهویتموجود(فقطنام):[]؛مقدارcredentialچاپیاذخیرهدرگزارش‌نشد. هیچpush،dispatch،آموزش‌یادریافت‌وزن‌جدیدی‌موفق‌نشده. آخرینrunکاملهمچنانcompleted/failureاست. برایاجرایواقعی‌بعدی،دسترسیاحرازشدهباید‌دوباره‌فراهم‌شود؛قبولی‌یاشروعrunادعانمی‌شود.
+
+### 2026-12-04T16:17:41.331696+00:00 — بازیابی دسترسی
+کاربر اعتبارنامه را مجدداً فراهم کرد. ابتدا مستندات رسمی RESTauthentication/workflowdispatch جستجو و آخرین گزارش خوانده شد. credentialفقط درفایل مجزایchmod600قرارگرفت؛مقدارش درگزارش/مخزن چاپ یا commitنمی‌شود. آزمون واقعیGET/user200وaccountموردانتظار؛مجوزpushمقصد تایید؛دارایی‌هایdraftاصل مجدداًقابل‌خواندن‌اند. بنابراینفرض«404به‌معنی‌حذف‌وزن‌هاست»ردشد ومانع دسترسی رفع شد. تصمیم بعدی همچنانممیزیReplayوکنترلکیفیت،نهتکرارپایلوت‌مردوداست.
+
+### 2026-12-04T16:20:51.185881+00:00 — ممیزیReplayوطرح بدون‌آموزش
+داراییdata.tarبازیابی،۶۹۶ردیفtrainو۱۳valبررسیشد. train۲۹۵گفت‌وگوییکتا؛persian_replay۲۳۷ردیففقط۲۵گفت‌وگوییکتا؛direct۲۳۲ردیف۵۸یکتا؛refutation۵،optimization۴. فرضتنوع۶۹۶نمونهردشد؛تکرارممکن‌استوزن‌دهیعمدیباشدوصرفاًباوجودتکرارعلتافتاثباتنمی‌شود. همپوشانی‌دقیقگفت‌وگوییاpromptبینtrain/valصفر؛فرضنشت‌دقیقردشد،شباهت‌معنایی‌ممکن‌است.
+طرحdeterministic۶۴ردیفیکتا:۳۲new/۳۲replay،۱۸وب(۳برایهرشش‌موتور)،۸ابزارغیروب،۳ردادعا،۳نقدروش؛باقیnewچهارخانوادهدوزبانه.۳ردیفsourceباابزارنامعتبر/اعلام‌نشدهکنارگذاشته‌شد؛ادعایجعلوزننداریم. نسبت۱:۱تعداداستنهloss-token؛برایآموزشآیندهsamplerترتیبیواجباست. مرحلهآماده‌سازیهنوزآموزشنیست.
+سهتستجدیدcanonical/parser/fail-closedپاسشد. یک‌بارمسیرcwdاشتباهفایلپیدانشدوهیچتستی‌اجرانشد؛باabsolutepathاصلاحشد. ممیزیtokenizerمحلیModuleNotFoundError:transformersداد؛مجموعهکاملتستنیزبه‌علتنبودوابستگی‌هادر۴collectionerrorمتوقفشد،پس۲۱۰پاسمحلیادعانمی‌شود. اینمحیطبعدازبازیابیفاقدبسته‌هاست؛به‌جاینصبسنگینمحلی،workflowپین‌شدهCIبرایتمامتست‌هاوممیزی۶۴ردیفآمادهشد. هیچ‌وزنیلودیاآموزش‌داده‌نمی‌شود.
+
+commitاولبه‌علتنبودgitidentityدرمحیطبازیابی‌شدهشکست‌خورد؛originنیزدرconfigمحلیوجودنداشت. هویتآخرینcommitخوانده‌ودرهما‌نAAIP2تنظیم‌شد؛originصرفاًمقصدAAIP2بازسازی‌شد؛commit/pushمجددانجامشد. مخزنمبدأتغییرنکرد.
+
+### 2026-12-04T16:21:19.368718+00:00
+47374972695 [[145187552016, "validate", "queued", null]]
+
+### 2026-12-04T16:22:19.892258+00:00
+47374972695 [[145187552016, "validate", "in_progress", null]]
+
+### 2026-12-04T16:23:20.456954+00:00
+47374972695 [[145187552016, "validate", "completed", "failure"]]
+
+### 2026-12-04T16:23:21.132822+00:00
+2026-12-04T16:22:23.2841106Z 210 passed, 5 warnings in 15.73s
+2026-12-04T16:22:31.7927297Z BLOCKED: candidate contains overlength rows, none silently dropped
+2026-12-04T16:22:31.7929391Z REPLAY_PREFLIGHT {"rows": 64, "new_rows": 32, "replay_rows": 32, "quotas": {"web:general_web": 3, "web:arxiv": 3, "web:pubmed": 3, "web:scholar": 3, "web:code": 3, "web:news_wiki": 3, "bash": 3, "kb_query": 2, "kb_list_categories": 1, "read_webpage": 2, "false_premise_refutation": 3, "true_premise_optimization": 3}, "rejected_source": {"invalid_or_unadvertised_tool": 3}, "source_unique_valid": 292, "example_ratio_only_not_token_ratio": true, "sampler_requirement": "strict sequential order, accumulation=2, 32 optimizer steps consumes all 64 rows once", "release_approved": false, "tokenization": {"rows": 64, "over_1536": ["ep5-kb-05"], "supervised_tokens_by_role": {"new": 406, "replay": 5532}, "total_tokens_by_role": {"new": 17538, "replay": 32397}, "max_length": 1546}, "training_started": false}
+2026-12-04T16:22:32.3271191Z ##[error]Process completed with exit code 1.
+
+### 2026-12-04T16:23:21.132918+00:00
+REPLAY_PREFLIGHT_FINISHED failure
+
+### 2026-12-04T16:24:07.945271+00:00 — نتیجه پیش‌پرواز اول و اصلاح ظرفیت اعلام‌شده
+ران47374972695درمرحلهممیزیدادهمتوقفشد؛مدل/آموزشی‌اجرانشد.۶۴ردیففقطیکردیفep5-kb-05طول۱۵۴۶داشت،۱۰توکنبیشازسقف۱۵۳۶؛هیچردیفیtruncateیاحذف‌نشد. تصمیمصریح:سقفآماده‌سازیبه۱۶۰۰تغییرکند(تغییرظرفیتورودی،نهآستانهکیفیت)،تاآننمونهحفظشود.
+یافتهدوم:۱:۱درردیف،۱:۱درlossنیست؛new۴۰۶وreplay۵۵۳۲توکنsupervised(تقریباً۶٫۸٪درمقابل۹۳٫۲٪). پسفرض«اختلاطردیفی‌برابرهدف‌آموزشی‌برابرمی‌دهد»ردشد. اینهمانچیزی‌بودکهقبل‌ازآموزشبایدمشخصمی‌شد. سهمتوکنبهگزارشاضافه‌وobjective_review_required=trueشد؛پاس‌شدنبررسیطول،اجازه‌آموزش‌یاقبولیمدلنیست. نسخهجدیدصرفاًبرایساختاریافته‌بودنپلنآزمایشمی‌شود.
+
+### 2026-12-04T16:24:16.733513+00:00
+47375525499 [[145189475327, "validate", "in_progress", null]]
+
+### 2026-12-04T16:26:17.816288+00:00
+47375525499 [[145189475327, "validate", "completed", "success"]]
+
+### 2026-12-04T16:26:18.525939+00:00
+2026-12-04T16:25:28.5829560Z 210 passed, 5 warnings in 19.62s
+2026-12-04T16:25:36.5477384Z REPLAY_PREFLIGHT {"rows": 64, "new_rows": 32, "replay_rows": 32, "quotas": {"web:general_web": 3, "web:arxiv": 3, "web:pubmed": 3, "web:scholar": 3, "web:code": 3, "web:news_wiki": 3, "bash": 3, "kb_query": 2, "kb_list_categories": 1, "read_webpage": 2, "false_premise_refutation": 3, "true_premise_optimization": 3}, "rejected_source": {"invalid_or_unadvertised_tool": 3}, "source_unique_valid": 292, "example_ratio_only_not_token_ratio": true, "sampler_requirement": "strict sequential order, accumulation=2, 32 optimizer steps consumes all 64 rows once", "release_approved": false, "tokenization": {"rows": 64, "over_1600": [], "supervised_tokens_by_role": {"new": 406, "replay": 5532}, "total_tokens_by_role": {"new": 17538, "replay": 32397}, "max_length": 1546, "supervised_token_fraction_by_role": {"new": 0.06837318962613674, "replay": 0.9316268103738633}}, "max_context_tokens": 1600, "objective_review_required": true, "training_started": false}
+
+### 2026-12-04T16:26:18.526042+00:00
+REPLAY_PREFLIGHT_FINISHED success
+
+### 2026-12-04T16:26:41.050007+00:00 — پایان بازاعتبارسنجی و چک‌پوینت
+ران47375525499پایانsuccess؛۲۱۰تستCIپاس؛همه۶۴ردیفباقالب‌رسمی‌سازگار،بیشینه۱۵۴۶،صفرحذف/بریدن. خروجیpreflight-final.jsonذخیره‌شد. اینموفقیتصرفاًاعتبارساختار/طولداده‌است؛objective_review_required=trueوtraining_started=false.
+وضعیتدرخواست:دسترسیبازیابی،ممیزیReplayوکاندیدآماده‌شد؛مدل‌قابل‌انتشارهنوزنداریم؛آخرینمدلپایلوتردشدهحفظ‌شدهوجایگزیناصل‌نشده. تصمیمبعدیپیش‌ازهرtrain:تعیینصریح‌هدفوزن‌دهیlossبرایnew/replayوطراحیکنترلroutingمتنوع؛نسبت۱:۱تعدادنبایدبه‌عنوان۱:۱سیگنال‌فروخته‌شود. هیچتوکنیاcredentialدرگزارش/commitقرارنگرفت.
+
+### 2026-12-04T17:05:49.722084+00:00 — چک‌پوینت ادامه و هدف صریح پایلوتReplay
+ابتدا مستندات رسمیTrainer/gradientaccumulation و گزارش موجود خوانده شد. منابع https://huggingface.co/docs/transformers/en/grad_accumulation و https://huggingface.co/docs/transformers/v4.56.1/en/main_classes/trainer . مثالنقض: meanرویتمامتوکن‌ها با طول۱درمقابل۹ وزن۱:۹می‌دهد؛هدفجدید میانگین‌دوlossنمونه‌ایباضرایب۰٫۵است. اینتعادلضرایبهدفاست،نهتضمینبرابریnormگرادیانیااثررفتاری.
+فایل‌credentialدرمحیطفعلیدوبارهموجودنبود؛باهماناعتبارنامه‌ایکهکاربرهمین‌جلسهفراهمکرده‌بودبدون‌تغییرمقداربه‌صورتجداگانهبازسازی‌شد؛GET/user200. ارزشآن‌درهیچگزارش/commitچاپ‌نشد.
+پیاده‌سازیpaired_objectiveواجرای‌دستی۳۲گامCPUجهت‌پرهیزازابهامنرمال‌سازیTrainer. تستمثالنقضطول۱/۹،padding-ignoreوتطبیقlossواقعیQwenریزباCEshiftedپیش‌ازtrainingدرCIاجباری‌اند. compileپاسشد؛تستپایتورچمحلیاجرانشدچونبسته‌هانیستند،نتیجهواقعیدرCIبررسی‌خواهدشد.
+قفل‌تصمیمقبل‌اجرا:مبدأهمانmergedاصل468938755است،نهپایلوت‌مردود؛۶۴ردیفترتیبیnew/replay،درهرگام۲مثال،۳۲گام/یک‌بارمصرفهمهداده،q/vLoRAr8،lr5e-5،clip1،seed42. همReplayوهمLRنسبتبهپایلوتاولعوضمی‌شوند؛اینآزمایش‌اثرخالصReplayنیست،فقطارزیابیکاندیدترکیبیاست.
+۲۰تستقبلیاکنونdevهستندنهholdoutدست‌نخورده.۱۲کنترلroutingتازه(۶موتور،۶فارسی/۶انگلیسی،موضوع‌هایجدید)به‌صورتفریزقبل‌آموزش. گیت:devفارسیحداقل۲بهتر؛انگلیسیوroutingdevبدون‌افت؛routingکنترلجدیدحداقل۶از۱۲وبدونافت. هیچقبولیاین‌گیتانتشارنیست؛ردشمانعگسترشخودکاراست. سنجشqueryفقطواژه‌هایهدفheuristicاست،نهداوریعاممعنایی.
+آرشیواولقبل‌آموزشذخیره؛درگام۱۶adapter/optimizer/scheduler/RNGذخیرهمی‌شود(ادعایresumeتست‌شدهنداریم)؛همهچیزدردraftجدیدجدا،خروجیاصلوتوکنخصوصیدست‌نخورده.
+
+commit e7da7e1فقطAAIP2پوش؛draftجدا469464809ساختهشد؛workflowازفهرستAPIگرفتهوباIDواقعیdispatch204شد. هنوزتکمیلtrainیابهبودادعانمی‌شود.
+
+### 2026-12-04T17:06:11.498319+00:00
+47383302387 [[145216880666, "pilot", "queued", null]]
+
+### 2026-12-04T17:07:12.004018+00:00
+47383302387 [[145216880666, "pilot", "in_progress", null]]
+
+پایش 2026-12-04T17:12:48.784253+00:00: []؛فعال‌بودن‌رانبه‌معنیپاس‌کیفیتنیست.
+
+پایش 2026-12-04T17:19:18.252477+00:00؛دارایی‌هایپایلوتReplay=[('replay-before-evidence.tar', 122880), ('replay-before-evidence.tar.sha256', 65)]؛سنجشقبل/میانهشاهدمرحله‌اجراست،نهقبولی.
+
+پایش میانه 2026-12-04T17:32:17.384891+00:00: [('replay-before-evidence.tar', 122880), ('replay-before-evidence.tar.sha256', 65), ('replay-midpoint.tar', 6604800), ('replay-midpoint.tar.sha256', 65)]؛قبولیپس‌آموزشهنتیجه‌گیری‌نمی‌شود.
+
+### 2026-12-04T17:38:29.127535+00:00
+47383302387 [[145216880666, "pilot", "completed", "failure"]]
+
+### 2026-12-04T17:38:29.861054+00:00
+2026-12-04T17:07:50.5964887Z 213 passed, 5 warnings in 18.49s
+2026-12-04T17:14:54.1357601Z REPLAY_BEFORE {"dev": {"fa": 0, "en": 4, "routing": 1}, "control": {"fa": 0, "en": 0, "routing": 0}}
+2026-12-04T17:37:40.0584179Z REPLAY_PILOT_COMPLETE {"pilot_gate_passed": false, "release_approved": false, "steps": 32, "train_seconds": 997.330056699, "objective": "0.5 mean(valid shifted tokens in new example) + 0.5 mean(valid shifted tokens in replay example)", "base_release": "468938755", "gate": "dev fa+2, no en/dev-routing decline; new routing controls at least 6/12 and no decline; not release certification", "old_dev_is_not_fresh_holdout": true, "before": {"dev": {"fa": 0, "en": 4, "routing": 1}, "control": {"fa": 0, "en": 0, "routing": 0}}, "after": {"dev": {"fa": 2, "en": 6, "routing": 3}, "control": {"fa": 0, "en": 0, "routing": 0}}}
+2026-12-04T17:37:40.0586177Z REPLAY_PILOT_BLOCKED: no full-run expansion
+2026-12-04T17:37:41.0957837Z ##[error]Process completed with exit code 1.
+
+### 2026-12-04T17:38:29.861137+00:00
+REPLAY_PILOT_FINISHED failure
+
+### 2026-12-04T17:39:50.107398+00:00 — نتیجه نهایی پایلوت وزن‌دهی برابر
+ران47383302387پایانfailureبه‌علتگیت،نهشکستکد؛۲۱۳تستCIپاسشامل۳مثالنقض/تطبیقloss. ۳۲گامCPUواقعاًتمامشد؛train997.33ثانیه. قبل/بعدdevفارسی۰=>۲از۱۰،انگلیسی۴=>۶از۱۰،routing۱=>۳از۸. کنترلجدیدrouting۰=>۰از۱۲؛حدلازم۶از۱۲پسگیتردشد. raw/reportدردraft469464809وپوشهreplay-pilotذخیرهوبازبینی‌شد؛checkpointمیانههمموجوداست.
+مثالنقضتعمیم‌امیدوارکننده: بهبودdevکوچکبازهمبه۱۲کنترلمتنوعنرسید. اینبارقبل‌ازصرفزمانارزیابی۲۵۰تاییگیتجلویگسترشرامی‌گیرد. برابریضرایبlossبه‌لحاظگرادیاناثباتنرم‌افزاریشد،امابرایبهبودroutingتضمیننیست؛فرضکفایتاینمداخلهردشد. ترکیبReplay/LR/ترتیب/تعدادگامباپایلوتقبلیمتفاوتاست؛علتیکتاینتیجهقابل‌نسبت‌دادننیست.
+بازبینینمونه‌انگلیسیبدونtruncationمشهود: clinical trials migraineباqueryمرتبطبهscholarرفتنهpubmed؛GitHubTypeScriptبهgeneral_webرفتنهcode؛CERNofficialwebsiteبهscholarرفتنهgeneral_web. بنابراینهمهصفرشدنکنترلرابهcheckerواژهqueryنسبتنمی‌دهیم. خواندنکوتاهساختارقراردادابزارهماننسخهقفل‌شدهبود؛اسم‌ها/enumهاتغییرنکردند.
+چک‌پوینتتصمیم: مدلcandidate2تأیید/منتشر/جایگزیننمی‌شود؛نهآموزشبلندونهfull250خودکار. قبل‌ازtrainingبیشتر،نگاشت‌معناییگروهموتورواطلاعاتحذف‌شدهدرcompactschemaباآزموناطلاعاتابزار(باوزنثابت)بایدتفکیکشود؛فعلاًاینصرفاًفرضآزمونبعدیاست،نهعلتقطعی. مجموعه۲۰تاییdevو۱۲کنترلهمپسازدیدننتیجهازاینپسdevelopmentهستند؛برایادعایتعمیمآیندهکنترلتازهبایدفریزشود. فایلخواناینتیجهREPLAY-PILOT-RESULT-fa.mdتهیهشد.
+
+### ادامه: آزمون تفکیکی بدون آموزش
+درخواست کاربر: ادامه. پیش از اقدام جستجوی مستندات Qwen function calling و Transformers stopping؛ ورودی ابزار شامل schema و description است، سقف تولید با EOS یکسان نیست. بازبینی واقعی compact: همه توضیحات حذف شده‌اند؛ full contract نیز معنای تک‌تک engineها را توضیح نمی‌دهد. بنابراین بازگرداندن full به‌تنهایی آزمون کافی نیست.
+طرح پیش از نتیجه: وزن ثابت پایه468938755، ۱۲کنترل قبلی صرفاً diagnostic؛ چهارشرط compact/توضیح معنایی engine ضربدر۸۰/۱۹۲توکن؛ greedy،seed42،CPU. ثبت طول،cap-hit،raw،parse،اعتبارقرارداد،engine وquery جداگانه. فرض schema اگر بهبود ندهد رد؛ فرض truncation اگر بودجه بیشتر فقط خروجی کامل ولی موتور غلط بدهد کافی نیست. هیچ گیت/قرارداد/وزنی تغییر نمی‌کند؛ هیچ training/export/approval انجام نمی‌شود. توضیح engine مداخلهٔ prompt است نه اثبات علت حذف توضیحات؛ هم طول و هم محتوا تغییر دارند. checkpoint: اسکریپت و workflow مجزا ایجاد، py_compile پاس؛ تست کامل در CI لازم است. ۴۸تولید، فایل نتایج پس از تک‌تک نمونه‌ها ذخیره می‌شود و artifact در هر حالت آپلود خواهد شد.
+
+Schema diagnostic dispatch204; run 47390950916; commit b424a03. پایش تا پایان.
+
+Schema diagnostic completed: failure; artifacts downloaded locally.
+ران47390950916پایانfailure:۲۱۳تستپاس،پیشازloadوزن403رویdraftrelease. علت:درworkflowجدیدcontents:readگذاشتم؛برایdraftدسترسیpushلازماست. اینخطایمجوزمنبود،نهکیفیت/وزن. وب‌پژوهیمجددdraftreleasepermissionانجامشد؛مجوزworkflowبهwriteهمسانworkflowهایقبلیاصلاحشد؛کدتشخیصیهیچupload/تغییرreleaseندارد. رانجدیدبدونتغییرفرضآزمایشdispatchمی‌شود.
+
+Schema diagnostic dispatch204; run 47391308964; commit b424a03. پایش تا پایان.
+
+Schema diagnostic completed: success; artifacts downloaded locally.
+
+### نتیجهٔ کامل تفکیک schema/budget
+# نتیجهٔ آزمون تفکیکی schema و سقف تولید
+
+ران دوم تا پایان پایش شد و موفق تمام شد؛ ۴۸ تولید واقعی CPU، بدون آموزش یا تغییر وزن. ۲۱۳ تست نیز پاس شدند. موفقیت workflow به معنای تأیید کیفیت مدل نیست.
+
+وزن ثابت: merged پایه از draft468938755، **نه adapter پایلوت Replay**. بنابراین دربارهٔ اثر سقف روی همین وزن شاهد داریم؛ نتیجه را به adapter تعمیم قطعی نمی‌دهیم.
+
+|schema|سقف توکن|فراخوان معتبر|موتور درست|قبولی سخت‌گیرانه|رسیدن به سقف|
+|---|---:|---:|---:|---:|---:|
+|compact|80|3/۱۲|0/۱۲|0/۱۲|9/۱۲|
+|compact|192|12/۱۲|0/۱۲|0/۱۲|0/۱۲|
+|engine_description|80|4/۱۲|2/۱۲|2/۱۲|8/۱۲|
+|engine_description|192|12/۱۲|3/۱۲|3/۱۲|0/۱۲|
+
+## چه فرضی رد شد؟
+۱. «فقط کمبود سقف توکن است»: رد شد. با سقف۱۹۲، هر۱۲ فراخوان معتبر و کامل شد، اما در schema قبلی هنوز موتور درست **صفر از۱۲** بود. افزایش سقف نقص کامل‌شدن را رفع کرد، نه انتخاب موتور را.
+
+۲. «توضیح معنایی موتور به‌تنهایی کافی است»: رد شد. توضیح عمومی نقش هر۶موتور امتیاز را در سقف۱۹۲ به۳از۱۲ رساند، اما۹ مورد همچنان خطا بودند. هر۶ مورد فارسی همچنان موتور غلط داشتند. این مداخله هم طول prompt و هم محتوا را عوض می‌کند؛ اثر خالص محتوا اثبات نشده است.
+
+مثال نقض در حالت توضیح‌دار و۱۹۲: درخواست کارآزمایی migraine همچنان scholar به‌جای pubmed؛ GitHub TypeScript همچنان general_web به‌جای code؛ WIPO همچنان scholar به‌جای general_web. پاسخ انگلیسی CERN و پیش‌چاپ protein اصلاح شدند؛ Crossref urban mobility نیز درست شد.
+
+## تصمیم
+هیچ‌یک از دو اصلاح، راه‌حل کافی کیفیت نیست. تغییر دائمی schema یا آموزش طولانی با این شواهد تأیید نمی‌شود. گیت قبلی تغییر نکرده و هیچ مدل جدیدی منتشر نشده است.
+
+مرحلهٔ بعدی لازم: ممیزی نمونه‌به‌نمونهٔ دادهٔ routing و مقایسهٔ درخواست‌های دارای نام صریح engine با درخواست‌های معنایی، برای تشخیص مشکل تعمیم و برچسب‌ها؛ سپس طراحی مداخله با کنترل تازه قبل از آموزش. این مرحله هنوز اجرا نشده است. این۱۲کنترل اکنون development هستند، نه آزمون مستقل تازه.
+
+## خطای اجرایی و رفع آن
+ران نخست47390950916بعد از پاس‌شدن۲۱۳تست، پیش از بارگذاری مدل با403متوقف شد. contents:read برای دسترسی به draft کافی نبود؛ تنظیم workflow من اشتباه بود. با contents:write همسان workflowهای قبلی اصلاح شد؛ اسکریپت هیچ چیزی روی release نمی‌نویسد.
+
+ران نهایی: https://github.com/alisport1384/AAIP2/actions/runs/47391308964
+کد: AAIP2/main@175f179
+شواهد خام: schema-probe/schema-probe.json
+گزارش مرکزی: ACTIVITY-AND-CHECKPOINT-fa.md
+
+## منابع پژوهش این مرحله
+- https://qwen.readthedocs.io/en/v2.0/framework/function_call.html — ابزار، description و schema ورودی مدل‌اند؛ این مستندات تضمین عملکرد مدل پروژه نیستند.
+- https://docs.github.com/en/rest/releases/releases — دسترسی draft.
+- https://arxiv.org/abs/1506.02629 — احتیاط دربارهٔ استفادهٔ تطبیقی مجدد از holdout؛ نه اثبات وقوع overfitting در این پروژه.
+
+چک‌پوینت: هیچ run فعالی باقی نیست؛ وزن اصلی و مخزن مبدأ دست‌نخورده؛ آموزش/export جدید اجرا نشد. فرض کفایت سقف و توضیحات رد شد، نه فرض اثر جزئی آنها. نتیجه گزارش شد؛ مرحلهٔ بعد ممیزی تعمیم routing پیش از هر training است.
+
+### ممیزی routing و فرض نام صریح
+پژوهش پیش از فعالیت: ACM Shortcut Learning و Gardner contrast sets (arxiv2004.02709). همه۱۶۴نمونهwebمبدأخوانده‌شد؛خروجیrecordبهrecordدرrouting-auditذخیره. شمارشاولباالحاقهمهuserها،نامenumدرtoolresponseآیندهرانیزشمرد(۱۵)؛اینبرایفرضکپی‌کردننامنامعتبربود. پیشازنتیجه‌گیریاصلاح:فقطuserهایقبلهمانassistantcall. شمارصحیح۶از۱۶۴نامهدف،۱۵۸بدوننامenum؛غلبهنامصریحردمی‌شود. صفرinvalidcontract،۶گروه۲۷/۲۸نمونه،تمامفارسی؛۱۴۴synth-routeاز۱۶۴(۸۷٫۸٪)به۲۴قالبروی۸موضوعفروکاست؛هرقالببهیکengineمتصل.اینشاهدساختارداده‌استنهاثباتعلترفتار. بازبینی‌معنایی:«مستنداترسمیتاریخعلمنجومچهتنظیماتیتوصیهمی‌کند»codeبرچسبدارد؛«پاسخفنیومستندشهرسازی»codeاستبدونقرینهکدنویسی. اینمواردflagابهام/مصنوعی‌بودن‌اند،نهخطایقطعیتمامداده.
+پایلوتReplay۲۶callدارد(۲۲FA/۴EN)،۹نامصریح،۱۷بدوننام؛پسآنهمصرفاًکپینامنیست. دادهvalفقط۳webبا۲گروه،برایاثباتکیفیتrouting۶گروهکافینیست.
+چک‌پوینتتصمیم:قبلآموزشبیشتر،باهمانوزنپایه/schemaفشرده/سقف۱۹۲،۱۲درخواستقبلیو۱۲نسخهباافزودننـامموتورهدفاجرامی‌شود؛کدتولیدومعیاربدونتغییر،تنهاجملهexplicitافزوده. قبولیاینشرطتوانپیرویدستورنامموتوررا نشانمی‌دهدنهانتخابمعنایی؛آزمونگیتانتشارنیست. حدسخاص«صریحخوب/معناییبد»بایداکثریت۶از۱۲صریحو‌بهبودنسبتبهsemanticداشتهباشد؛وگرنهشاهدکافیبرایاینصورت‌بندینداریم. اجرای۲۴تولیدCPUبدونtraining،نتایجخامartifact. مرجعگیت/وزنمبدأبدونتغییر.
+
+Schema diagnostic dispatch204; run 47398160795; commit b424a03. پایش تا پایان.
+
+تصحیحmetadataپایشجدید:watcherشناسهcommitقدیمیراhardcodeکرده؛commitواقعیاینرانbbab521است. شواهدمرحلهschema_budgetقبلoverwriteبهنامschema-budget-original.jsonمحفوظشد؛فایلschema-probe.jsonدرپایانرانجدیدبهexplicit_pairsمربوطخواهدبود.
+
+Schema diagnostic completed: success; artifacts downloaded locally.
+
+### نتیجهٔ نهایی ادامهٔ ممیزی و آزمون جفتی
+# نتیجهٔ ممیزی routing و آزمون نام صریح موتور
+
+## خلاصهٔ نتیجه
+با همان وزن پایه، همان schema فشرده و همان سقف۱۹۲، افزودن نام موتور هدف نتیجه را از **۰/۱۲ به۱۰/۱۲** رساند. این نشانهٔ شکاف بین اجرای دستور صریح و انتخاب معنایی در این۱۲جفت است؛ نه اثبات علت یکتای ضعف، نه درمان و نه تأیید انتشار.
+
+ران47398160795تا پایان پایش شد: success؛۲۱۳تست با۵هشدار پاس،۲۴تولید واقعی CPU. هیچ آموزش، merge یا export جدید انجام نشد.
+
+## ممیزی کامل داده
+تمام۶۹۶سطرtrain و۱۳سطرval پارس شدند؛۱۶۴فراخوانweb درtrain پیدا شد، بدون خطای قرارداد. همه۱۶۴ نمونهٔweb به فارسی‌اند. توزیع گروه‌ها متوازن است: general_web/code هرکدام۲۸؛ چهارگروه دیگر هرکدام۲۷. بنابراین «فقط فراوانی بیشتر general_web» در این مجموعه علت کافی نیست.
+
+فقط۶از۱۶۴درخواست، پیش از فراخوان، نام دقیق موتور هدف را دارند؛۱۵۸مورد ندارند. پس فرض «دادهٔ اصلی عمدتاً کپی نام موتور است» رد شد. شمارش enum لفظی است؛ مترادف‌ها و نام سرویس‌های دیگر را پوشش نمی‌دهد.
+
+۱۴۴از۱۶۴نمونه(۸۷٫۸٪)، synth-route هستند و با حذف۸موضوع شناخته‌شده به۲۴قالب دقیق فرو می‌کاهند؛ هر قالب فقط به یک گروه وصل است. در نتیجه یکتایی۱۶۴مکالمه به معنای۱۶۴نوع مستقل تصمیم‌گیری نیست. تمرکز قالبی شاهد واقعی است، اما نسبت‌دادن شکست مدل به آن، هنوز به مداخلهٔ کنترل‌شده نیاز دارد.
+
+### موارد نیازمند بازبرچسب‌گذاری انسانی، نه حذف خودکار
+- «مستندات رسمی درباره تاریخ علم و نجوم اسلامی چه تنظیماتی توصیه می‌کند؟» به code برچسب خورده است.
+- «برای شهرسازی و حمل‌ونقل عمومی پاسخ فنی و مستند پیدا کن» نیز code است، بدون درخواست صریح کدنویسی.
+این‌ها مبهم/مصنوعی‌اند؛ اعتبار JSON به معنای درستی معنایی برچسب نیست. همه موارد مشکوک الزاماً غلط نیستند؛ هیچ سطری تغییر یا حذف نشده است.
+
+پایلوتReplay۲۶فراخوانweb دارد:۲۲فارسی/۴انگلیسی،۹با نام صریح و۱۷بدون آن. valاصلی فقط۳فراخوانweb در۲گروه دارد و برای نتیجه‌گیری دربارهٔ۶گروه کافی نیست.
+
+## آزمون جفتی با وزن ثابت
+|شرط|فراخوان معتبر|موتور درست|FA|EN|خروجی در سقف قطع‌شده|
+|---|---:|---:|---:|---:|---:|
+|درخواست معنایی قبلی|۱۲/۱۲|۰/۱۲|۰/۶|۰/۶|۰/۱۲|
+|همان درخواست + نام صریح موتور|۱۲/۱۲|۱۰/۱۲|۴/۶|۶/۶|۰/۱۲|
+
+معیار قبل از اجرا: برای حمایت از صورت‌بندی «دستور صریح بهتر از انتخاب معنایی»، حداقل۶/۱۲صریح و بهتر ازsemantic لازم بود. این شاهد به دست آمد؛ گیت کیفیت محصول نیست. کنترل‌ها قبلاً دیده شده‌اند و holdout تازه نیستند. در نسخهٔexplicit پاسخ مورد انتظار عمداً درpromptآمده است؛ امتیاز بالا فقط اجرای دستور را نشان می‌دهد.
+
+### مثال نقض حتی برای دستور صریح
+- درخواست Rust borrowing با دستور code، همچنان general_web انتخاب کرد.
+- درخواست James Webb با دستور news_wiki، همچنان general_web انتخاب کرد.
+بنابراین پیروی از نام صریح هم بی‌نقص نیست.
+
+برخی queryها آلوده به نام گروه‌اند: «WIPO patent search general_web»، «crossref retrieval practice scholar group». scorerواژه‌ای این‌ها را می‌پذیرد؛۱۰/۱۲ را نباید۱۰جستجوی باکیفیت معنا کرد. ابزار جستجو واقعاً اجرا نشده است؛ فقط تولید فراخوان سنجیده شد.
+
+## خطای ممیزی و اصلاح قابل بازتولید
+نسخهٔ اول شمارش، همهuserهای مکالمه را به هم می‌چسباند و enumداخلtool_responseآینده را می‌شمرد؛ عدد۱۵براینامصریح نامعتبر بود. قبل از اعلام نتیجه، فقطuserهای پیش از همانassistantفراخوان‌دهنده لحاظ و عدد۶به دست آمد. اسکریپت و رکوردهای اصلاح‌شده نگه داشته شدند. فایل audit.py داخل workspace اجرا می‌شود و به مسیرهای محلی همین پروژه وابسته است.
+
+## تصمیم و مرحلهٔ بعد
+- فرض غلبهٔ نام صریح در دادهٔ اصلی: رد.
+- شکاف اجرای دستور صریح/انتخاب معنایی روی این۱۲جفت: مشاهده شد.
+- کفایت نام صریح به‌عنوان راه‌حل: رد؛ سؤال واقعی کاربر معمولاً اسم engineندارد.
+- نقش علّی قالب‌های محدود یا برچسب‌های مبهم: هنوز اثبات نشده.
+
+پیش از آموزش بعدی، دادهٔ معنایی تازه باید با موضوع و قالب جدا برایtrain/dev و کنترل نهایی طراحی شود؛ هم فارسی و هم انگلیسی، شش گروه، و موارد متقابل با موضوع یکسان و منبع درخواستی متفاوت. نمونه‌های مبهم باید صریح‌تر شوند، نه با keywordrouter بیرونی پاسخ درست به مدل تحمیل شود. مجموعهٔ کنترلی نهایی قبل ازtrainفریز و از انتخاب recipe دور نگه داشته شود. سپس پایلوت محدود با baselineوگیت ازپیش‌ثبت‌شده؛ هنوز این آموزش اجرا نشده و حل کیفیت ادعا نمی‌شود.
+
+## ارتباط با محصول
+این مرحله فقط هستهٔ انتخاب ابزار و دادهٔ continuationLoRAرا بررسی می‌کند. اجرای ابزار، اعتبار شواهد، چرخهٔ پژوهش/داوری و ذخیرهٔ دانش اجزای جدا هستند؛ این۱۰/۱۲به معنای تکمیل آن‌ها، DPO، آداپتور چالشگر یا تضمین۳۲بیت نیست. خروجی این مرحله گزارش و شواهد تشخیصی است، نه وزن قابل‌انتشار.
+
+## شواهد و منابع
+- ران: https://github.com/alisport1384/AAIP2/actions/runs/47398160795
+- commit: bbab521
+- routing-audit/summary.json،web-call-records.jsonl،review.md،templates.json،provenance.json،paired-run.log
+- schema-probe/explicit-pairs.json؛ شواهد آزمون قبلی درschema-budget-original.json وschema-probe.json حفظ شدند.
+- https://cacm.acm.org/research/shortcut-learning-of-large-language-models-in-natural-language-understanding/ — انگیزهٔ بررسی نشانه‌های سطحی؛ نه تشخیص قطعی مدل ما.
+- https://arxiv.org/abs/2004.02709 — طراحی مقایسه‌های نزدیک و محدودیت استنتاج از contrastset.
+- https://homes.cs.washington.edu/~marcotcr/acl20_checklist.pdf — تفکیک رفتارهای حداقلی و آزمون جهت‌دار از accuracyکلی.
+
+چک‌پوینت پایان:رانتمام،artifactدانلودوبازبینی،هیچrunفعالینداریم. مبدأ/وزناصلیبدونتغییر؛فقطکدتشخیصیAAIP2اصلاحشد. گزارشاصلیپیشینschema-probe.jsonبهشواهدمتناظرقدیمبازگرداندهشدتاارجاعگزارشقبلیخرابنشود؛آزمونجدیدexplicit-pairs.jsonاست. اقدامبعدیبرنامه‌ریزیداده،نهتکرارآموزشبلندمردود.
+
+### ادامه:آماده‌سازی semantic-source v1 پیش از هر نتیجه
+کاربرادامهخواست؛پژوهشcontrastsets/groupedsplits،LoRAforgettingوgenerationانجامشد. داده۲۴train/۲۴controlمصنوعیباtopic-disjointو۶گروهبرایهرموضوعوزبانساخته‌شد. ۳تستمحلیپاسشاملgatecounterexamples؛py_compileپاس. پروتکلپیش‌ثبت‌شدهکاملزیرهمینبخشاست؛هیچکنترلیباخروجیمدلانتخابنشده،baselineهنوزدیدهنشده.
+# پروتکل پیش از اجرا — semantic-source v1
+درخواست: ادامه به نتیجهٔ واقعی، آموزشCPUفقطدرAAIP2،ثبتهمهتصمیم‌هاوپایشکامل.
+
+فرض قابل‌آزمون: پایلوتِ یادگیری انتخاب نوع منبع، با موضوع مشترک بین۶موتور و سؤال‌های معنایی بدونenum، نسبت به پایه روی موضوع‌های جدا بهتر عمل می‌کند. این آزمایش اثبات علّی نقش داده به‌تنهایی نیست:LR1e-4و۲۴گام باپایلوت قبلی متفاوت‌اند.
+
+۲۴نمونهجدید:۲موضوع(airpollution/sleeptracking)×۶گروه×۲زبان. ۲۴replayازمبدأباhashorderوتکرارصفر:۲برایهرگروهweb،bash3,kbquery2,kblist1,readweb2,refutation2,optimization2. هیچtoolresultواقعیادعانمی‌شود؛هدف‌هاصرفاًintendedcallsمصنوعی‌اند.
+
+۲۴کنترلتازهبا۲موضوعجدا(hearingaids/urbancycling)وپرسش‌هایجداگانه‌نوشته‌شده؛بلوکموضوع/بازنویسیفارسیوانگلیسیهرکدامدرهمانsplit. این مجموعه توسط همان دستیار ساخته شده، نه داور مستقل؛ استقلال آماری کامل/پوشش زبان نامحدود ادعا نمی‌شود. واژه‌های ذاتی نوع منبع مثل clinical/preprint بینsplitمشترک‌اند؛ ادعای «تمامtemplateهاکاملاًمستقل» نمی‌کنیم.
+
+طراحیضدمثالنقض:ثابت‌ماندنموضوعو‌تغییرنوعمنبعبایدengineرا عوضکند؛پسفقطتطبیقموضوعکافینیست. دادهجدیدنامenumدرuserندارد. ارزیابیهرگروه۶تاییباfullconsistencyعلاوهبرaggregate. نامengineدرqueryوکیفیتجستجویواقعیبایددرrawجداگانهبازبینی‌شوند؛scorerواژه‌ایقاضی‌معنایینیست.
+
+پیش‌نیازها:تستکاملCI،قراردادمعتبر،noexactpromptoverlapباgolden/dev/control،maskrealQwenبدونtruncate/dropوسقف۱۶۰۰. درصورتشکستپیش‌نیازهیچtrainingنشود. پایه468938755،نهadapterمردودقبلی.
+
+recipeقفل‌شده:۲۴گامCPUfp32،LoRAq/vr8alpha16dropout0؛AdamWlr1e-4wd.01linearwarmup2clip1seed42. هرگامیکnewویکreplay؛دوmeanlossباوزن۰٫۵جداbackward. اینضرایببرابریnormگرادیانراتضمیننمی‌کند. checkpointگام۱۲باoptimizer/scheduler/RNGذخیره؛resumeاینrecipeآزموده‌نشده.
+
+ارزیابیقبل/بعدباgreedybeam1وسقف۱۹۲برایهمه؛گیتپایلوتقدیمی/Goldenبدونتغییر. گیتجدیدقبلنتیجه:strictcontrol>=max(12,before)،حداقل۴پاسدرهرزبان،حداقل۱گروه۶تاییکامل،عدم‌افتdevFA/EN/routing۲۰تایی. قبولیپایلوتانتشارنیست؛فقطاجازهبررسیمستقلبعدی. رد=>عدم‌گسترشخودکار. بعدازمشاهدهاینکنترل‌هاdevelopmentمی‌شوند؛هرگزبهعنوانholdoutبکرrecipeبعدینامیده‌نشوند.
+
+پایش:قبلازtrainشواهدممیزیوبیس‌لایندرdraftجدا؛midpoint؛درپایانadapterوrawreportدرهمانdraft. artifactalways برایموفقیت/رد/خطا؛هیچpublish/replacementوزناصلی. آموزش/exportطولانیفقطبعدازکیفیتواقعی.
+
+منابع پژوهش پیش از ساخت و اجرا:
+https://ar5iv.labs.arxiv.org/html/2004.02709
+https://arxiv.org/abs/2401.05605
+https://huggingface.co/docs/peft/en/package_reference/lora
+https://huggingface.co/docs/transformers/v4.49.0/generation_strategies
+
+
+ساختdraftجدا469571396موفق؛lookupاولworkflowباpaginationپیشفرض۳۰،StopIterationدادوdispatchنشدهبود. باper_page100رفع،workflowID441262511واقعی؛dispatch204؛commit73717b1. هیچtrainingتکراریdispatchنشد.
+
+Semantic v1 run 47400723606; head 73717b1ebf3b931f4ac050a87c61bd67b6a77ea4; monitor started.
+
+Monitor 2026-12-04T18:43:36.721252+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "in_progress", null], ["Regression and frozen data checks", "pending", null], ["Audited semantic-source contrast pilot on CPU", "pending", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+Monitor 2026-12-04T18:44:22.206023+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Regression and frozen data checks", "in_progress", null], ["Audited semantic-source contrast pilot on CPU", "pending", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+Monitor 2026-12-04T18:45:07.757597+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Regression and frozen data checks", "completed", "success"], ["Audited semantic-source contrast pilot on CPU", "in_progress", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+پایشdurableقبل:semantic-beforeدانلودشد؛بیس‌لاینواقعیوممیزیطولذخیره.
+
+پایشمیانی: [('semantic-before.tar', 194560), ('semantic-before.tar.sha256', 65), ('semantic-midpoint.tar', 6615040), ('semantic-midpoint.tar.sha256', 65)]؛statusرانهنوزin_progress. preflightواقعی۴۸ردیف/بیشینه۱۵۴۶از۱۶۰۰/بدونdrop؛supervisednew696,replay4675. baselinecontrolFA0/EN2/routing2از24وfullgroup0؛devFA0/EN6/routing3باbudget192است(مقایسهعددیبامعیار۸۰قبلییکساننیست). گیتتغییرنکرد.
+
+Monitor 2026-12-04T19:12:25.399666+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Regression and frozen data checks", "completed", "success"], ["Audited semantic-source contrast pilot on CPU", "completed", "failure"], ["Run actions/upload-artifact@v4", "completed", "success"], ["Post Run ./.github/actions/cpu-env", "completed", "success"], ["Post Run actions/checkout@v5", "completed", "success"], ["Complete job", "completed", "success"]]
+
+Semantic run completed failure; logs and artifacts downloaded.
+
+### نتیجهٔ کامل semantic-source v1 و تصمیم پس از مثال نقض
+# نتیجهٔ نهایی پایلوت semantic-source v1
+
+**رد شد؛ هیچ گسترش خودکار یا انتشار وزنی انجام نشد.**
+
+## درخواست و دامنه
+ادامهٔ اصلاح واقعی، پژوهش پیش از اقدام، مثال نقض، آموزشCPUفقطدرAAIP2 و پایش تا پایان. این مرحله continuationLoRAهستهٔ انتخاب ابزار است، نه تکمیل کل محصول، DPO، آداپتور چالشگر یا تضمین۳۲بیت.
+
+## آنچه واقعاً اجرا شد
+- دادهٔ تازه:۲۴نمونهٔ معنایی برای۲موضوع×۶موتور×۲زبان؛ با۲۴replay معتبر و یکتا.
+- کنترل ازپیش‌ثبت‌شده:۲۴درخواست برای۲موضوع جدا، بازنویسی جداگانهٔ پرسش‌ها، بدون نام صریح enumموتور درuser.
+- ۳تست جدیدمحلی و کل۲۱۶تستCIپاس؛۵هشدار. گیت با مثال‌های نقضِ افتdev و aggregateبدونcontrastکامل آزموده شد.
+- تمام۴۸نمونه با tokenizerواقعی ممیزی شدند؛ طول بیشینه۱۵۴۶≤۱۶۰۰، بدونحذف/برش. supervisedتوکنnew696وreplay4675؛دوmeanlossباوزن۰٫۵،نهtokenweightبرابر.
+- ۲۴گامCPUکامل؛ زمان خودآموزش۶۷۳٫۸۲ثانیه(حدود۱۱٫۲دقیقه). آماده‌سازی/ارزیابی/آپلود جداست؛ کلworkflowحدود۲۹دقیقه.
+- checkpointگام۱۲وآداپتورنهایی درdraftجدا469571396ذخیرهشدند؛resumeاینcheckpointآزموده‌نشده.
+
+## قبل و بعد
+|معیار|قبل|بعد|
+|---|---:|---:|
+|کنترل تازه، مجموعstrict|۲/۲۴|۲/۲۴|
+|کنترل فارسی|۰/۱۲|۰/۱۲|
+|کنترل انگلیسی|۲/۱۲|۲/۱۲|
+|گروه کامل شش‌موتوره|۰/۴|۰/۴|
+|انتخاب موتور درست، مستقل از query|۵/۲۴|۵/۲۴|
+|queryحاویواژه‌هایالزامی،مستقل‌ازموتور|۹/۲۴|۱۲/۲۴|
+|devفارسی|۰/۱۰|۰/۱۰|
+|devانگلیسی|۶/۱۰|۶/۱۰|
+|devمسیریابی|۳/۸|۳/۸|
+
+گیت قبل از اجرا:strictکنترل≥۱۲وعدم‌افتنسبت‌بهقبل،حداقل۴پاسدرهرزبان،حداقل۱گروهکامل۶تاییوعدم‌افتdevFA/EN/routing. شرط‌های کنترل پاس نشدند. این ارزیابی سقف۱۹۲ دارد؛ مقایسهٔ مستقیم devبا گزارش‌های۸۰توکنیقبلی معتبرنیست.
+
+## تلاش برای رد تبیین‌های ساده
+### آیا آموزش اصلاً اعمال نشد؟
+این توضیح با شواهد سازگار نیست:۲۳از۲۴خروجیکنترلتغییرکرد؛۴۸تنسورLoRA-Bذخیره‌شده همگی غیرصفر و متناهی‌اند(RMSحدود۰٫۰۰۰۵۲تا۰٫۰۰۰۸۰). بنابراین ثابت‌ماندن امتیاز به معنی ثابت‌ماندن مدل نیست.
+
+### آیا مشکل صرفاً ناتمام‌شدن یا JSON بود؟
+خیر؛ قبل و بعد هیچ کنترل به سقف۱۹۲نرسید. درهردوحالت۲۳فراخوانwebمعتبر ویک انتخابابزارkb_list_categoriesوجودداشت. تغییر قالب کافی نیست.
+
+### آیا موتور بهتر شد ولی queryscorerهمه‌چیزرا پنهان کرد؟
+خیر؛ خودانتخابموتورهم۵از۲۴ماند. حفظواژه‌هایqueryاز۹به۱۲بهترشدولیبرایپاسroutingکافی‌نبود. درفارسی گاهی حتی موضوع queryگمشد؛درخواستسمعکبهsoundqualityوکنتـرلدوچرخه‌سواریبهbangaloreرفت. پس مشکل فقط enumنیست.
+
+### تغییر رفتاری نامطلوب مشخص
+از۲۳فراخوانweb،scholarقبل۱۸باروبعد۲۲بارانتخابشد؛general_webاز۵به۱رسید. هیچ‌یکازچهارگروهarxiv/pubmed/code/news_wikiدرخروجی‌هایwebکنترل انتخاب نشدند. دادهٔ جدید در این recipeتنوع موتور را به رفتار تعمیم نداد. این فراوانیِ خروجی است؛ با توزیع متوازن برچسب‌هایtrainاشتباه گرفته نشود.
+
+## چرا این فرض رد شد و چه چیزی نامعلوم است؟
+فرض عملی «این۲۴نمونهٔ معنایی+replayباrecipeقفل‌شدهبرایبهبودپذیرفتنیروی۲موضوعجداکافی‌اند» رد شد. نقش کلی دادهٔ معنایی یا ظرفیت مدل رد نشده است. LR،تعدادگاموداده نسبت به پایلوت قبل یکسان نیستند؛ اثر علّی خالص هیچ‌کدام را جدا نکرده‌ایم.
+
+کنترل‌ها مصنوعی و ساختهٔ همین دستیارند؛داوریانسانیمستقلنیست. فقط۲موضوعارزیابی شده‌اند؛شاخصqueryواژه‌ای،کیفیتواقعیجستجو/معنارااثباتنمی‌کند. این کنترل‌ها پس از مشاهده developmentهستند،نهholdoutبکربرایrecipeآینده.
+
+lossهایگام‌های مختلف روی نمونه‌های متفاوت‌اند؛ازافت/افزایشآن‌هابه‌تنهاییunderfit/overfitنتیجه‌گیری‌نمی‌کنیم. عملکرد نهایی بر خوددادهٔآموزش هنوز سنجیده نشده است؛ پس تفکیک «ناتوانی در فیت کردن» از «فیت ولی عدم تعمیم» هنوز ممکن نیست.
+
+## تصمیم بعدیِ مستند
+همینrecipeبلندترنمی‌شود؛full250/exportجدیداجرانمی‌شود. قدم کم‌هزینهٔ بعد، **ممیزی فیت با وزن‌های موجود** است:ارزیابی همان۲۴نمونهٔtrainقبل/بعدوloss/marginمخصوصفیلدengineرویورودییکسان؛بدونآموزشمجدد. این باید قبل از تصمیم برای زیادکردن‌داده،گام،rankیادستکاریlossانجامشود. هنوزاجرانشده‌است. گیت قفل‌شدهٔGoldenووزن اصلی دست‌نخورده‌اند.
+
+## شواهد و ردیابی
+- ران پایان‌یافته: https://github.com/alisport1384/AAIP2/actions/runs/47400723606
+- علت خروج:SEMANTIC_PILOT_BLOCKED:do not expand؛نهcrashآموزش.
+- کد/داده/پروتکلپیش‌ازنتیجه:commit73717b1،experiments/semantic_route_v1/PROTOCOL-fa.md
+- گزارشخام:semantic-pilot/semantic-pilot/report.json؛posthoc-audit.jsonکنارش.
+- draft469571396شاملsemantic-before،semantic-midpoint،semantic-evidence،semantic-adapterهمراهمجموعsha256است. شواهدمتناظرadapterوevidenceدانلود،اندازه/hashبررسیوreportدرفتباartifactیکسانتأییدشد.
+- گزارشمرکزی:ACTIVITY-AND-CHECKPOINT-fa.md
+
+## پژوهش
+https://ar5iv.labs.arxiv.org/html/2004.02709 — منطقcontrastsetsومحدودیتاستنتاج؛نهتضمینموفقیت.
+https://arxiv.org/abs/2401.05605 — LoRAتضمینحفظرفتارنیست.
+https://huggingface.co/docs/transformers/v4.49.0/generation_strategies — تثبیتgreedyوسقفخروجی.
+
+## خطای اجرایی و چک‌پوینت
+پسازساختdraft،lookupworkflowباpaginationپیش‌فرض۳۰،StopIterationداد؛هیچdispatchآن‌موقعانجامنشدهبود. باper_page100وIDواقعی441262511رفعشدوفقطیکرانآموزشیdispatchشد. همهٔمراحلتاپایانپایش،artifactدانلودوبازبینیوعدم‌تأییدثبتشد. هیچrunفعالیباقینمانده‌است.
+
+چک‌پوینت:پایلوترد،گیتبدونتغییر،مبدأووزناصلبدونتغییر. نتیجهدرAAIP2به‌صورتdocsثبتوگزارشفارسیارائهشد. نهآموزشطولانیخودکارونهادعایحلکیفیت.
+
+### ادامه: ممیزیفیتبدونآموزش؛پیشازنتیجه
+# پیش‌ثبت ممیزی فیت — بدون آموزش
+درخواست کاربر: ادامه. پژوهش پیش از اجرا: مستنداتQwen2Transformersدربارهshiftداخلیlabelsوlogits_to_keep؛مقالهgradientaccumulationدربارهCE؛پژوهشteacherforcing/exposurebiasبرایاحتیاطازنسبت‌دادنعلت،نهفرضقطعیبودنآن.
+
+وزن‌ها ثابت: پایه468938755 وadapter469571396. صفرگامtraining،بدونoptimizer،بدونexport/publish/تغییرگیت.
+
+آزمون:۲۴نمونهواقعیtrainجدیدقبلی،تولیدآزادgreedybeam1/۱۹۲قبلوبعد(۴۸تولید). تعدادگروه۶تاییکامل،engineدرست،query،capجدا؛نامenumبهpromptاضافهنمی‌شود. ۲۴کنترلقدیمیآموزشدرآنراننشده‌اندولیاکنونdevelopmentهستند؛نتیجهتولیدآزادشانازگزارشقبلیباهمانوزن/schema/budgetاستفاده‌می‌شودنهارزیابیتازه.
+
+Teacherforcingرویtrain/controlقبلوبعد:همانپرسشوشکلپاسخهدفحداقلی؛queryهدفصحیحازقبلتأمینمی‌شود. کلNLLتوکن‌هایassistant،فیلدengine،queryوnonengineبه‌صورتجدامحاسبه. همپوشانیspanکاراکترباoffsetهایهمانتوکنایزکامل،محدودبهassistant؛labelهاواقعاًsupervisedباشند. logitsدرموقعیتi-1برایهدفi؛تستtinyQwenبامرجعfullبرابریراتأییدکند.
+
+Marginفقطبرایاولینتوکنengineدرپیشونددرستاست:ششfirsttokenبایدواقعاًمتمایزباشند وprefixشانتااولینتوکنیکسان؛وگرنهآزمونمتوقفمی‌شود. اینرتبه‌بندیاحتمالکاملenumچندتوکنینیست. مقایسهCEکلممکناستباCEفیلدفرقکند؛هیچobjectiveجدیدیدراینرانپیاده‌نمیشود.
+
+ضدمثالنقض/تفسیرقبلنتیجه:اگرtrainهمengine<=12از24باشد،ادعای«trainخوبفیتشدهفقطgeneralizationخراباست»شواهدکافیندارد. اگرtrain>=20وcontrol<=5باشدشاهدشکافtrain/developmentداریم،نهاثباتعلتیاحکمآماریoverfit. TFبهترولیfreeبد،لزومبررسیپیشوندوخطاهایتولیدرانشانمی‌دهد؛خودبه‌خودexposurebiasراعلتقطعینمی‌کند. معیارپذیرشمدلقبلیهرگزتغییرنمی‌کند.
+
+عدمقطعیت:فقط۲۴trainروتینگجدیدبررسیمی‌شوند،نهتمامreplay؛کنترل مصنوعیودوباره‌دیده‌شده؛داورانسانیمستقلنیست. خطایqueryواژه‌اینیازمندrawreviewاست. نتیجهتشخیصیاستونهتجویزخودکارآموزشبلند.
+
+کدومحاسباتجداساختهشد؛py_compileپاس؛۲تستspanمحلیpass،تستtinyQwenبه‌علتنبودtorchمحلیskip؛گیتCIاجباریپیش‌ازبارگذاریوزن. نبایدskipمحلیراpassQwenجا بزنیم.
+
+Fit-auditcommit2746ad7. lookupبلافاصلهپسpushدرlistحتیباper_page100StopIterationداد؛علتpaginationاثباتنشد،indexingممکن. هیچdispatchنشد. GETworkflowبافایلنامطبقAPIرسمیID441313566برگرداند؛فقطیکdispatch204.
+
+Fit audit v1 run 47410198402; head 2746ad7cd57edc375769242168c1293a9e415416; monitor started.
+
+Monitor 2026-12-04T19:37:28.963894+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "in_progress", null], ["Run PYTHONPATH=src pytest -q", "pending", null], ["Frozen model fit audit - no training", "pending", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+Monitor 2026-12-04T19:38:14.455353+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Run PYTHONPATH=src pytest -q", "in_progress", null], ["Frozen model fit audit - no training", "pending", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+Monitor 2026-12-04T19:38:59.941202+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Run PYTHONPATH=src pytest -q", "completed", "success"], ["Frozen model fit audit - no training", "in_progress", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+Monitor 2026-12-04T19:54:56.175370+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Run PYTHONPATH=src pytest -q", "completed", "success"], ["Frozen model fit audit - no training", "completed", "success"], ["Run actions/upload-artifact@v4", "completed", "success"], ["Post Run ./.github/actions/cpu-env", "completed", "success"], ["Post Run actions/checkout@v5", "completed", "success"], ["Complete job", "completed", "success"]]
+
+Fit audit run completed success; logs and artifacts downloaded.
+
+### نتیجهٔ نهایی ممیزی فیت و تصمیم ثبت‌شده
+# نتیجهٔ ممیزی فیت و خطای فیلد موتور — بدون آموزش تازه
+
+## پاسخ اصلی
+**مشکل فقط تعمیم به سؤال تازه نیست: مدل روی خود۲۴نمونهٔ آموزشی هم انتخاب موتور را خوب فیت نکرده است.** این نتیجه دربارهٔهمینrecipe/نمونه‌هاست؛کمبودظرفیتذاتییاعلتیکتااثباتنمی‌شود.
+
+ران47410198402تا پایان پایش شد وsuccessشد؛۲۱۹تستCIپاسشاملتطبیقCEانتخاب‌شدهباtinyQwenکامل،۵هشدار. صفرگامtraining،صفرoptimizer،صفرexport. وزنپایه468938755وآداپتور469571396فقطخواندهشدند. موفقیتworkflowتأییدکیفیتنیست.
+
+## تولید آزاد روی همان دادهٔ train
+|معیار|پایه|با آداپتور پایلوت|
+|---|---:|---:|
+|قبولی کامل روی۲۴train|۱/۲۴|۲/۲۴|
+|خودموتور درست،مستقل‌ازquery|۴/۲۴|۵/۲۴|
+|trainفارسی،قبولی‌کامل|۰/۱۲|۰/۱۲|
+|trainانگلیسی،قبولی‌کامل|۱/۱۲|۲/۱۲|
+|گروه کامل شش‌موتوره|۰/۴|۰/۴|
+|رسیدن به سقف۱۹۲|۰/۲۴|۰/۲۴|
+
+آزمونازهمانmessagesواقعیآموزشاستفادهکرد؛باevidenceرانقبلیشناسهومتنtrainتطبیقدادهشد. نامموتوربهuserاضافهنشد؛schemaفشرده،greedybeam1،سقف۱۹۲ثابت.
+
+طبقپروتکلپیشازنتیجه،trainengine≤۱۲از۲۴برایادعای«trainخوبفیتشدهفقطتعمیمخراباست»کافینیست؛اینجا۵از۲۴است. بنابراینآنصورت‌بندیسادهردشد. اینبه‌معنای«هیچ‌چیـزیادنگرفته»نیست.
+
+## خطا با پاسخ و query صحیحِ ازپیش‌داده‌شده
+مقادیر NLL میانگین‌اند؛کمتر بهتر است. اینTeacherforcingاست،نهتولیدآزاد و نه کیفیتواقعیجستجو.
+
+|معیاررویtrain|پایه|آداپتور|
+|---|---:|---:|
+|NLLکلassistant|۰٫۸۶۱۴|۰٫۳۸۲۹|
+|NLLفیلدengine_group|۱٫۵۴۴۳|۱٫۲۸۸۶|
+|NLLفیلدquery|۳٫۲۴۹۱|۲٫۶۲۶۰|
+|رتبهٔاولصحیحبرایاولینتوکنموتوربین۶گزینه|۴/۲۴|۴/۲۴|
+|میانگینmarginاولینتوکنموتور|−۱٫۸۷۷۹|−۱٫۳۵۰۷|
+
+یعنیحتیباقراردادنqueryوپیشوندصحیح،رتبهٔاولینتصمیمموتوررویtrainبهبودتعدادینداشت. پس نمی‌توان تمامشکسترابهخطاهایqueryدرgenerationیاexposurebiasنسبتداد. احتمالهدفاندکیبهترشد،ولیغالباًازرقیبپیشنیفتاد.
+
+Marginبالافقطمقایسهٔlogitششاولینتوکنمتمایزاست،نهاحتمالکاملنام‌هایچندتوکنی. برنامهیکسانیprefixومتمایزبودنfirsttokenها رابررسی‌کردوپاسشد. NLLفیلدتمامتوکن‌هایخودمقدارengineراپوششمی‌دهد.
+
+برای۲۴کنترلdevelopmentقبلی،TeacherforcingکلNLLاز۰٫۷۸۱۳به۰٫۳۹۲۸وفیلدengineاز۱٫۵۱۳۳به۱٫۲۹۴۶رسید؛رتبهٔاولینتوکن۴به۵از۲۴. نتیجهٔتولیدآزادکنترل۲به۲از۲۴همانگزارشقبلیاست،نهارزیابیآزادجدید. hashگزارشقبلیبااصلدانلودشدهتطبیقشد.
+
+## چرا افت lossکلی گمراه‌کننده بود؟
+درtrainبه‌طورمتوسطفقط۶٫۸۶٪توکن‌هایsupervisedبهخودمقدارengineمربوط‌اند. با تجزیهٔدقیقِ همانمیانگین‌مثالی:
+- افتNLLکل:۰٫۴۷۸۵
+- سهمکاهشخطایengineدراین‌افت:۰٫۰۱۳۴،یعنی **۲٫۸۱٪ازافت**
+- سهمبخش‌هایغیرengine: **۹۷٫۱۹٪ازافت**
+
+بخشغیرengineهمqueryداردوهمساختار؛همهٔآنرابه«JSONboilerplate»نسبتنمی‌دهیم. سهمتوکن،سهمnormگرادیانیااثرعلّیرااثباتنمی‌کند. ولیاینیکمثالنقضواقعیاستبرایادعای«lossکلیخیلیکمشدپسroutingیادگرفتهشد»:lossبیشازنصفشد،اماموتوردرgenerationفقط۴به۵از۲۴رسید.
+
+## ممیزی صحت محاسبه
+- بازسازیChatMLدقیقباهمانTOOLSوtokenizer؛تطبیقباapply_chat_template.
+- offsetmappingازهمانتوکنایزکامل؛فیلدهافقطدرassistant،نهenumمتنuserیاschema.
+- همهٔتوکن‌هایفیلدواقعاًsupervisedوlabels≠−100بودند.
+- برایهدفiازlogitموقعیتi−1استفادهشد؛logits_to_keepحافظهرامحدودکرد.
+- ۳تستجدید:عدم‌شمارشuser،ردفیلدخالی/غیرعلّی،برابریCEباtinyQwenمرجعکامل. سومدرمحلیبه‌علتنبودtorchskipبودولیCIواقعاًپاسشد.
+- ۴۸تولیدآزاد،۹۶ارزیابیTeacherforcing؛هیچوزنیعوضنشد. replayاینمرحلهارزیابینشد.
+
+## تصمیم
+پایلوتقبلیهمچنانمردوداست؛گیتتغییرنکرد. «فقطدادهبیشتر/فقطگامبیشتر»ازایننتیجهقابل‌تجویزنیست. پیشازrunطولانیبعدی،مداخلهٔبعدیبایدآزمونمحدودِ **فیت‌پذیریوظیفهباlossفیلدمحور** باشد: CEتمامواژگانرویengineازquery/ساختارجداوزن‌دهیشود،نهتحمیلنامصحیحباتبدیلpromptیاروتربیرونی. ابتداگرادیانومحاسبهمرجعومثالنقضکاهشquery/افتreplayبایدتستشوند؛سپسگیتفیتودامنهٔپایلوتازپیشثبتشود. اینفقطفرضآزمونبعدیاست؛هنوزپیاده/آموزش/تأییدنشدهواطمینانبهحلنداریم.
+
+## محدودیت و ارتباط با کل محصول
+اینممیزیروی۲۴نمونهجدیدtrainو۲۴کنترلمصنوعیاست؛داوریانسانیمستقلندارد. کنترل‌هاقبلاًدیده‌شده‌اند. نهکیفیتواقعیجستجو،نهتوانکلزبان،نهDPO/چالشگر/داوریودانشپایدارمحصولاثباتشد. خروجیاینمرحلهتشخیصقابل‌بازتولیداست،نهوزنقابل‌انتشار.
+
+## ردیابی
+- https://github.com/alisport1384/AAIP2/actions/runs/47410198402
+- کداجرا:2746ad7
+- fit-probe/fit-probe/report.jsonوsummary.json؛فایل‌هایrawtrain-freeوtrain/control-tfکنارشان.
+- fit-probe-job-145311350768.logدردایرکتوریAAIP2-work؛نامواقعیازلیستفایل‌هاقابلمشاهده‌است.
+- گزارشمرکزیACTIVITY-AND-CHECKPOINT-fa.mdهمهدرخواست‌ها،تصمیم‌ها،ردهاوcheckpointهارا دارد.
+
+پژوهشپیشازفعالیت:
+https://huggingface.co/docs/transformers/en/model_doc/qwen2
+https://huggingface.co/blog/gradient_accumulation
+https://arxiv.org/html/1905.10617.pdf — تفاوتteacherforcing/generation؛خودمقالهاحتیاطدارد،علتقطعیدرپروژهفرضنشد.
+https://arxiv.org/pdf/2402.08971 — تمایزstructure/slotlossایده‌ایبرایآزموناست،نهتضمینموفقیتاینمدل.
+
+خطایاجرایی:lookupworkflowبلافاصلهپسpushدرlistنبودوStopIterationداد؛هیچdispatchنشدهبود. GETبافایل‌ناممطابقAPIرسمیworkflowID441313566راداد؛فقطیکdispatchانجامشد. رانکامل،artifactدانلود،نتیجهباثباتوزنخوانده‌شدوگزارششد؛هیچrunفعالیباقینیست.
+
+چک‌پوینتپایان:بدونtrainingجدید،بدونexport/publish،مبدأووزناصلیبدونتغییر؛گزارشدرAAIP2ثبتوپوشدادهشد؛فقطفرضnextfieldloss،نهحلکیفیت.
+
+
+## ادامه طبق تأکید مجدد کاربر — پایلوت field-balanced (پیش از نتیجه)
+# پروتکل پیش از اجرا — پایلوت field-balanced v1
+
+## درخواست کاربر و وضعیت آغاز
+کاربر نتیجهٔ واقعی می‌خواهد؛ پیش از هر مرحله پژوهش وب، تلاش برای رد با مثال نقض و در صورت رد پژوهش دوباره؛ ثبت فعالیت، علت پذیرش/رد و چک‌پوینت مرحله‌به‌مرحله در گزارش موجود پس از بازخوانی آن. فقط AAIP2 تغییر کند؛ آموزش CPU و پایش تا پایان کامل ران. گزارش مرکزی ACTIVITY-AND-CHECKPOINT-fa.md از ابتدا و آخرین تصمیم‌ها بازخوانی شد؛ قسمت‌های تاریخی بدون بازنویسی حفظ شدند.
+
+شواهد پیشین: semantic-v1 روی train فقط ۵/۲۴ موتور درست و ۲/۲۴ قبولی کامل؛ روی کنترل ۲/۲۴ قبولی. NLL کل کم شد ولی رتبهٔ اولین توکن موتور ۴/۲۴ ماند. پس «فقط مشکل تعمیم است» رد شده؛ علت یکتا هنوز معلوم نیست.
+
+## پژوهش قبل از پیاده‌سازی و آزمون رد
+۱. SLGM، arxiv2402.08971: جداسازی structure/slot loss انگیزهٔ بررسی فیلدهاست. روش ما کپی کامل آن نیست: در این آزمایش CE همچنان بر تمام vocabulary است و decoding محدود به enum نمی‌شود.
+۲. PyTorch CrossEntropyLoss: reduction=none برای محاسبهٔ صریح میانگین گروه‌ها؛ وزن کلاس با وزن فیلد یکی نیست.
+۳. مثال نقض فرض «loss جدید کاهش یابد پس همهٔ فیلدها بهتر می‌شوند»: engine/query/rest از (۴،۱،۱) به (۱،۳،۱)، هدف وزنی از۲٫۵ به۱٫۵ کاهش می‌یابد، اما query بدتر شده است. **فرض تضمین همه‌فیلدی رد شد.** آزمون آن در تست‌هاست؛ مقادیر حسابی نیز مستقل از torch بررسی شدند.
+۴. پس از رد، پژوهش مجدد Gradient Surgery/PCGrad (NeurIPS2020): تعارض گرادیان‌ها ممکن است، ولی در مدل ما هنوز اندازه‌گیری نشده؛ از مقاله علت قطعی یا تضمین درمان استنتاج نمی‌کنیم. PCGrad اضافه نمی‌شود تا آزمایش چندمداخله‌ای نشود. معیارهای query، dev و کنترل حفظ می‌شوند؛ عبور loss به‌تنهایی کافی نیست.
+
+## مداخلهٔ یگانه نسبت به semantic-v1
+- همان پایه468938755؛ نه آداپتور مردود469571396.
+- همان۲۴ نمونهٔ جدید +۲۴ replay، ترتیب، schema، mask، seed42، q/v LoRA r8 alpha16 dropout0، lr1e-4، AdamW wd.01،۲۴گام،warmup2/linear/clip1 و CPU fp32.
+- تطبیق byte-for-byte فایل۴۸ردیفی train با شواهد draft قبلی پیش از آموزش اجباری است. کنترل‌ها هم دقیقاً تطبیق داده می‌شوند.
+- تنها تغییر آموزشی: در شاخهٔ new،
+  Lnew = 0.5 mean CE(engine value) + 0.25 mean CE(query value) + 0.25 mean CE(other valid assistant tokens).
+  هر گام: L = 0.5 Lnew + 0.5 Lreplay.
+- CE تمام واژگان؛ بدون inject نام موتور به user، بدون router بیرونی، بدون constrained decoding. query و EOS/ساختار همچنان supervision دارند. این ضرایب برابری norm گرادیان یا حفظ مهارت را تضمین نمی‌کنند.
+- فیلدها با offsetهای همان توکنایز کامل، فقط در assistant و روی labelهای معتبر، بدون همپوشانی و بدون توکن علّی صفر انتخاب می‌شوند. missing/empty/duplicate/overlap/NaN => توقف. سقف۱۶۰۰، بدون truncate/drop.
+
+## آزمون نرم‌افزاری اجباری قبل از آموزش
+چهار تست جدید: ضرایب مستقل از طول فیلدها؛ رد partition نامعتبر؛ loss و گرادیان tinyQwen مطابق مرجع کامل؛ مثال نقض بهبود هدف با افت query. کل suite در CPU CI باید پاس شود. تست‌های torch در محیط محلی فاقد آن skip هستند و پاس ادعا نمی‌شوند؛ معیار اجرا CI واقعی است.
+
+## ارزیابی و گیت قفل‌شده پیش از نتیجه
+قبل: همان۲۴کنترل و۲۰dev، به‌علاوه Teacherforcing روی۲۴train برای engine/query/rest و first-token margin. بعد: همان‌ها، تولید آزاد۲۴train و Teacherforcing همان۲۴train. حداکثر۱۹۲توکن،greedy،beam1،schema ثابت. baseline train-free از fit-audit موجود است، نه کنترل تازه.
+
+معیار مشترک قبلی بدون تغییر:
+- کنترل strict حداقل max(12,before) از۲۴، حداقل۴ پاس در هر زبان؛
+- حداقل یک گروه کامل شش‌موتوره؛
+- عدم افت شمارش FA/EN/routing در dev.
+معیار فیت اضافه‌شده پیش از اجرا:
+- حداقل۲۰/۲۴ engine درست روی train و حداقل۱۲/۲۴ قبولی کامل train.
+- افت loss یا بهترشدن margin به‌تنهایی هیچ گیتی را پاس نمی‌کند.
+
+این کنترل‌ها قبلاً مشاهده شده‌اند و اکنون development هستند؛ قبولی اجازهٔ انتشار یا ادعای تعمیم مستقل نمی‌دهد. در صورت عبور، قبل از اجرای full/export باید آزمون تازه و ازپیش‌فریز‌شده جدا طراحی شود. در صورت رد، این recipe خودکار بلند نمی‌شود و پس از نتیجه معیارها عوض نخواهند شد.
+
+## ذخیره، پایش و محدودیت
+draft کاملاً جدا؛ قبل از train، evidence و audit؛ گام۱۲ adapter+optimizer/scheduler/RNG؛ در پایان raw/adapter. نام assetها برای سازگاری semantic-* باقی می‌ماند ولی فقط در draft جدید ذخیره می‌شود؛ وزن/درفت قبلی تغییر نمی‌کند. resume این checkpoint آزموده نشده است. Artifact با always و فایل‌های تدریجی حفظ می‌شود؛ ران تا پایان پایش خواهد شد.
+
+کنترل و train مصنوعی، موضوع‌ها محدود، داوری مستقل انسانی ندارند؛ scorer واژه‌ای quality واقعی جستجو نیست. سهم فیلد در loss، شاهد مستقیم اندازهٔ گرادیان یا علت شکست نیست. این آزمایش فقط کفایت همین تغییر هدف در همین recipe را می‌سنجد، نه کفایت عمومی field-loss یا ظرفیت ذاتی مدل را.
+
+## منابع مرحله
+https://arxiv.org/html/2402.08971
+https://docs.pytorch.org/docs/main/generated/torch.nn.CrossEntropyLoss.html
+https://proceedings.neurips.cc/paper/2020/file/3fe78a8acf5fda99de95303940a2420c-Paper.pdf
+https://huggingface.co/docs/transformers/en/model_doc/qwen2
+
+### چک‌پوینت اجرا
+- ابتدا جستجوی وب انجام شد؛ سپس ابتدای گزارش و آخرین بخش‌ها بازخوانی شدند. ادعای بازخوانی تمام گزارش تاریخی در این نوبت نداریم.
+- کد هدف و چهار تست جدید نوشته شد؛ py_compile پاس. اجرای محلی ترکیبی۵pass و۵skip بود؛ شامل۴تست هدف جدید که torch ندارند وskipشده‌اند. CI باید این‌ها را واقعاً اجرا کند.
+- مثال نقض، ادعای تضمین بهبود همهٔ فیلدها را رد کرد؛ مطابق درخواست پژوهش مجدد PCGrad انجام شد. تضمین کنار گذاشته شد، نه گیت‌ها؛ فقط فرض محدود و آزمون‌پذیر باقی ماند.
+- اکنون تصمیم به اجرای یک پایلوت۲۴گامی با هدف متفاوت و همهٔ پارامترهای قبلی ثابت است؛ draft جدا ساخته و پیش از dispatch ثبت خواهد شد. هیچ نتیجه‌ای هنوز دیده نشده است.
+
+### Dispatch پس از پژوهش API
+GET مستقیم workflow به جای list شکننده: ID 441336531. draft جدا 469652511 ساخته شد؛ workflow_dispatch فقط یک بار،پاسخ204،commit7d8b706. هیچ asset قدیمی تغییر نکرد و هیچ release منتشر نشد.
+
+Field-balanced v1 run 47414296049; head 7d8b706515e90c23111896e20f8f2826c052065b; monitor started.
+
+Monitor 2026-12-04T20:01:28.411514+00:00 []
+
+Monitor 2026-12-04T20:02:13.926212+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "in_progress", null], ["Regression and frozen data checks", "pending", null], ["Audited field-balanced contrast pilot on CPU", "pending", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+Monitor 2026-12-04T20:02:59.462868+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Regression and frozen data checks", "completed", "success"], ["Audited field-balanced contrast pilot on CPU", "in_progress", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+### پایش شواهد قبل از آموزش
+semantic-before در draft جدید با SHA256 دانلود و تأیید شد. ممیزی: {"rows": 48, "max_input_tokens": 1546, "max_length": 1600, "supervised_by_role": {"new": 696, "replay": 4675}, "rows_dropped": 0, "objective": "equal example pair, 0.5 each", "new_objective": "0.5 engine mean CE + 0.25 query mean CE + 0.25 remaining assistant mean CE; full vocabulary", "prior_training_rows_identical": true}
+baseline: {"control": {"fa": 0, "en": 2, "routing": 2}, "dev": {"fa": 0, "en": 6, "routing": 3}}
+مقادیر معیارها دست‌نخورده ماندند.
+
+بازبینی ضدخطای baseline: IDهای۲۴train و NLLفیلدengineباfit-auditپایه تطبیق یافت؛بیشینه اختلاف 0.0. این تطبیق مربوط به پیش از آموزش است،نه موفقیت کاندید.
+
+پایش میان‌ران 2026-12-04T20:23:43.041543+00:00: [{"name": "semantic-before.tar", "size": 225280}, {"name": "semantic-before.tar.sha256", "size": 65}, {"name": "semantic-midpoint.tar", "size": 6615040}, {"name": "semantic-midpoint.tar.sha256", "size": 65}]؛runهنوزin_progress. وجودmidpointنشانهذخیرهگام۱۲است،نهکیفیتونهتأییدresume.
+
+Monitor 2026-12-04T20:40:08.494054+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Regression and frozen data checks", "completed", "success"], ["Audited field-balanced contrast pilot on CPU", "completed", "failure"], ["Run actions/upload-artifact@v4", "completed", "success"], ["Post Run ./.github/actions/cpu-env", "completed", "success"], ["Post Run actions/checkout@v5", "completed", "success"], ["Complete job", "completed", "success"]]
+
+Field-balanced run completed failure; logs and artifacts downloaded.
+
+
+## نتیجهٔ نهایی field-balanced v1 — 2026-12-04T20:42:24.084399+00:00
+# نتیجهٔ پایلوت وزن‌دهی فیلدی — field-balanced v1
+
+**پایلوت تا پایان اجرا و پایش شد، اما گیت کیفیت و گیت فیت را رد کرد. مسئلهٔ کیفیت هنوز حل نشده است.**
+
+## ۱. درخواست و اقدام مطابق آن
+درخواست کاربر: نتیجهٔ واقعی، پژوهش وب پیش از اقدام، تلاش برای رد با مثال نقض و در صورت رد پژوهش مجدد؛ ابتدا خواندن گزارش موجود و سپس تکمیل همان فایل با دلیل تأیید/رد و چک‌پوینت تصمیم‌ها. فقط AAIP2 تغییر کند؛ آموزش CPU و پایش کامل ران.
+
+ابتدا جستجو، سپس بازخوانی ابتدا و آخرین بخش‌های گزارش مرکزی انجام شد. گزارش تاریخی بازنویسی نشد. پروتکل پیش از دیدن نتیجه در commit `7d8b706` ثبت شد. چهار تست تازه و تمام۲۲۳تست CI پاس شدند؛۵هشدار. آزمون‌های وابسته به torch در محلی skip بودند، اما در CI واقعاً اجرا و پاس شدند.
+
+## ۲. تلاش برای رد و پژوهش دوباره
+فرض قویِ «کاهش loss وزن‌دهی‌شده، همهٔ فیلدها را بهتر می‌کند» با مثال نقض رد شد: engine/query/rest از(۴،۱،۱) به(۱،۳،۱) می‌روند؛ هدف وزنی از۲٫۵ به۱٫۵ می‌رسد، اما query بدتر می‌شود. بعد از این رد، پژوهش مجدد دربارهٔ تعارض گرادیان و PCGrad انجام شد. نتیجه: تضمین کنار گذاشته شد؛ ادعای وجود قطعی تعارض در مدل ما یا ضرورت PCGrad نکردیم. برای حفظ یک تغییر آموزشی، PCGrad به این ران اضافه نشد و گیت‌های رفتاری حفظ شدند.
+
+فرض محدودِ قابل‌آزمون باقی ماند: آیا همین افزایش سهم مستقیم خطای موتور، با سایر شرایط ثابت، برای فیت و کنترل‌های موجود کافی است؟ نتیجهٔ این فرض پایین ثبت شده است.
+
+## ۳. تنها تغییر آموزشی
+همان پایه468938755، همان۲۴نمونهٔ جدید+۲۴replay، ترتیب،seed42،schema و mask،LoRA q/v r8 alpha16 dropout0،lr1e-4،AdamW wd.01،warmup2،linear،clip1 و۲۴گام CPU fp32.
+
+در شاخهٔ new:
+
+`Lnew = 0.5 mean CE(engine) + 0.25 mean CE(query) + 0.25 mean CE(other assistant tokens)`
+
+در هر گام:
+
+`L = 0.5 Lnew + 0.5 Lreplay`
+
+CE همچنان بر تمام واژگان است. هیچ نام موتور به user تزریق نشد، router بیرونی یا decoding محدودشده اضافه نشد. وزن‌دهی فیلد با تضمین برابری norm گرادیان متفاوت است.
+
+### صحت‌سنجی پیش از آموزش
+- فایل۴۸ردیفی train با شواهد پایلوت قبلی byte-for-byte یکسان بود؛ کنترل‌ها هم یکسان بودند.
+- تمام نمونه‌ها حفظ شدند؛ بیشترین طول۱۵۴۶≤۱۶۰۰؛ بدون truncate/drop.
+- supervised tokens: new696 وreplay4675؛ mask همهٔ فیلدها معتبر بود.
+- baseline خطای موتور برای تک‌تک۲۴train با ممیزی قبلی اختلاف دقیقاً صفر داشت.
+- تست ضرایب مستقل از طول، partition نامعتبر، تطبیق loss و گرادیان tinyQwen با مرجع کامل، و مثال نقض افت query پاس شدند.
+
+## ۴. تکمیل واقعی اجرا
+- ران: https://github.com/alisport1384/AAIP2/actions/runs/47414296049
+- ۲۴گام کامل؛ زمان خود آموزش۶۸۹٫۸۲ثانیه، حدود۱۱٫۵دقیقه. کل workflow با آماده‌سازی، ارزیابی و ذخیره حدود۳۹دقیقه بود.
+- ۱۱۲تولید آزاد و۴۸ارزیابی teacher-forcing؛ سقف۱۹۲،greedy،beam1.
+- draft مستقل469652511؛ evidence قبل، checkpoint گام۱۲ و آداپتور/گزارش نهایی ذخیره شدند.
+- checkpoint شامل optimizer/scheduler/RNG است؛ resume آن در این مرحله آزموده نشد.
+- `completed/failure` ناشی از پیام صریح `SEMANTIC_PILOT_BLOCKED: do not expand` بود، نه crash آموزش. نام پیام و assetهای semantic-* برای سازگاری قبلی حفظ شده‌اند؛ محتوای آن‌ها در draft جدید مربوط به field-balanced است.
+
+## ۵. نتیجهٔ رفتاری و مقایسهٔ هم‌شرایط
+|معیار|پایه|هدف قبلی|هدف فیلدی جدید|
+|---|---:|---:|---:|
+|قبولی کامل کنترل|۲/۲۴|۲/۲۴|۲/۲۴|
+|موتور درست کنترل، مستقل از query|۵/۲۴|۵/۲۴|۵/۲۴|
+|کنترل فارسی، قبولی کامل|۰/۱۲|۰/۱۲|۰/۱۲|
+|کنترل انگلیسی، قبولی کامل|۲/۱۲|۲/۱۲|۲/۱۲|
+|گروه کامل شش‌موتورهٔ کنترل|۰/۴|۰/۴|۰/۴|
+|قبولی کامل train|۱/۲۴|۲/۲۴|۲/۲۴|
+|موتور درست train|۴/۲۴|۵/۲۴|۵/۲۴|
+
+dev در حالت جدید نیز FA0/10،EN6/10،routing3/8 ماند. انتخاب موتور به‌تنهایی روی dev از۵به۸از۸ بهتر شد، اما queryهای لازم در موارد بیشتری حفظ نشدند؛ قبولی کامل routing همان۳از۸ ماند. بنابراین این بهبود جزئی را پنهان نمی‌کنیم، ولی آن را حل مشکل نمی‌نامیم.
+
+### علت قطعی رد گیت
+پیش از نتیجه مقرر بود: کنترل≥۱۲از۲۴ و حداقل۴پاس در هر زبان، حداقل یک گروه۶تایی کامل، عدم افت dev؛ همچنین train engine≥۲۰از۲۴ و train strict≥۱۲از۲۴. معیارهای کنترل و train پاس نشدند. هیچ آستانه‌ای پس از نتیجه تغییر نکرد.
+
+## ۶. آیا هدف فیلدی هیچ اثری نداشت؟
+خیر؛ «هیچ اثر نداشت» هم نادرست است. خطای فیلد موتور تحت teacher-forcing کاهش بیشتری داشت:
+
+|روی همان۲۴train|پایه|هدف قبلی|هدف فیلدی|
+|---|---:|---:|---:|
+|NLL موتور؛ کمتر بهتر|۱٫۵۴۴۳|۱٫۲۸۸۶|۱٫۱۵۱۵|
+|NLL query|۳٫۲۴۹۱|۲٫۶۲۶۰|۲٫۵۴۰۸|
+|میانگین margin اولین توکن موتور|−۱٫۸۷۷۹|−۱٫۳۵۰۷|−۰٫۹۷۵۸|
+|اولین توکن موتور، رتبهٔاول درست بین۶گزینه|۴/۲۴|۴/۲۴|۴/۲۴|
+
+هدف فیلدی، موتور درست را محتمل‌تر کرد، اما تعداد عبور از رقیب در تصمیم اولین توکن بیشتر نشد و رفتار آزاد به سطح پذیرش نرسید. margin فقط مقایسهٔ شش اولین‌توکن متمایز است، نه احتمال کامل نام‌های چندتوکنی. teacher-forcing هم به مدل query و پیشوند درست می‌دهد؛ امتیازش دقت استقرار نیست.
+
+متن۲۳از۲۴خروجی کنترل و۲۳از۲۴خروجی train نسبت به هدف قبلی عوض شد؛ پس ثابت‌ماندن درصدها به معنی ثابت‌ماندن مدل نیست. در کنترلِ هدف فیلدی هیچ cap-hit رخ نداد؛۲۳web call معتبر و یک انتخاب kb_list_categories وجود داشت. از۲۳web call،۲۱موردscholar و۲موردgeneral_web بود؛ چهارگروه دیگر انتخاب نشدند.
+
+## ۷. مثال‌های نقض نتیجهٔ خوش‌بینانه
+- درخواست کارآزمایی سمعک در انگلیسی query مربوط به درمان تولید کرد، ولی engine همچنانscholar بود، نهpubmed.
+- درخواست مخزن و issue نرم‌افزار سمعک در انگلیسی بهscholar رفت، نهcode.
+- در train فارسی، درخواست پیش‌چاپ آلودگی هوا همچنان بهqueryالکل وgeneral_web منحرف شد.
+این موارد خروجی خام‌اند؛ صرفاً سخت‌گیری scorer نیستند. در عین حال scorerواژه‌ای می‌تواند queryمعناییِ معادل را رد کند؛ به همین دلیل موتور درست مستقل ازquery نیز گزارش شد و آن هم گیت را پاس نکرد.
+
+## ۸. چه چیزی رد شد، چه چیزی ثابت نشد؟
+**رد شد:** کفایت این تغییر وزن‌دهی در همین recipe۲۴گامی برای فیت و کیفیت موردنیاز. علت عملی رد، مقادیر گیت‌ها و پابرجاماندن خطاهای موتور و موضوع query است.
+
+**ثابت نشد:** علت یکتای مشکل، کمبود ظرفیت ذاتی مدل، خراب‌بودن gradient، کافی‌بودن گام‌های بیشتر، یا بی‌فایده‌بودن عمومی field-loss. نرم‌افزار هدف تست شد، اما این معادل تضمین رفتار نیست. تمام lossهای مهم بهبود یافته‌اند؛ باز هم خروجی آزاد نامطلوب مانده است.
+
+من از موفقیت این مداخله مطمئن نبودم و قبلاً هم تضمین نکرده بودم؛ بااین‌حال فرضِ کفایت آن اکنون با نتیجه رد شده و به‌عنوان راه‌حل پذیرفته نمی‌شود. چون یک seed اجرا شده و محاسبهٔ sparse-logits در شاخهٔ جدید به کار رفته، ادعای تخمین آماری اثر علّی نمی‌کنیم؛ تطبیق گرادیان مرجع و baseline، عوامل اجرایی شناخته‌شده را کنترل کرده‌اند.
+
+## ۹. پژوهش دوباره پس از رد و تصمیم بعدی
+پس از مشاهدهٔ شکست، مطابق دستور کاربر دوباره دربارهٔ sanity check فیت یک زیرمجموعهٔ کوچک پژوهش شد. منبع دانشگاهی توصیه می‌کند پیش از آموزش بزرگ، قابلیت فیت مجموعهٔ بسیار کوچک بررسی شود؛ همان منبع هشدار می‌دهد که حتی memorization موفق هم صحت داده و تعمیم را تضمین نمی‌کند.
+
+تصمیم: این recipe خودکار بلند نمی‌شود؛ full250،merge یاexportجدید اجرا نمی‌شود. آزمون بعدی لازم، یک آزمایش تشخیصی **فیت‌پذیری میکرو روی مجموعهٔ ثابتِ متوازن با ثبت گرادیان و اندازهٔ update** است؛ جدا از کاندید انتشار، با سقف هزینه و معیار ازپیش‌ثبت‌شده. باید معلوم کند پیش از افزودن replay و ادعای تعمیم، امکان جابه‌جایی تصمیم موتور روی همان چند نمونه وجود دارد یا نه. موفقیت آن فقط یک sanity check است. این آزمون هنوز اجرا نشده و recipe آن هنوز قفل نشده است؛ از نتیجهٔ فعلی نسخهٔ قطعی برای LR/rank/تعدادگام صادر نمی‌کنیم.
+
+## ۱۰. شواهد، گزارش مرکزی و وضعیت محصول
+- فایل خام: `field-pilot/field-pilot/report.json` و `posthoc-audit.json`.
+- آداپتور و evidence از draft دانلود شدند؛ اندازه وSHA256 بررسی شد و report درdraftباartifact یکسان بود.
+- فایل‌های قابل‌بازتولید و پروتکل در `experiments/field_balanced_v1/`؛ گزارش و خلاصهٔ نتیجه نیز آنجا ثبت می‌شوند.
+- گزارش مرکزی واحد: `ACTIVITY-AND-CHECKPOINT-fa.md`؛ درخواست کاربر، پژوهش‌ها، مثال نقض، علت رد و تصمیم‌ها مرحله‌به‌مرحله به آن افزوده شدند.
+- داده‌ها مصنوعی، کنترل‌ها قبلاً دیده‌شده و اکنون development هستند؛ داوری انسانی مستقل یا تضمین کیفیت واقعی جستجو نداریم.
+- دامنهٔ این مرحله فقط هستهٔ انتخاب ابزارِ continuationLoRA است. کل محصول ابزار، وب، بازیابی، داوری و ثبت دانش دارد؛ این ران تکمیل همهٔ آن‌ها، DPO/آداپتورچالشگر یا تضمین۳۲بیت نیست.
+- مبدأ و وزن اصلی دست‌نخورده‌اند؛ هیچ release تأیید یا منتشر نشده است. در پایان این مرحله هیچ run فعالی باقی نیست.
+
+## منابع پژوهش این نوبت
+- https://arxiv.org/html/2402.08971 — انگیزهٔ جداسازی structure/slot؛ نه تضمین این recipe.
+- https://docs.pytorch.org/docs/main/generated/torch.nn.CrossEntropyLoss.html — محاسبهٔ صریح CEبدون reductionکلی.
+- https://proceedings.neurips.cc/paper/2020/file/3fe78a8acf5fda99de95303940a2420c-Paper.pdf — پژوهش مجدد پس از رد تضمین همه‌فیلدی؛ PCGradاجرا نشد.
+- https://docs.github.com/en/rest/actions/workflows — lookupمستقیمworkflowودispatch؛ این بار خطای lookupقبلی تکرار نشد.
+- https://compsci682.github.io/notes/neural-networks-3/ — پژوهش پس از رد پایلوت؛ sanitycheckفیت کوچک و محدودیت آن.
+
+### چک‌پوینت پایان این درخواست
+۱. درخواست مجدد کاربر و تعهد پژوهش/ثبت/رد بازخوانی و ثبت شد.
+۲. پژوهش اولیه، مثال نقض، رد تضمین و پژوهش دوباره انجام شد.
+۳. هدف/تست/پروتکل قبل از نتیجه ثبت و commit7d8b706شد.
+۴. فقط یکdispatch،draft469652511،run47414296049؛پایش تاcompleted/failure ادامه یافت.
+۵. همه۲۲۳تست و۲۴گام پاس/تمام؛گیت رفتاری وfit رد.
+۶. rawها بازبینی،artifact/hash/اندازه‌ها تأیید؛گزارش نهایی وعلت رد اضافه شد.
+۷. پژوهش دوباره پس از شکست انجام و آزمونمیکرو فقط به‌عنوان اقدام بعدیِ اجرا‌نشده ثبت شد.
+۸. نه تمدید اینrecipe،نهpublish/export،نهتغییر مبدأ؛گزارش نتیجه به AAIP2 پوش و فایل فارسی ارائه می‌شود.
+
+
+## ادامه — پیش‌ثبت microfit v1، پیش از مشاهدهٔ نتیجه
+# پیش‌ثبت microfit v1 — آزمون تشخیصی، نه کاندید انتشار
+
+## درخواست و تصمیم
+کاربر خواسته ادامه دهیم، با پژوهش پیش از هر مرحله، مثال نقض و پژوهش مجدد در صورت رد، ثبت همهٔ مراحل و علت‌ها در همان گزارش موجود پس از خواندن آن، و پایش تا پایان. گزارش مرکزی و تصمیم آخر ابتدا خوانده شد. آخرین پایلوت field-balanced روی trainموتور۵/۲۴ و کنترلstrict۲/۲۴ ماند؛ پس مسیر بعد، sanitycheck فیت کوچک است، نه تمدید آن recipe.
+
+## پژوهش و تلاش برای رد
+- CS231n: تلاش برای overfit یک زیرمجموعهٔ کوچک با حذف regularization، قبل از آموزش بزرگ؛ اما این تضمین صحت داده یا تعمیم نیست.
+- ضد مثالِ ادعای قوی «microfit موفق پس محصول درست»: می‌توان برچسب غلطِ ثابت را هم حفظ کرد؛ همچنین فیت شش سؤال انگلیسی دقت فارسی را نشان نمی‌دهد. این ادعا رد شد. پژوهش مجدد contrastsets نشان می‌دهد آزمون‌های محدود نمی‌توانند تمام مرز تصمیم را تأیید کنند. بنابراین این آزمایش فقط sanity است.
+- مستندات PEFT: A تصادفی و B صفر است؛ در اولین backward ممکن است گرادیان Aصفر باشد، درحالی‌که Bگرادیان دارد. تست صریح این مورد اضافه شد تا صفر اول Aرا خطای جریان گرادیان نخوانیم.
+- ضد مثال TFکافی نیست: gate با نمونهٔ TFکامل ولی queryغلط در generation باید رد شود؛ تست قبل از اجرا ثبت شد.
+
+## دامنه و دادهٔ قفل‌شده
+شش ردیف موجود از semantic-v1: topic_group=air_pollution وlanguage=en، هر ششengine دقیقاً یک‌بار؛ userفاقدنامenum،queryهدف برای همه airpollution و نوع منبع در userمتفاوت است. این داده trainِ عمداً تکرارشونده است و هیچ holdout/تعمیم ادعا نمی‌شود. دادهٔ کنترل جدید برای انتخاب recipe به کار نمی‌رود.
+
+## recipe تشخیصیِ محدود
+پایه اصلی468938755، نه adapterمردود. CPUfp32،۴thread،seed42،LoRAq/v r8alpha16dropout0. فقط CEتمامواژگان برتوکن‌های مقدارengine. query/ساختار در این آزمایش loss ندارند، لذا وزن خروجی **قابل انتشار نیست**. همهٔ شش نمونه در هر گام، با گرادیان میانگین per-example، قبل از یک optimizerstepمصرف می‌شوند.
+
+حد ثابت۴۸گام full-batch-six،AdamWlr1e-3ثابت،weightdecay0،بدونscheduler/replay،clip1. انتخاب این LR/حد، recipeازپیش‌ثبت‌شده برای sanity است، نه مقدار بهینهٔ اثبات‌شده. چند عامل عمداً از pipelineمحصول حذف شده‌اند؛ از نتیجه علت یکتای شکست قبلی را استنتاج نمی‌کنیم. اگر finitegradient/updateنباشد فوراً توقف؛ اگر در۴۸گام فیت نشود، خودکار تمدید یا sweepنمی‌شود.
+
+## ثبت و ارزیابی
+پیش از آموزش: ChatML/tokenizer/maskواقعی، اعتبار توکن‌های فیلد،۶ردیف به همراه beforeTF/beforefree وplan درdraftمجزا. در هر گام: lossشش‌نمونه،globalgradnormقبلclip،گرادیان A/B،تعدادtensorsغیرصفر،updateL2،weightL2،ratio(برایBصفرمقدارnull)،deltafrominit. آستانهٔgradientfinite/nonzeroوupdateغیرصفراجباری.
+TFباqueryصحیح درگام‌های۰/۸/۱۶/۲۴/۳۲/۴۰/۴۸؛marginفقط اولینتوکن۶گزینه است،نه probabilityکاملenum. تولیدآزادقبلوگام۴۸؛greedybeam1،schemaقبلی،سقف۱۹۲. حداکثر۱۲تولیدآزاد،۴۲forwardTFثبت‌شده،۲۸۸forward/backwardآموزشی. داده یا گیت بر اساس snapshotتغییر نمی‌کند.
+
+## معیارها، قبل از نتیجه
+- conditional_fit: میانگین NLLفیلدengine≤۰٫۱ وfirst-token-correct۶/۶ درگام۴۸.
+- free_fit: شش نمونه،engineدرست۶/۶ وstrictquery۶/۶ وبدونcap-hit.
+- sanity_passed فقطاگرهردو برقرارند. TFموفق/freeناموفق شاهدلزومبررسیپیشوندتولیداست،نهاثباتعلتیکتایexposurebias.
+- حتی sanity_passed=true => release_approved=false. هیچ گیت قبلی محصول/Golden تغییر نمی‌کند. شکستsanity،کمبودظرفیتذاتییاخرابیقطعیpipelineرا ثابت نمی‌کند؛حدگام/LR/فضایadapterمحدود بوده‌اند.
+
+## ذخیره و ایمنی دامنه
+draftجدا؛checkpointگام۲۴دارایadapter،optimizer،TorchRNG؛exactresumeآزموده نمی‌شود. گزارش/trace/adapterنهایی درdraft،artifactalways برای خطا/رد/پاس. وزن اصلی وdraftهایقبلی دست‌نخورده؛مخزنمبدأتغییرنمی‌کند؛export/publishاجرا نمی‌شود. زمانreport با نام train_and_tf_snapshot_secondsشاملsnapshotهایTFوآپلودمیانه است،نه صرفاًزمان خالص training.
+
+## منابع
+https://github.com/cs231n/cs231n.github.io/blob/master/neural-networks-3.md
+https://huggingface.co/docs/peft/en/developer_guides/lora
+https://arxiv.org/abs/2004.02709
+
+### فعالیت‌ها و چک‌پوینت پیش از dispatch
+۱. جستجوی وب CS231n قبل از بازخوانی گزارش و کد انجام شد.
+۲. تصمیم آخر گزارش خوانده شد؛گیت‌های قبلی دست‌نخورده‌اند.
+۳. پژوهش PEFT برای تفسیر گرادیان اولیه و بازپژوهی contrastsets پس از رد ادعای تعمیم صورت گرفت.
+۴. microfitکد ودو تست اضافه شد؛py_compileپاس؛محلی۱passو۱skipبه‌علتنبودtorch. تستskipپاسفرضنشد؛CIاجباریقبل‌آموزش.
+۵. حد۴۸گام وگیتTF/freeپیشازنتیجه قفل شد؛اکنون commitوdispatchدرdraftمجزا انجام می‌شود.
+
+Dispatch پس از پژوهش GitHub: workflowID441380899باGETمستقیم؛draftجدای469699495؛یکdispatch204؛commit85c54fa. هیچpublishیاoverwriteقبلی انجام نشد.
+
+Microfit v1 run 47422327356; head 85c54fa1349053c5c01c68ab94bf9a84ad8dfb44; monitor started.
+
+Monitor 2026-12-04T20:48:37.610716+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "in_progress", null], ["Run ./.github/actions/cpu-env", "pending", null], ["Run PYTHONPATH=src pytest -q", "pending", null], ["Six-example overfit diagnostic - never release", "pending", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+Monitor 2026-12-04T20:49:23.116343+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Run PYTHONPATH=src pytest -q", "in_progress", null], ["Six-example overfit diagnostic - never release", "pending", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+Monitor 2026-12-04T20:50:08.649508+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Run PYTHONPATH=src pytest -q", "completed", "success"], ["Six-example overfit diagnostic - never release", "in_progress", null], ["Run actions/upload-artifact@v4", "pending", null], ["Post Run ./.github/actions/cpu-env", "pending", null], ["Post Run actions/checkout@v5", "pending", null]]
+
+پایش میکروفیت 2026-12-04T21:01:16.840366+00:00:beforearchiveباSHA256تأیید وبارگیریشد؛{"before_free": {"fa": 0, "en": 0, "routing": 0}, "before_engine_correct": 0, "before_first_token_correct": 1, "before_engine_nll": 1.473262986088634, "assets": [["microfit-before.tar", 40960], ["microfit-before.tar.sha256", 65]]}
+هنوزنتیجهپایانینداریم؛گیت/recipeتغییرنکرد.
+
+پایش میکروفیت 2026-12-04T21:13:49.124091+00:00: [{"name": "microfit-before.tar", "size": 40960}, {"name": "microfit-before.tar.sha256", "size": 65}, {"name": "microfit-midpoint.tar", "size": 6604800}, {"name": "microfit-midpoint.tar.sha256", "size": 65}]؛run هنوز in_progress. وجود midpoint فقط ذخیرهٔ گام۲۴ را نشان می‌دهد؛ هیچ معیار قبولی تغییر نکرده است.
+
+Monitor 2026-12-04T21:18:57.274346+00:00 [["Set up job", "completed", "success"], ["Run actions/checkout@v5", "completed", "success"], ["Run ./.github/actions/cpu-env", "completed", "success"], ["Run PYTHONPATH=src pytest -q", "completed", "success"], ["Six-example overfit diagnostic - never release", "completed", "failure"], ["Run actions/upload-artifact@v4", "completed", "success"], ["Post Run ./.github/actions/cpu-env", "completed", "success"], ["Post Run actions/checkout@v5", "completed", "success"], ["Complete job", "completed", "success"]]
+
+Microfit run completed failure; logs and artifacts downloaded.
+
+
+## نتیجهٔ نهایی microfit v1 — 2026-12-04T21:21:15.925763+00:00
+# نتیجهٔ microfit v1 — فیت شرطی ممکن است، تولید آزاد هنوز مردود است
+
+## نتیجهٔ اصلی
+**مدل می‌تواند در این شش نمونهٔ انگلیسی، با query و پیشوند صحیح، فیلد موتور را بسیار خوب فیت کند؛ ولی این وزن، پاسخ آزاد سالم تولید نمی‌کند و منتشر نمی‌شود.** این تفکیک مشاهده‌شده است، نه حدس دربارهٔ کیفیت نهایی.
+
+آزمون تا پایان پایش شد: ۴۸گام CPU کامل،۲۲۵تست CI پاس با۵هشدار. نتیجهٔ گیت: conditional_fit=true،free_fit=false،sanity=false،release_approved=false. workflowبه‌علت گیت شکست خورد، نه خرابی آموزش.
+
+## درخواست، پژوهش و مثال نقض
+کاربر خواسته بود ادامه دهیم، قبل از هر مرحله جستجوی وب کنیم، راه‌حل را با مثال نقض بسنجیم و در صورت رد دوباره پژوهش کنیم؛ همهٔ فعالیت‌ها، دلیل رد/تأیید و چک‌پوینت‌ها در گزارش موجود ثبت شوند.
+
+ابتدا پژوهش CS231n انجام شد؛ سپس آخرین تصمیم گزارش مرکزی و کد مربوط خوانده شد. توصیهٔ overfitمجموعهٔ کوچک فقط sanitycheckاست. ادعای «موفقیت microfitپس محصول درست است» با مثال حفظ‌کردن برچسب غلط و محدودبودن زبان رد شد؛ پژوهش مجدد contrastsets انجام شد و ادعای تعمیم حذف شد.
+
+مستندات PEFT دربارهٔ Aتصادفی/Bصفر بررسی شد و تست آن اضافه شد؛ صفر بودن گرادیان Aدر گام اول را نباید به انسداد جریان گرادیان تعبیر کرد. گیت نیز با TFکامل ولی queryغلط در تولید آزاد تست شد و باید آن را رد می‌کرد.
+
+کد، پروتکل و حد هزینه قبل از خروجی درcommit85c54faقفل شدند؛ در طول ران هیچ داده، آستانه یا recipeتغییر نکرد.
+
+## دقیقاً چه چیزی اجرا شد؟
+- شش نمونهٔ موجود انگلیسی دربارهٔairpollution؛ هر شش نوع منبع یک بار. موضوع و queryهدف یکسان است و نوع منبع درuserعوض می‌شود؛ نامenumبهuserافزوده نشد.
+- پایه468938755؛نهadapterمردودقبلی. CPUfp32،seed42،LoRAq/v r8alpha16dropout0.
+- در هرگام تمام شش نمونه، با میانگین شش CEمخصوص مقدارengine؛ CEتمامvocabulary،بدون محدودکردن decoding.
+- ۴۸گام ثابت،AdamWlr1e-3ثابت،wd0،clip1؛بدونreplay،schedulerیاlossquery/ساختار. این recipeعمداً تشخیصی و غیرقابل‌انتشار است.
+- TFگام‌های۰/۸/۱۶/۲۴/۳۲/۴۰/۴۸؛تولیدآزادقبل ودرگام۴۸،greedybeam1و سقف۱۹۲. دوازده تولید آزاد و۴۲forwardTFثبت شد؛۲۸۸forward/backwardآموزشی.
+- زمان ثبت‌شده۱۵۳۰٫۰۵ثانیه،حدود۲۵٫۵دقیقه، شامل آموزش،snapshotهایTFوآپلودمیانه است؛زمان خالصtrainingادعا نمی‌شود. کلworkflowحدود۳۰دقیقه بود.
+
+## فیت با پیشوند و queryصحیح
+|گام|NLLفیلدموتور؛کمتر بهتر|اولین توکن موتور درست،بین۶گزینه|NLLqueryکهآموزشداده‌نشد|
+|---|---:|---:|---:|
+|۰|۱٫۴۷۳۳|۱/۶|۰٫۱۶۵۸|
+|۸|۰٫۰۲۲۷|۶/۶|۰٫۳۸۴۶|
+|۱۶|۰٫۰۰۰۸۹|۶/۶|۰٫۶۸۹۸|
+|۲۴|۰٫۰۰۰۳۰|۶/۶|۲٫۸۰۴۷|
+|۳۲|۰٫۰۰۰۱۲|۶/۶|۳٫۶۸۷۰|
+|۴۰|۰٫۰۰۰۰۷|۶/۶|۳٫۸۷۶۵|
+|۴۸|۰٫۰۰۰۰۵|۶/۶|۳٫۸۷۸۴|
+
+در اولین نقطهٔ پایش پس از شروع(گام۸)، شرطِ ازپیش‌ثبت‌شدهٔ conditionalfit برقرار شده بود:میانگینengineNLL≤۰٫۱و۶/۶first-tokencorrect. اما این شرط با queryوپیشوند صحیح محاسبه می‌شود؛ رتبه‌بندیfirst-token هم احتمال کامل نام چندتوکنی نیست.
+
+## تولید آزاد نهایی: نمونهٔ نقض روشن
+|معیار روی همان شش نمونه|قبل|گام۴۸|
+|---|---:|---:|
+|انتخاب موتور درست|۰/۶|۰/۶|
+|پاسخ کاملاً درست|۰/۶|۰/۶|
+|webcallمعتبر|۶/۶|۰/۶|
+|رسیدن به سقف۱۹۲|۰/۶|۲/۶|
+
+در یک خروجی،ساختارengine_groupبه رشتهٔ نامعتبر تبدیل شد؛در چند خروجیparametersبه‌جایargumentsیاابزارغلط ظاهر شد و بعضی پاسخ‌ها تکراری یا ناتمام شدند. این‌ها فقط خطای واژه‌شماریqueryنیستند؛ خودقالب و انتخاب ابزار هم از دست رفت.
+
+**بنابراین گیت کلی sanityرد شد.** موفقیت TFبه‌تنهایی به‌عنوان موفقیت رفتاری پذیرفته نشد و آستانه‌ها پس از نتیجه تغییر نکردند.
+
+## گرادیان و تغییر وزن: نتیجهٔ واقعی
+تمام۴۸گام گرادیان وupdateمتناهی و غیرصفر داشتند.
+- گام۱:۴۸تنسورBگرادیان غیرصفر داشتند؛gradientnormکلی۷٫۲۱۲۲قبلclip. گرادیانAصفر بود،مطابقBصفر اولیه؛updateA=۰وupdateB≈۰٫۴۴۲۳.
+- ازگام۲تا۴۸،Aنیزگرادیان غیرصفر داشت؛درگام۲هر۴۸تنسورAغیرصفر بودند.
+- گام۴۸:gradientnormکلی≈۰٫۰۰۱۰۴؛updateA≈۰٫۰۰۸۳۴وupdateB≈۰٫۰۰۹۴۸.
+- فاصلهٔنهایی ازمقدارآغاز: A≈۳٫۹۹۴۳وB≈۳٫۲۹۶۱درL2.
+
+پس توضیح «هیچ updateیاجریانگرادیانی وجود ندارد» برای این آزمون رد می‌شود. همچنین ناتوانی مطلق همین فضایq/v-LoRAدر فیت **شرطی همین شش نمونهٔ انگلیسی** رد شد؛ دربارهٔ تماموظایف یا فارسی نتیجه‌ای نمی‌دهد.
+
+## چرا نتیجهٔ کاربردی شکست خورد؟ چه علتی قطعی نیست؟
+هم‌زمان با بهترشدن فیلد نظارت‌شده،queryو بخش‌های دیگر که lossنداشتند بدتر شدند:میانگینnon-engineNLLاز۰٫۵۰۳۴به۲٫۸۷۰۶رسید و تولیدآزاد خراب شد. این شاهد مستقیمِ نبود کفایت engine-onlyبرای حفظ پاسخ سالم در همینrecipeاست.
+
+از این یک ران نمی‌توان سهم مستقل LRبالاتر،تکرار۴۸گام،حذفreplayیاحذفlossساختاررا جدا کرد. عنوان «exposurebiasعلتقطعی است» هم درست نیست؛ فقط شکاف gold-prefixوself-generationمشاهده شد. بعد از رد، دوباره دربارهٔ همین تفاوت و فراموشی درLoRAپژوهش شد؛ مقاله را تضمین تشخیص مدل خودمان تلقی نکردیم.
+
+### محدودیت طراحی که باید ثبت شود
+برای گام۸فقط مقادیرTFذخیره شد،نهآداپتور و نهتولیدآزاد. بنابراین **نمی‌دانیم تولیدآزادگام۸خوب بوده یا نه**؛نمی‌توانیم بعداً یک «چک‌پوینت زودهنگامِ موفق» اعلام کنیم. checkpointوزن فقط گام۲۴و۴۸موجود است. درآزمونبعدی لازم است کنارsnapshotهایloss،خودadapterوتولیدآزاد نیز ذخیره شوند. این محدودیت درپروتکل وجود داشت؛اکنون پیامد آن صریح ثبت می‌شود.
+
+من موفقیت رفتاری این آزمون را تضمین نکرده بودم؛ولی فرضِ کفایت engine-onlyبرای عبورsanityاکنون ردشده و به‌عنوان راه‌حل محصول پذیرفته نمی‌شود.
+
+## تصمیم بعدی، بدون ادعای اجرا یا حل
+- این آداپتور به محصول راه پیدا نمی‌کند؛publish،mergeیاexportجدید انجام نمی‌شود.
+- اینrecipeبلندتر نمی‌شود و هیچ ادعای کیفیت فارسی/تعمیم/حفظreplayنداریم.
+- آزمون بعدی باید همان مسئلهٔ شش‌نمونه‌ای را با supervisionهم‌زمانِ engine/query/ساختار،وپایش تولیدآزاد درهمان نقاط بررسی کند؛تا معلوم شود می‌توان فیت موتور را **همراه با**حفظفراخوان سالم به دست آورد یا نه. پروتکل و هزینهٔ آن باید قبل از اجرا قفل شود؛هنوز این آزمون اجرا نشده وrecipeآن قطعی نشده است.
+- صرفاً کاهش NLL یا موفقیت conditionalfit دیگر ملاک عبور نیست؛معیار دوگانهٔرفتاری حفظ می‌شود. هیچگیت قبلی Golden/پایلوت‌های محصول تغییر نکرد.
+
+## ذخیره و صحت شواهد
+ران: https://github.com/alisport1384/AAIP2/actions/runs/47422327356
+
+draftجدا469699495:microfit-before،microfit-midpoint(گام۲۴)،microfit-evidenceوmicrofit-adapterهمراهSHA256. اندازه وchecksumفایل‌های نهایی دانلودشده بررسی وreportدرفت باartifactیکسان شد. checkpointoptimizerوTorchRNGدارد؛exactresumeآزموده نشده است.
+
+شواهد محلی:`microfit/microfit/report.json`،`summary.json`،`trace.json`،TFهای مرحله‌ای وfree-step-0/48. کد/پروتکل در`experiments/microfit_v1/`قابل‌ردیابی‌اند. گزارشمرکزی واحد`ACTIVITY-AND-CHECKPOINT-fa.md` تکمیل می‌شود. هر225تستCIواقعاًپاسشد؛محلی۱تستpassو۱torch-testskipبود وskipبه‌عنوانpassجا زده نشد.
+
+این مرحله فقط تشخیص هستهٔ انتخاب ابزار است؛تکمیل محصول،DPO،آداپتورچالشگر،داوری/ثبت دانش یا تضمین۳۲بیت نیست. مخزنمبدأ،وزن اصلی وdraftهایقبلی تغییر نکردند. در پایان هیچrunفعالی باقی نیست.
+
+## منابع این نوبت
+https://github.com/cs231n/cs231n.github.io/blob/master/neural-networks-3.md
+https://huggingface.co/docs/peft/en/developer_guides/lora
+https://arxiv.org/abs/2004.02709
+https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+https://arxiv.org/html/1905.10617.pdf
+https://arxiv.org/abs/2401.05605
+
+### چک‌پوینت گام‌به‌گام پایان درخواست
+۱. درخواست ادامه و شروط پژوهش/ثبت از گزارش خوانده و حفظ شد.
+۲. جستجوی اولیه،مثال نقض تعمیم و پژوهش مجدد انجام شد؛فقطscopeتشخیصی پذیرفته شد.
+۳. پروتکل/کد/گیت قبل از نتیجهcommit85c54faشد؛یکdraft469699495ویکdispatch انجام شد.
+۴. run47422327356تاپایانcompleted/failureپایش؛225تستpassو48گامواقعی تمام شد.
+۵. conditionalfitپاس،freefitرد؛علترد و نمونه‌های قالب خراب ثبت شد.
+۶. traceگرادیان/updateتمام گام‌ها وtimelineTFبازبینی شد؛checksum/اندازه و برابریreportتأیید شد.
+۷. پژوهش مجدد پس از رد رفتاری و محدودیت نبودآداپتورگام۸ثبت شد؛هیچموفقیتزودهنگام‌نامعلومیادعا نمی‌شود.
+۸. نتیجهدرAAIP2ثبتوpushمی‌شود؛فقطپیشنهادآزمونبعدی،بدونpublish/exportیاادعایحلکیفیت؛مبدأووزناصلبدونتغییر.
+
+
+## درخواست جدید: انتقال گزارش واحد به docs و ادامهٔ آزمون محافظت‌شده
+کاربر تأکید کرد: نتیجه، نه حدس؛ جستجوی وب پیش از هر مرحله؛ تلاش برای رد با مثال نقض و بازپژوهی پس از رد؛ ابتدا خواندن گزارش موجود، سپس تکمیل همان Activity and Checkpoint با همهٔ فعالیت‌ها، علل رد/تأیید و چک‌پوینت مرحله‌به‌مرحله؛ فایل در پوشه docs پوش شود.
+۱. پیش از بررسی فایل، CS231n دربارهٔ sanitycheckفیت کوچک و محدودیت تعمیم دوباره جستجو شد.
+۲. مسیر docsبرای گزارش موجود بررسی شد؛ چنین فایلی وجود نداشت. تعدادخطوط و آخرین تصمیم‌های گزارش موجود خوانده شد؛کدmicrofit نیز خوانده شد.
+۳. تمام تاریخچهٔ همان گزارش بدون حذف به docs/ACTIVITY-AND-CHECKPOINT-fa.mdکپی و برابریSHA256تأیید شد؛برای جلوگیری از دوگزارش مستقل،مسیر قبلی workspace اکنون symlinkبه همین فایل است. اسکن الگوهای credential پیش از افزودن بهgit پاس شد؛هیچ مقدار credential چاپ یا ثبت نشد.
+۴. تصمیم بعدی: microfitباsupervision موتور/query/ساختار،ذخیرهٔ وزن+خروجی آزاد در هر نقطهٔ پایش؛ پروتکل قبل از اجرای ران ثبت خواهد شد. هنوز نتیجه‌ای از آزمون جدید نداریم.
+۵. این commit صرفاً انتقال گزارش و ثبت درخواست است؛در مخزن مبدأ تغییری نیست. پوش موفق با شناسهٔ واقعی در چک‌پوینت بعدی ثبت می‌شود.
+
+### خطای اجرایی انتقال docs
+commit/push نخست قبل از ایجاد commit شکست خورد: هویت Git وoriginدرconfigمحلی موجود نبود. پس از جستجوی رسمیgit-config،هویت آخرینcommitفقطدرهمینrepoبازنشانی وoriginفقطبهAAIP2افزوده شد؛این تغییر تنظیمات مخزن مبدأ را دست نمی‌زند. وضعیت احراز هویت جدا بررسی شد؛فقدان مجوز را نباید موفقیت push جا زد.
