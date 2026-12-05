@@ -1,0 +1,32 @@
+# ممیزی همسان تبار مدل — stock / پروژه پیش۱۱۰ / پروژه پس۱۱۰
+
+## درخواست و مرز
+کاربرصریحاًنتیجه،جستجویوبپیشهرمرحله،تلاشبرایردبامثالنقضوبازپژوهیپسازرد،گزارشهرکار/دلیلشکستودرخواست/تصمیممرحله‌به‌مرحلهدرهمانActivityandCheckpointدرdocsوpushراخواست. گزارشقبلیابتداخواندهشد؛اینمرحلهبه‌جایtrainتکراری،ابهامدربارهوزنمبنارامی‌سنجد. هیچادعایتکمیلمحصولوجودندارد.
+
+درپایلوت‌هایقبلی«base»دraft468938755/merged-fp16بود،**نهstockQwen**. prepareکدaaip2_runاصلF16GGUFآموزش‌دیدهٔAAIPsource_run47283644993رابهHFبرگرداند؛سپسAAIP2خودش۱۱۰updateاضافهوmergeکرد. قبل110ازbase-hf.tarوبعد110ازmerged-fp16.tarهمانdraftگرفته‌می‌شوند. قدیمی‌بودنمشکلخودبه‌خودازایننسبثابتنیست؛قیاسواقعیلازماست.
+
+## پژوهش و مثال نقض
+HFrevision/modelcardپیشعملخواندهشد؛pinمدلstockهمانrevisionرسمیمورداستفادهبرایtokenizerدرکدقدیم7ae557604adf67be50417f59c2c2f167def9a775استوبامتاباکسAPIواقعیوجودمدل/shaوفایلsafetensorsتأییدشد.
+مثالنقض«stockحتماًبهتراست»این‌استکهپروژهممکن‌استمهارتابزارگرفتهباشدولیادستورازدستدادهباشد. بعداینرد،2401.05605بازپژوهیشد؛سنجه‌هاجداوقیاسpairedنمونه‌به‌نمونهقفلشدند. مقالهرویLlamaاست،علتخاصQwenمارااثباتنمی‌کند. مدلکارتهمفهرستچندزبانهراگواهقبولیفارسیماقرارنمی‌دهد.
+مثالنقض«فقطpromptیکسان،مقایسهکافیاست»تفاوتgeneration_configذخیره‌شدههرمدلاست؛مستندGeneration4.57.1بازپژوهیشد. هرgenerationازGenerationConfigتازهٔمشترکباuse_model_defaults=Falseاست،نهپیش‌فرضمدل.
+
+## شرایط مشترک
+سهشرطهرکدام۶۰generationتازه،کل۱۸۰وصفرupdate. همهCPUfp32چهارthread،eagerattention،greedybeam1,usecache،repetitionpenalty1.0؛eos/bos/padهمانtokenizerرسمیpinned،GenerationConfigازصفرباmodeldefaultsخاموش. cap۱۹۲route/controlو۶۴literal. inputidsبرایهرردیفیکبارساختهوعیناًبههرسهوزنداده‌شدهوhashثبت می‌شود. نهprompt/aliasسوییپونهتغییرschema/Golden،نهافزودنadapter،نهactualsearch،نهتعویضخودکارپایهیاexport/publish.
+
+tokenizerدرهمهشرایطمشترکاست؛stockازBF16ومدل‌هایپروژهٔF16بهدقتfp32لودمی‌شوند. بنابراینstock→sourceشاملتاریخچهٔآموزشوتبدیل/گردکردنهمهست؛اثرواحدآموزشصرف،GGUFیاroundingجدا‌سازینمی‌شود. source→mergedشامل۱۱۰update+merge/roundingاست،نهمداخلهٔ۱۰۰٪خالصیکمتغیر. مدل‌هابهصورتتوالیload/deleteمی‌شوند،فایلوزنSHA256ومنبعشانثبت می‌شود؛آرشیوهایپروژهباشاrestoration،هرmodelقبل/بعدversion/grad/requiresgradچکمی‌شود.
+
+## درخواست‌ها و scoring
+۲۴heldrouteازnativequeryقدیمی،۱۲controlبدونابزارازبستهدوزبانهقدیمی،۲۴instructionmatrixقدیمی(بدونTOOLS). هرمدل۳۰FA/۳۰EN. همهقبلاًdevelopmentاند،محرمانه/مستقل/بکرنیستند؛قابلیتعمومییاآزمونجامعفارسیادعانمی‌شود. هر۶موتورهمزماندرTOOLSroute/controlموجودند؛controlدرحضورتعریفابزارنبایدبی‌دلیلtoolcallبدهد.
+
+scorerrouteهمانvalidate+exactlyonecall+enginecorrect+queryaliasقدیمی؛literalexactقدیمیباهماننرمال‌سازی؛controlJSON/answerمقایسهقدیمی. قالبمعتبرجایمعنایدرستنمی‌نشیند. capfailثابت. scorerهم‌ارزباقدیمی‌هاست،اماکنترلgenerationپیش‌فرضدرایناuditعمداًیکسان‌سازی‌جدیدشده؛امتیازجدیدراباامتیازقدیمیبه‌عنوانقیاس۱۰۰٪همسانقابلمعاملهنمی‌دانیم.
+
+## تصمیم‌های پیش از نتیجه
+امتیازهردسته/زبان/وظیفهجدا؛دوگذارstock→sourceوsource→mergedفهرستlost/gainedپاسنمونه‌به‌نمونهدارند. درصورتافتآموزش‌دیدهنسبتبهقبلی،صرفاًافترویهماندرخواست‌هاگزارشمی‌شود؛تک‌علتیاافتهمهقابلیت‌هاادعانمی‌شود. حتیبهترینمدلاین۶۰نمونهمجوزانتشاریاتغییرخودکارپایهنمی‌گیرد. هدفانتخابگامبعدبراساسشواهدپایه،نهبازتعریفموفقیتکلپروژه‌است.
+
+سقفworkflow۹۰دقیقه؛نهآموزشازصفرنهresume. evidenceهرمدلبعدخودآنذخیرهودردraftجدابعدآخریگزارشنهایی؛rawبعدهرنمونهwriteمی‌شود. هیچکارمحصولیDPO/challenger/داوری/حافظه/۳۲بیتبااینرانتکمیلنمی‌شود.
+
+منابع:
+https://huggingface.co/docs/transformers/model_sharing
+https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
+https://arxiv.org/abs/2401.05605
+https://huggingface.co/docs/transformers/v4.57.1/en/main_classes/text_generation

@@ -1,0 +1,31 @@
+name: AAIP2 matched foundation lineage audit CPU
+on:
+  workflow_dispatch:
+    inputs:
+      audit_release_id:
+        type: string
+        required: true
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      AUDIT_RELEASE_ID: ${{ inputs.audit_release_id }}
+      PYTHONPATH: src
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - run: PYTHONPATH=src pytest -q
+      - name: Stock and before-after110 matched inference
+        run: python scripts/aaip2_foundation_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foundation-audit-evidence
+          path: public_reports/
