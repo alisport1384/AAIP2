@@ -1751,3 +1751,8 @@ https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-w
 https://docs.github.com/en/rest/releases/assets
 https://arxiv.org/abs/2010.03017
 https://arxiv.org/abs/2606.05613
+
+## ادامه طبق تأکید مجدد کاربر: اندازه‌گیری بدون update
+۱. درخواستجدید:نتیجه‌نهحدس،وبقبلهرمرحله،ردبامثالوبازپژوهی،همهفعالیت‌وعلت/شکستوفرایندتصمیمدرگزارشActivityandCheckpointموجودداخلdocs. پیشخواندنگزارشPCGradوب‌پژوهیشد؛آخرینگزارش/تصمیمnativeخواندهشد.
+۲. PyTorchautogradپیشپیاده‌سازیپژوهششد؛گرادیانمحاسبهشودولیoptimizer/stepنباشد. فرض«cosمنفیعلتقطعیافتانگلیسی»بامثالFA=(۱،۰)،EN=(-۱،۲)،direct=(۲،۲)ردشد؛سپسPCGradبازپژوهیشدوتفسیرمحدودنگهداشتهشد. تستآنهمهdotهایmixمثبتباتعارضیکزوجراتأییدمیکند.
+۳. تصمیم:copy۱۲پرسشفارسیبرbaseودوadapterبدونTOOLS،جداازگرادیان۳گروه۶تاییدردوadapterباcommonnativeobjective. فقطاندازه‌گیری،هیچupdate/PCGrad/weightpublish؛پروتکلexperiments/copy_gradient_v1/PROTOCOL-fa.mdقبلنتیجهقفل. ۲تستمحلیpassوسینتکسpass؛CIواقعیالزامی. اگرcopyپاسهمتضمینرفتارابزارنیست؛گرادیان۱۸ردیفتوضیحعلّیکلtrainنیست.
