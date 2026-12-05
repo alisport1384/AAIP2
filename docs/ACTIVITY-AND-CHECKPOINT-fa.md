@@ -2031,3 +2031,10 @@ https://arxiv.org/abs/1606.09282
 منابع: https://huggingface.co/docs/transformers/chat_extras ؛ https://huggingface.co/docs/transformers/chat_templating_writing ؛ https://scikit-learn.org/stable/common_pitfalls.html
 ۷. اولینcommit/push به‌علت نبودن useridentity وorigin درتنظیم محلی شکست خورد، نه تست/مدل. پس وبGitremotes، تنظیم محلی هویت عامل وoriginهمانAAIP2 دوباره برقرار شد؛ هیچ credential درcode/commit/report درج نشد. تلاش قبلی commitایجاد نکرده بود؛ pushموفق فقط پس دریافت نتیجه اعلام می‌شود.
 ۸. commitمحلی ساخته شد ولی pushدوم به‌علت نبود احراز هویتHTTPS با could not read Username شکست خورد؛ دراینمحیط اعتبارنامهٔ قبلی در دسترس Git نیست. بنابراین این تغییرات هنوز remoteنیستند و موفقیت push ادعا نمی‌شود. برای ادامهٔ push دسترسی معتبر لازم است؛ هیچrunجدیدی dispatch نشده است.
+
+## ادامه با دسترسی مجدد و پروتکل پیش‌قفل prompt/schema۲×۲
+۱. کاربر دسترسی ارائه کرد و«ادامه»خواست. پیشفعالیت مستندGitcredentials وب‌پژوهی ومرجع موجودخواندهشد. credentialفقطدرمسیرخصوصیخارجrepoاست؛ هیچمقدارآنثبتنشد. pushقبلاًناموفقf3debfe اینبارواقعاًموفقشد؛ مانعپوشگزارشقبلیرفعشد.
+۲. قبلطراحیHFtooluseبازپژوهی؛ مثالنقضfullschema=فقطdescriptionاین‌است‌کهfullکلیدهای دیگری هم دارد. پس بهcompactفقطdescriptionهایهمانقراردادoverlayشد؛ تستحذفdescriptionبرابریساختاری،required/enum/نام/عدمنشتابزارwriteراپاسکرد. برخلافطرحاولیهfullمستقیمواردمقایسه نمی‌شود. اثرطول/معناهمچنانجدا‌نیست.
+۳. پروتکل۲×۲مکتوب،چهارسلول×۶۰fresh=۲۴۰،صفرupdate رویبعد۱۱۰؛دستورافزودهعمومی وبدونموضوع/برچسبخاص. literalبدونtoolsکنترلمنفیدوعاملschemaباinputhash/outputاست. scorer/cap/configقبلیثابت. دوباره‌گرفتنbaselineبرایمقایسههمسانوضرورتگزارشاگراختلافبودثبتشد.
+۴. ۲تستspecتازه+۳diagnostic+۲foundation،کل۷محلیpass وcompilepass. اینهانتیجهCIremoteنیستند. پروتکل/کد/workflow۱۱۰دقیقهپیشdispatchپوشمی‌شوند؛ هنوزنتیجهمدلنامعلوم،هیچtrain/تعویضbase/انتشارنداریم. بعدوبGitHubdispatch،draftمجزاوفقطیکdispatchوپایشتاتماماجراخواهدشد.
+منابع: https://git-scm.com/docs/gitcredentials ؛ https://huggingface.co/docs/transformers/chat_extras ؛ https://huggingface.co/docs/transformers/chat_templating_writing ؛ https://docs.github.com/en/rest/actions/workflows
