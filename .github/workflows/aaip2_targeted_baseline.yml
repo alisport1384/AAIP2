@@ -1,0 +1,27 @@
+name: AAIP2 targeted development baseline CPU
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      PYTHONPATH: src:scripts
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - name: Full regression in pinned CPU environment
+        run: pytest -q
+      - name: Fresh frozen-checkpoint inference (no training)
+        run: python scripts/aaip2_targeted_baseline.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: targeted-baseline-evidence
+          path: public_reports/targeted-baseline/
