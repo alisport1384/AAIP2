@@ -1,0 +1,7 @@
+# پروتکل پیش از نتیجه: guarded microfit v1
+فقطAAIP2؛آزمونتشخیصی،نهکاندیدانتشار. همان۶نمونهEnglishairpollutionازbuild،هرengineیکبار؛همانbase468938755وseed42،freshqvLoRAr8alpha16drop0CPUfp32،AdamWlr.001wd0clip1ثابت،۴۸fullsixupdateبدونreplay. تنهاتفاوتآموزشی باآزمونقبلی،lossاست:میانگین۶نمونه از .5engineCE+.25queryCE+.25restCEرویتمامvocabulary،شاملتمامتوکن‌هایassistantمجازوEOS. اینیکمقایسهٔزوجیseedواحداست،نهاثباتآماری.
+پایشTFوتولیدآزاددر۰/۸/۱۶/۲۴/۳۲/۴۰/۴۸؛ذخیرهadapter+optimizer+TorchRNGوevidenceبرایهرنقطهپسازآموزش؛exactresumeادعانمی‌شود. ۴۸گامثابت،بدونتوقفیاانتخابپسینیوزن؛بودجهworkflow۹۰دقیقه،CPU۴thread.
+معیارازپیش‌قفل‌شده:درهرsnapshot،conditional۶/۶firstenginetokenباmeanengineNLL≤.1؛هم‌زمانfree۶/۶passedوenginecorrectوبدونcapدرgreedy۱۹۲. گزارشموفقیتنهاییوجداگانهوجودsnapshotموفق؛هیچکدامreleaseapprovalنیست. همهsnapshotهاعرضهمی‌شوند؛انتخاببهتریننقطهتعمیممحسوبنمی‌شود. scorerاصلیGoldenدست‌نخورده؛queryترم‌محورمعادلکیفیتواقعیجستجونیست.
+مثالنقض:engine/query/rest=(۴،۱،۱)به(۱،۳،۱)باعثکاهشlossاز۲٫۵به۱٫۵می‌شودولیqueryبدترشده؛پسکاهشobjectiveقبولی نیست. پسازردادعایتضمین،PCGradدوبارهجستجوشد؛تعارضگرادیاناینمدلاندازه‌گیرینشدهوPCGradاضافهنشد. معیاررفتاریجداگانهحفظشد.
+منابعپیشازاجرا:https://docs.pytorch.wiki/en/generated/torch.nn.CrossEntropyLoss.html ؛ https://arxiv.org/abs/2001.06782 ؛ https://docs.github.com/en/rest/actions/workflows
+اگرردشد:تمدید/sweep/exportخودکارممنوع؛شکستوشواهدثبتشود،نهتکراربینهایتهمینrecipe. اگرپاسشد:صرفاًtinyfit؛بدونادعایفارسی/تعمیم/replayretention،ابتداپروتکلگیتبعدی.
