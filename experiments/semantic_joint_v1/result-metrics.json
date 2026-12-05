@@ -1,0 +1,319 @@
+{
+  "run_id": 47502842981,
+  "workflow_id": 441843589,
+  "draft_id": 470176764,
+  "code_commit": "27312cf",
+  "ci_passed": 241,
+  "ci_warnings": 5,
+  "steps": 48,
+  "training_seconds": 1804.3833671509997,
+  "seconds": 3083.5432276750003,
+  "gates": {
+    "train_route": true,
+    "train_direct": true,
+    "held_route": false,
+    "controls": true,
+    "retention_floor": false,
+    "retention_no_lost_base": false,
+    "auxiliary_semantic": false,
+    "legacy_route": false
+  },
+  "pilot_passed": false,
+  "lost_baseline_controls": [],
+  "lost_baseline_retention": [
+    "retention-v1-wetland-en-3",
+    "retention-v1-coast-fa-3",
+    "retention-v1-insect-fa-0",
+    "retention-v1-garden-fa-3"
+  ],
+  "before": {
+    "train_route": {
+      "total": 12,
+      "passed": 1,
+      "engine_correct": 3,
+      "valid": 11,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 1
+    },
+    "train_direct": {
+      "total": 6,
+      "passed": 2,
+      "engine_correct": 0,
+      "valid": 1,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    },
+    "held_route": {
+      "total": 24,
+      "passed": 2,
+      "engine_correct": 4,
+      "valid": 24,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    },
+    "controls": {
+      "total": 12,
+      "passed": 3,
+      "engine_correct": 0,
+      "valid": 1,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 3
+    }
+  },
+  "after": {
+    "train_route": {
+      "total": 12,
+      "passed": 10,
+      "engine_correct": 10,
+      "valid": 12,
+      "cap_hits": 0,
+      "fa_passed": 5,
+      "en_passed": 5
+    },
+    "train_direct": {
+      "total": 6,
+      "passed": 5,
+      "engine_correct": 0,
+      "valid": 0,
+      "cap_hits": 0,
+      "fa_passed": 2,
+      "en_passed": 3
+    },
+    "held_route": {
+      "total": 24,
+      "passed": 8,
+      "engine_correct": 8,
+      "valid": 22,
+      "cap_hits": 0,
+      "fa_passed": 3,
+      "en_passed": 5
+    },
+    "controls": {
+      "total": 12,
+      "passed": 8,
+      "engine_correct": 0,
+      "valid": 0,
+      "cap_hits": 0,
+      "fa_passed": 3,
+      "en_passed": 5
+    }
+  },
+  "legacy_before": {
+    "held_route": {
+      "total": 24,
+      "passed": 2,
+      "engine_correct": 5,
+      "valid": 24,
+      "cap_hits": 0,
+      "fa_passed": 0,
+      "en_passed": 2
+    }
+  },
+  "legacy_after": {
+    "held_route": {
+      "total": 24,
+      "passed": 7,
+      "engine_correct": 9,
+      "valid": 22,
+      "cap_hits": 0,
+      "fa_passed": 4,
+      "en_passed": 3
+    }
+  },
+  "aux_before": {
+    "en/extract": {
+      "total": 12,
+      "exact": 12,
+      "cap_hits": 0
+    },
+    "en/intent": {
+      "total": 12,
+      "exact": 2,
+      "cap_hits": 0
+    },
+    "fa/extract": {
+      "total": 12,
+      "exact": 0,
+      "cap_hits": 10
+    },
+    "fa/intent": {
+      "total": 12,
+      "exact": 1,
+      "cap_hits": 9
+    }
+  },
+  "aux_after": {
+    "en/extract": {
+      "total": 12,
+      "exact": 12,
+      "cap_hits": 0
+    },
+    "en/intent": {
+      "total": 12,
+      "exact": 6,
+      "cap_hits": 0
+    },
+    "fa/extract": {
+      "total": 12,
+      "exact": 5,
+      "cap_hits": 0
+    },
+    "fa/intent": {
+      "total": 12,
+      "exact": 4,
+      "cap_hits": 0
+    }
+  },
+  "retention_before": {
+    "with_tools/en/echo": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 1
+    },
+    "with_tools/en/extract": {
+      "total": 8,
+      "exact": 5,
+      "cap_hits": 0
+    },
+    "with_tools/fa/echo": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 4
+    },
+    "with_tools/fa/extract": {
+      "total": 8,
+      "exact": 1,
+      "cap_hits": 4
+    },
+    "no_tools/en/echo": {
+      "total": 8,
+      "exact": 4,
+      "cap_hits": 0
+    },
+    "no_tools/en/extract": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 0
+    },
+    "no_tools/fa/echo": {
+      "total": 8,
+      "exact": 6,
+      "cap_hits": 0
+    },
+    "no_tools/fa/extract": {
+      "total": 8,
+      "exact": 4,
+      "cap_hits": 0
+    }
+  },
+  "retention_after": {
+    "with_tools/en/echo": {
+      "total": 8,
+      "exact": 8,
+      "cap_hits": 0
+    },
+    "with_tools/en/extract": {
+      "total": 8,
+      "exact": 6,
+      "cap_hits": 0
+    },
+    "with_tools/fa/echo": {
+      "total": 8,
+      "exact": 8,
+      "cap_hits": 0
+    },
+    "with_tools/fa/extract": {
+      "total": 8,
+      "exact": 5,
+      "cap_hits": 0
+    },
+    "no_tools/en/echo": {
+      "total": 8,
+      "exact": 8,
+      "cap_hits": 0
+    },
+    "no_tools/en/extract": {
+      "total": 8,
+      "exact": 7,
+      "cap_hits": 0
+    },
+    "no_tools/fa/echo": {
+      "total": 8,
+      "exact": 6,
+      "cap_hits": 0
+    },
+    "no_tools/fa/extract": {
+      "total": 8,
+      "exact": 3,
+      "cap_hits": 0
+    }
+  },
+  "checksums": [
+    {
+      "name": "joint-before.tar",
+      "asset_id": 836057483,
+      "bytes": 716800,
+      "sha256": "9a7f05873cac42c93a8333a8159a33b78f11032714ccb79ed989cd4b3d0acab1",
+      "verified": true
+    },
+    {
+      "name": "joint-evidence.tar",
+      "asset_id": 836161973,
+      "bytes": 1361920,
+      "sha256": "5da9c120865be18a0591dc8069b6e625b2aae83129451e70ebc147da3d2cd943",
+      "verified": true
+    },
+    {
+      "name": "joint-progress-24.tar",
+      "asset_id": 836098709,
+      "bytes": 727040,
+      "sha256": "6e98a83ca8d949379cee4940a2015ff074af66263408a0ab72a42a16ab670c50",
+      "verified": true
+    },
+    {
+      "name": "joint-progress-48.tar",
+      "asset_id": 836140332,
+      "bytes": 727040,
+      "sha256": "d94d1beda2e4e637b72cc8d6c472f1542ea52f93dc5938f74a34221b5762c4a5",
+      "verified": true
+    },
+    {
+      "name": "joint-step-24.tar",
+      "asset_id": 836098646,
+      "bytes": 6604800,
+      "sha256": "f594d1f6f3d8ad32308dc6d29535102a2e8abf3847a629e0892a67229bcde11d",
+      "verified": true
+    },
+    {
+      "name": "joint-step-48.tar",
+      "asset_id": 836140269,
+      "bytes": 6604800,
+      "sha256": "1dda94c7c45088eae9dca3ff274dae47879c101ea46c28e85fcf82521e70266a",
+      "verified": true
+    }
+  ],
+  "artifact_draft_report_identical": true,
+  "release_approved": false,
+  "posthoc_descriptive_error_decomposition_not_new_gate": {
+    "after": {
+      "total": 24,
+      "valid_single": 22,
+      "query_correct_valid_single": 21,
+      "wrong_engine_correct_query": 13,
+      "correct_engine_wrong_query": 0,
+      "both_correct": 8
+    },
+    "legacy_after": {
+      "total": 24,
+      "valid_single": 22,
+      "query_correct_valid_single": 18,
+      "wrong_engine_correct_query": 11,
+      "correct_engine_wrong_query": 2,
+      "both_correct": 7
+    }
+  }
+}
