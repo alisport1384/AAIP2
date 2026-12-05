@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "route": 96,
+    "extract": 96,
+    "intent": 96,
+    "direct": 24,
+    "echo": 32,
+    "held": 24,
+    "auxheld": 48
+  },
+  "sha256": {
+    "auxheld.jsonl": "8f1a0e9796ffdaeebaa1672be760bcfe6747ab0438ec6f6b9972425470e7fee6",
+    "echo.jsonl": "00cc8b245c6d28f86d1c4fb6eb2a4d54142f5248f96d07f09e5976708908de1f",
+    "direct.jsonl": "954cdbd807635d64a1af1570736cef1eba33d1e7cb559407b9a87bd65e722a8e",
+    "held.jsonl": "0646334fe84765ec8edfe2f8f6349360c378050987f80a736f629938d61ef425",
+    "extract.jsonl": "b5ce58bf1fdf9a6ea4f4d14153d386c60f28e6649ebe46112f5df41d5ed588d8",
+    "route.jsonl": "ad0e13b0966664926229c18e7afa629a8bc40e00c37d9e3f56ec91c6df089729",
+    "intent.jsonl": "c137da81490391cc5599844039bec1030b6c64c4afde927b234af3265e08f2cf"
+  },
+  "synthetic": true,
+  "independent_review": false,
+  "release_approved": false
+}
