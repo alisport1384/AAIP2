@@ -22,6 +22,23 @@ def latest(store,prefix):
   if m and n+'.sha256' in names:out.append((int(m[1]),n))
  return max(out) if out else None
 
+class IndexedJSONL:
+ """Index LF-delimited UTF-8 records without splitting Unicode inside strings.
+ Keep only byte offsets in RAM; load just the actual optimizer batch.
+ """
+ def __init__(self,path):
+  self.path=Path(path);self.offsets=[]
+  with self.path.open('rb') as f:
+   while True:
+    offset=f.tell();line=f.readline()
+    if not line:break
+    if line.strip():self.offsets.append(offset)
+ def __len__(self):return len(self.offsets)
+ def __getitem__(self,index):
+  if isinstance(index,slice):return [self[i] for i in range(*index.indices(len(self)))]
+  with self.path.open('rb') as f:
+   f.seek(self.offsets[index]);return json.loads(f.readline())
+
 def main():
  set_seed(42);torch.set_num_threads(4);torch.set_num_interop_threads(1);assert not torch.cuda.is_available()
  REPORT.mkdir(parents=True,exist_ok=True);WORK.mkdir(parents=True,exist_ok=True)
@@ -29,7 +46,7 @@ def main():
  stage=os.environ.get('ULTIMATE_STAGE','core_sft');assert stage in STAGES
  meta=json.loads((DATA/'manifest.json').read_text());kind='pairs' if stage.endswith('dpo') else ('critic' if stage=='critic_sft' else 'core')
  path=DATA/(kind+'.jsonl');assert sha256(path)==meta['files'][kind]
- data=[json.loads(l) for l in path.read_text().splitlines()];is_dpo=stage.endswith('dpo')
+ data=IndexedJSONL(path);assert len(data)==meta['counts'][kind];is_dpo=stage.endswith('dpo')
  # All acquired SFT rows once; all available offline pairs once. No artificial pilot cap.
  accum=1 if is_dpo else 4;total=math.ceil(len(data)/accum)
  identity=hashlib.sha256(json.dumps({'stage':stage,'data_sha':meta['files'][kind],'total':total,'accum':accum,'recipe':'ultimate-cpu-v1'},sort_keys=True).encode()).hexdigest()
@@ -109,7 +126,7 @@ def main():
   opt.step();end=step+1
   trace.append({'step':end,'losses':losses,'gradient_norm':grad,'seconds':time.monotonic()-clock});write(REPORT/(stage+'-trace.json'),trace);print('ULTIMATE_UPDATE',stage,end,total,losses,grad,flush=True)
   stopping=time.monotonic()-clock>budget
-  if end%8==0 or end==total or stopping:persist(end)
+  if end==1 or end%8==0 or end==total or stopping:persist(end)
   if stopping:break
  result={'stage':stage,'start_step':start,'end_step':end,'total_updates':total,'updates_this_segment':end-start,'stage_complete':end==total,'quality_certified':False};write(REPORT/(stage+'-result.json'),result)
  if end==total:
