@@ -1,0 +1,36 @@
+{
+  "archive": "core_sft-000001.tar",
+  "bytes": 76861440,
+  "sha256": "d33d24c5c5d8603efc128cc1aafbbb7ec4b5dfc71e195cef661c989b6640809b",
+  "checksum_matches": true,
+  "step_verified_without_unpickling": 1,
+  "optimizer_and_rng_keys_present": true,
+  "finite_f32_tensors": 392,
+  "elements": 5046272,
+  "plan": {
+    "stage": "core_sft",
+    "rows": 17945,
+    "total_updates": 4487,
+    "start_step": 0,
+    "identity": "191b0289bee44bef404427870739fca94ab0eed12b8cd170a0b9719b8c8275bd",
+    "accumulation": 4,
+    "lr": 6e-05,
+    "cpu_only": true,
+    "evaluations_requested": false,
+    "base": "Qwen/Qwen3-0.6B",
+    "reference": null,
+    "curriculum": {
+      "core": 17945,
+      "critic": 3358,
+      "pairs": 3229
+    },
+    "quality_certified": false,
+    "final_core_quantization_target": "Q4_K_M",
+    "critic_rank": 4,
+    "recipe": "offline DPO, not on-policy DPO"
+  },
+  "quality_evaluation": false,
+  "limitations": [
+    "Checkpoint integrity and actual step-state evidence; not semantic quality certification."
+  ]
+}

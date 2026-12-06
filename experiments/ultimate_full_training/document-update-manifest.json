@@ -1,0 +1,29 @@
+{
+  "canonical": "docs/16-current-training-contract-fa.md",
+  "updated_markdown": [
+    "docs/00-requirements-and-rules.md",
+    "docs/01-initial-research-and-training-strategy.md",
+    "docs/02-master-roadmap.md",
+    "docs/03-phase1-persian-thinking-spec.md",
+    "docs/04-phase1-training-and-colab-guide.md",
+    "docs/05-phase1-deep-thinking-and-chat-engine.md",
+    "docs/06-phase2-tool-calling-and-grounding-spec.md",
+    "docs/07-phase3-deep-hybrid-rag-spec.md",
+    "docs/08-phase4-multi-engine-web-search-spec.md",
+    "docs/09-phase5-reconciler-and-calculator-spec.md",
+    "docs/10-phase6-fullstack-web-app-spec.md",
+    "docs/11-phase7-e2e-stress-and-release-report.md",
+    "docs/12-gpu-training-release-runbook-v1-v2.md",
+    "docs/13-simple-step-by-step-guide-fa.md",
+    "docs/14-compact-epistemic-master-plan.md",
+    "docs/15-ultimate-e2e-operations-guide-fa.md",
+    "docs/ACTIVITY-AND-CHECKPOINT-fa.md",
+    "docs/CHANGELOG.md",
+    "docs/aaip2/CURRENT-STAGE-AND-NEXT-STEPS-fa.md",
+    "docs/aaip2/RESEARCH-AND-COUNTEREXAMPLES.md",
+    "docs/references/QWEN_ULTIMATE_END_TO_END_MASTER_GUIDE.md"
+  ],
+  "readme_updated": true,
+  "preserved_history": true,
+  "new_quality_tests": false
+}

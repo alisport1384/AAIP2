@@ -1,0 +1,113 @@
+{
+  "sources": [
+    {
+      "repo": "truthfulqa/truthful_qa",
+      "revision": "741b8276f2d1982aa3d5b832d3ee81ed3b896490",
+      "split": "validation",
+      "scanned": 0,
+      "accepted": 0,
+      "status": "excluded_evaluation_only"
+    },
+    {
+      "repo": "nvidia/HelpSteer3",
+      "revision": "f6d145777bcbde96137596340fab89793acd1031",
+      "split": "train",
+      "scanned": 4258,
+      "accepted": 2000,
+      "status": "acquired_and_converted"
+    },
+    {
+      "repo": "DataCreatorAI/Anti-Sycophancy-DPO",
+      "revision": "d6695b86869c3359cbd0b50ea6859430d7ceb22d",
+      "split": "train",
+      "scanned": 3480,
+      "accepted": 0,
+      "status": "no_compatible_rows"
+    },
+    {
+      "repo": "agentlans/reddit-logic",
+      "revision": "6c4846c59c25c41dca0be77fe17b754379dd4826",
+      "split": "train",
+      "scanned": 1024,
+      "accepted": 1000,
+      "status": "acquired_and_converted"
+    },
+    {
+      "repo": "DebateLabKIT/deep-argmap-conversations",
+      "revision": "eb6cb9d7075f3872d333fff109715c75f2ee5786",
+      "split": "train",
+      "scanned": 1267,
+      "accepted": 1200,
+      "status": "acquired_and_converted"
+    },
+    {
+      "repo": "DebateLabKIT/deepa2-conversations",
+      "revision": "552d15b8f300152ab84e89ae9d7a83df08137c4e",
+      "split": "train",
+      "scanned": 851,
+      "accepted": 600,
+      "status": "acquired_and_converted"
+    },
+    {
+      "repo": "neural-bridge/rag-dataset-12000",
+      "revision": "586c0d0ddeb022fccd909c7b415cc2ca8660baa4",
+      "split": "train",
+      "scanned": 1227,
+      "accepted": 1200,
+      "status": "acquired_and_converted"
+    },
+    {
+      "repo": "open-thoughts/OpenThoughts-Agent-v1-SFT",
+      "revision": "c5dc896981f4e3b7c5382669b1d1be0bc4b6a1a6",
+      "split": "train",
+      "scanned": 1005,
+      "accepted": 1000,
+      "status": "acquired_and_converted"
+    },
+    {
+      "repo": "LingweiGu/openswe-success-sft-v1-untokenized",
+      "revision": "c42078376ca6f1b48c5deaddd202fc34a221d57d",
+      "split": "train",
+      "scanned": 506,
+      "accepted": 500,
+      "status": "acquired_and_converted"
+    },
+    {
+      "repo": "ScienceOne-AI/S1-DeepResearch-15k",
+      "revision": "1e9685c7c7277514a7eac1ba286a5b941cfca312",
+      "split": "train",
+      "scanned": 2400,
+      "accepted": 1,
+      "status": "acquired_and_converted"
+    },
+    {
+      "repo": "Agent-Ark/Toucan-1.5M",
+      "revision": "0df3cf37f2abefb380370cfb02eabea2a35ae782",
+      "split": "train",
+      "scanned": 500,
+      "accepted": 500,
+      "status": "acquired_and_converted"
+    },
+    {
+      "repo": "AmanPriyanshu/tool-reasoning-sft-TOOLS-ToolMind-data-cleaned-rectified",
+      "revision": "7ddc0e418441092e4a32bb88d6b0c8405738b23c",
+      "split": "train",
+      "scanned": 1500,
+      "accepted": 0,
+      "status": "no_compatible_rows"
+    }
+  ],
+  "counts": {
+    "core": 17945,
+    "critic": 3358,
+    "pairs": 3229
+  },
+  "rejects": {
+    "over_length": 12381,
+    "DataCreatorAI/Anti-Sycophancy-DPO/unsupported_row": 3480,
+    "DebateLabKIT/deepa2-conversations/unsupported_row": 243,
+    "neural-bridge/rag-dataset-12000/unsupported_row": 1,
+    "open-thoughts/OpenThoughts-Agent-v1-SFT/unsupported_row": 4,
+    "invalid_or_foreign_call": 18626
+  }
+}

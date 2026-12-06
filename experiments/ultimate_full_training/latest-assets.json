@@ -1,0 +1,22 @@
+[
+  {
+    "id": 840028697,
+    "name": "core_sft-000001.tar",
+    "size": 76861440
+  },
+  {
+    "id": 840028816,
+    "name": "core_sft-000001.tar.sha256",
+    "size": 65
+  },
+  {
+    "id": 839998157,
+    "name": "ultimate-data.tar",
+    "size": 416460800
+  },
+  {
+    "id": 839998517,
+    "name": "ultimate-data.tar.sha256",
+    "size": 65
+  }
+]

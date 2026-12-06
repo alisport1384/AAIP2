@@ -1,4 +1,23 @@
-> **یادداشت وضعیت AAIP2:** این سند طرح/تاریخچهٔ معماری است، نه گواه قبولی مدل فعلی. وضعیت اجرا و مراحل باقیمانده در [گزارش وضعیت فعلی](aaip2/CURRENT-STAGE-AND-NEXT-STEPS-fa.md) و `docs/ACTIVITY-AND-CHECKPOINT-fa.md` آمده است. اجرای جاری CPU-only است؛ ادعاهای کیفیت، حافظه و ۳۲بیت نیازمند اندازه‌گیری‌اند.
+<!-- AAIP2-CURRENT-CONTRACT -->
+> **شرایط جاری:** Qwen3-0.6B، آموزش فقط CPU و کاملِ چندمهارته، بدون پایلوت/آزمون تازه به‌عنوان شرط ادامه؛ خروجی هدف Q4 هسته + نقاد LoRA rank4. [قرارداد جاری](16-current-training-contract-fa.md) بر دستورهای قدیمی متعارض این سند اولویت دارد. ادعاهای تکمیل، کیفیت، حجم و RAM تاریخی، تأیید اجرای جاری نیستند.
+
+# راهنمای اجرای جاری Ultimate در AAIP2
+
+## مسیر اجرایی معتبر
+- مدل Qwen/Qwen3-0.6B؛ CPU FP32؛ workflow: `.github/workflows/aaip2_qwen3_ultimate.yml`.
+- ابتدا [وضعیت جاری](aaip2/CURRENT-STAGE-AND-NEXT-STEPS-fa.md) را بخوانید. اگر run فعال است، ران موازی یا آموزش ازصفر شروع نکنید.
+- دادهٔ17945هسته/3358نقاد/3229جفت آماده و درdraft470988010ذخیره است. بازیابی باchecksum؛ دانلودمنابع تکرار نمی‌شود.
+- ترتیب: core_sft → core_dpo → critic_sft → critic_dpo → export. هرمرحله به پایان مرحلهٔقبلی وابسته است، نه آزمون کیفیت تازه.
+- checkpointاولینupdateوسپسهر۸update؛ ادامهٔ خودکار قطعات۱۱۰دقیقه‌ای. خرابی parser مجوز تعویض داده یا حذفcheckpoint نیست.
+- آموزش از نوت‌بوکT4، Driveقدیمی،Qwen2.5یاDoRA در این مسیر انجام نمی‌شود. launch قدیمی پایین فقط تاریخچه است.
+- خروجی هدف: یک هستهٔادغام‌شدهٔQ4_K_M و یک نقادrank4؛ اندازه/RAM/اجرای۳۲بیتی تا اندازه‌گیری نامعلوم‌اند.
+- چت و نقاد حق ثبتRAGندارند؛ ثبت فقط درگاه داور. آموزش به معنی بازکردنdry-runتولیدی نیست.
+
+## شواهد و گزارش
+[قرارداد کامل](16-current-training-contract-fa.md)، [گزارش فعالیت](ACTIVITY-AND-CHECKPOINT-fa.md)، و `experiments/ultimate_full_training/` مرجع‌اند. timestampهایAPIممکن است با تاریخ محلی جلسه متفاوت باشند؛ تاریخ منبع به‌عنوان دادهٔشاهد نگهداری می‌شود.
+
+---
+<details><summary>راهنمای تاریخی Qwen2.5/T4 — دستور اجرای جاری نیست</summary>
 
 # راهنمای عملیات و اجرای نهایی سیستم Ultimate End-to-End AAIP (`v2.0.0`)
 
@@ -66,3 +85,6 @@ HF_TOKEN=... PYTHONPATH=src python3 -m aaip.deploy.push_hf_space --repo-id YOUR_
 ۴. **آنلاک فاز ۹ (تبدیل به ثبت زنده در مخزن):**
    - وارد تب **«مخزن کشف»** در رابط وب شوید و دکمه **«تست گیت فاز ۹»** (`POST /api/epistemic/unlock-gate`) را بزنید.
    - پس از مشاهده تاییدیه سبز (`phase0_sha256_locks_ok: true`، `test_a_false_premise_and_short_circuit_ok: true`، `test_b_v_quote_firewall_ok: true`) و بررسی لاگ آزمایشی `GET /api/vault/dry-run-log`، متغیر محیطی را به **`AAIP_DISCOVERY_DRY_RUN=false`** تغییر دهید تا سیستم وارد حالت خودآموز زنده (فاز ۹) شود.
+
+
+</details>

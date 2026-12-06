@@ -1,3 +1,25 @@
+# AAIP2 — آموزش کامل و کم‌حجم Qwen3 روی CPU
+
+**تصمیم جاری:** `Qwen/Qwen3-0.6B`، آموزش چندمهارتهٔCPU-only، بدون پایلوت یا آزمون کیفیت تازه به‌عنوان شرط ادامه. این مخزن مستقل است؛ AAIP وDriveقدیمی تغییر نمی‌کنند.
+
+- [قرارداد جاری و اصلاح ادعاهای قدیمی](docs/16-current-training-contract-fa.md)
+- [وضعیت واقعی اجرا و قدم بعد](docs/aaip2/CURRENT-STAGE-AND-NEXT-STEPS-fa.md)
+- [راهنمای اجرای جاری](docs/15-ultimate-e2e-operations-guide-fa.md)
+- [ثبت فعالیت، شکست‌ها و اصلاحات](docs/ACTIVITY-AND-CHECKPOINT-fa.md)
+
+## آنچه واقعاً آماده است
+بستهٔثابت داده: **17945هسته،3358نقاد،3229جفت ترجیحی**. این‌ها شمار داده‌اند، نه شمار مصرف‌شده در آموزش. جزئیاتمنابع/محدودیت‌هادرقراردادآمده است؛ همهٔ۵۸منبع مصرف نشده‌اند.
+
+## زنجیرهٔ اجرایی
+`core_sft → core_dpo → freeze/merge core → critic_sft → critic_dpo → export`
+
+Workflow: `.github/workflows/aaip2_qwen3_ultimate.yml`. ادامه از وزنQwen3گام۶۴قدیمی باoptimizerجدید؛ سپسresumeکامل قطعات همانcurriculum. checkpointاولینupdateوسپسهر۸update؛ بدون شروع دوباره ازصفر و بدون ران موازی غیرضروری.
+
+هدف تحویل **هستهٔGGUF Q4_K_M + یک نقادLoRA rank4** است. کیفیت، اندازهٔنهایی،RAMو اجرای کامل۳۲بیتی هنوز تأیید نشده‌اند. ذخیرهٔوزن/داده فعلاً درdraftمنتشرنشده و انتقالHFفقطخصوصی است. نوشتنRAGفقطدرگاهداوراست؛ آموزش آن راخودکار بازنمی‌کند.
+
+---
+<details><summary>README تاریخی و نتایج قدیمی — وضعیت جاری نیست</summary>
+
 # AAIP2 — نسخهٔ اصلاح‌شده و مستقل
 
 این مخزن کپی کامل AAIP از snapshot `3af5daf` است. اصلاحات فقط در همین مخزن اعمال شده‌اند.
@@ -228,3 +250,6 @@ PYTHONPATH=src python3 -m aaip.inference.chat_cli --model outputs/aaip-phase1-me
 ```
 
 > **نکته امنیتی:** هیچ توکن یا کلید API (مثل توکن GitHub یا Hugging Face) هرگز نباید داخل فایل‌های مخزن ذخیره یا کامیت شود. تمام کلیدها صرفاً از طریق متغیرهای محیطی (`.env` محلی یا Secrets) خوانده می‌شوند.
+
+
+</details>

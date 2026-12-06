@@ -1,0 +1,19 @@
+{
+  "core": {
+    "records": 17945,
+    "sha256": "cc78614be2d5f34af751c86dbfb11a95641448fd122fc4d7234febc6a83c601a",
+    "embedded_unicode_separators": {
+      "U+2028": 7
+    }
+  },
+  "critic": {
+    "records": 3358,
+    "sha256": "64979fca0a0eb0ef87eb83713aa48c515763df1f257304c1f55ea03951ced277",
+    "embedded_unicode_separators": {}
+  },
+  "pairs": {
+    "records": 3229,
+    "sha256": "141d3f4dbc5a9aa88d6df8b33d7f7bcab23fae2c27e4b741fcd5c533061c451e",
+    "embedded_unicode_separators": {}
+  }
+}

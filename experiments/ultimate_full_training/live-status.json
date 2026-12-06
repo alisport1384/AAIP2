@@ -1,11 +1,11 @@
 {
   "runs": [
     {
-      "id": 47623793005,
+      "id": 47625056804,
       "status": "in_progress",
       "conclusion": null,
-      "html_url": "https://github.com/alisport1384/AAIP2/actions/runs/47623793005",
-      "head_sha": "2528ab6bcc5eb51df9b5ad61d1a6d5f91ea1477e",
+      "html_url": "https://github.com/alisport1384/AAIP2/actions/runs/47625056804",
+      "head_sha": "9b3fb049316419975f72bcb7c4d02418fa9fd7b2",
       "steps": [
         {
           "name": "Set up job",
@@ -29,12 +29,12 @@
         },
         {
           "name": "Acquire complete multi-skill curriculum or restore its immutable durable bundle",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "name": "Real CPU training \u2014 full acquired epoch, durable resume, no pilot or evaluation",
-          "status": "pending",
+          "status": "in_progress",
           "conclusion": null
         },
         {
@@ -65,7 +65,28 @@
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "id": 840028697,
+      "name": "core_sft-000001.tar",
+      "bytes": 76861440
+    },
+    {
+      "id": 840028816,
+      "name": "core_sft-000001.tar.sha256",
+      "bytes": 65
+    },
+    {
+      "id": 839998157,
+      "name": "ultimate-data.tar",
+      "bytes": 416460800
+    },
+    {
+      "id": 839998517,
+      "name": "ultimate-data.tar.sha256",
+      "bytes": 65
+    }
+  ],
   "release_id": 470988010,
-  "observed_at_runner_clock": "2026-12-06T07:38:49.146653+00:00"
+  "observed_at_runner_clock": "2026-12-06T07:58:41.789892+00:00"
 }
