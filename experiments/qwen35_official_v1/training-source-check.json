@@ -1,0 +1,38 @@
+{
+  "old_config_source": {
+    "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.6/src/transformers/models/qwen3_5/configuration_qwen3_5.py",
+    "status": 404
+  },
+  "new_config_source": {
+    "url": "https://raw.githubusercontent.com/huggingface/transformers/v5.26.0/src/transformers/models/qwen3_5/configuration_qwen3_5.py",
+    "status": 200
+  },
+  "model_source": "https://raw.githubusercontent.com/huggingface/transformers/v5.26.0/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+  "module_lines": [
+    "self.out_proj = nn.Linear(self.value_dim, self.hidden_size, bias=False)",
+    "self.in_proj_qkv = nn.Linear(self.hidden_size, self.key_dim * 2 + self.value_dim, bias=False)",
+    "self.in_proj_z = nn.Linear(self.hidden_size, self.value_dim, bias=False)",
+    "self.in_proj_b = nn.Linear(self.hidden_size, self.num_v_heads, bias=False)",
+    "self.in_proj_a = nn.Linear(self.hidden_size, self.num_v_heads, bias=False)",
+    "mixed_qkv = self.in_proj_qkv(hidden_states)",
+    "z = self.in_proj_z(hidden_states)",
+    "b = self.in_proj_b(hidden_states)",
+    "a = self.in_proj_a(hidden_states)",
+    "self.q_proj = nn.Linear(",
+    "self.k_proj = nn.Linear(",
+    "self.v_proj = nn.Linear(",
+    "self.o_proj = nn.Linear(",
+    "self.gate_proj = nn.Linear(self.hidden_size, self.intermediate_size, bias=False)",
+    "self.up_proj = nn.Linear(self.hidden_size, self.intermediate_size, bias=False)",
+    "self.down_proj = nn.Linear(self.intermediate_size, self.hidden_size, bias=False)",
+    "self.linear_fc1 = nn.Linear(self.hidden_size, self.intermediate_size, bias=True)",
+    "self.linear_fc2 = nn.Linear(self.intermediate_size, self.hidden_size, bias=True)",
+    "self.linear_fc1 = nn.Linear(self.hidden_size, self.hidden_size)",
+    "self.linear_fc2 = nn.Linear(self.hidden_size, config.out_hidden_size)",
+    "self.qkv = nn.Linear(self.dim, self.dim * 3, bias=True)",
+    "self.proj = nn.Linear(self.dim, self.dim)",
+    "self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)",
+    "self.lm_head = nn.Linear(config.text_config.hidden_size, config.text_config.vocab_size, bias=False)"
+  ],
+  "training_tested": false
+}

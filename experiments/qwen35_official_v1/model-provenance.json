@@ -1,0 +1,19 @@
+{
+  "repo": "ggml-org/Qwen3.5-0.8B-GGUF",
+  "revision": "1c0b5292de5ccd62235595d1557c0d70d46c3d9d",
+  "file": {
+    "rfilename": "Qwen3.5-0.8B-Q4_0.gguf",
+    "blobId": "e3e0cfb13e10d60c659276f7529764100fcce590",
+    "size": 563036064,
+    "lfs": {
+      "sha256": "57d1997790d1744fba5b40a7317df71ea5e2acee28c47e78f0cce39c0703f8cf",
+      "size": 563036064,
+      "pointerSize": 134
+    }
+  },
+  "download_sha256": "57d1997790d1744fba5b40a7317df71ea5e2acee28c47e78f0cce39c0703f8cf",
+  "source_revision_file": "PRIMARY=2fc06364715b967f1860aea9cf38778875588b17\n",
+  "license": "Apache-2.0",
+  "kind": "Converted official post-trained model; not Persian-Agent",
+  "target_model_changed": false
+}

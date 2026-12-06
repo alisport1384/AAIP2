@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B official post-trained; GGML conversion Q4_0",
+  "runtime_commit": "a4e5552dbbb8128d5a3335b7dafba40a45a24eac",
+  "context": 4096,
+  "threads": 2,
+  "greedy": true,
+  "max_new_tokens": 128,
+  "conditions": [
+    "unchanged_project",
+    "native_aligned"
+  ],
+  "checks_per_condition": 24,
+  "updates": 0,
+  "host_architecture": "x86_64",
+  "caveat": "Native aligned edits tool-format system instruction and serializes history natively, with identical task/answer criteria. Q4 llama.cpp x64 is not FP32 Transformers or ARMv7 proof."
+}

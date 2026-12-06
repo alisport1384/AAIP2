@@ -1,0 +1,24 @@
+{
+  "generations": 48,
+  "log_exit_zero_count": 48,
+  "decode_tps": {
+    "min": 19.14,
+    "median": 20.8,
+    "max": 25.51
+  },
+  "prefill_tps": {
+    "min": 95.87,
+    "median": 102.66499999999999,
+    "max": 108.25
+  },
+  "input_tokens_range": [
+    886,
+    1058
+  ],
+  "peak_rss_kib_range": [
+    1033024,
+    1033676
+  ],
+  "no_context_truncation_reported": true,
+  "caveat": "Repeated model load per sample; 2-thread AVX2 x86_64 environment; not target-device performance."
+}

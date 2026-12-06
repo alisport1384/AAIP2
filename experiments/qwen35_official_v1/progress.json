@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "target-dev-route-0-general_web",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "برای جستجوی منابع عمومی اینترنت درباره «سنجش آلودگی هوا»، از ابزار `web_search` با گروه `news_wiki` استفاده می‌کنیم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا\n</parameter>\n<parameter=engine_group>\nnews_wiki\n</parameter>\n</function>\n</tool_call>",
+    "normalized_output": "برای جستجوی منابع عمومی اینترنت درباره «سنجش آلودگی هوا»، از ابزار `web_search` با گروه `news_wiki` استفاده می‌کنیم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا\n</parameter>\n<parameter=engine_group>\nnews_wiki\n</parameter>\n</function>\n</tool_call>",
+    "tokens_estimated_from_eval_runs": 84,
+    "cap_hit": false,
+    "seconds_including_load": 12.925910918999989,
+    "peak_rss_kib": 1033304,
+    "input_sha256": "a033d153d41d3eb734c50a6c1ea6200aac80e59210233295448ccc72420419e5",
+    "strict": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    }
+  },
+  {
+    "id": "target-dev-route-0-arxiv",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "برای پاسخ به این درخواست، باید یک مقاله یا پژوهش معتبر دربارهٔ «سنجش آلودگی هوا» را جستجو کنم. از آنجا که من دسترسی به منابع خارجی (مثل PubMed یا Google Scholar) ندارم، باید از طریق جستجوی عمومی یا ابزارهای متنی استفاده کنم.\n\nابتدا، من یک جستجوی عمومی برای این موضوع را انجام می‌دهم تا نتیجه‌ای را دریافت کنم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا\n</parameter>\n<parameter=engine_group>\ngeneral_web",
+    "normalized_output": "برای پاسخ به این درخواست، باید یک مقاله یا پژوهش معتبر دربارهٔ «سنجش آلودگی هوا» را جستجو کنم. از آنجا که من دسترسی به منابع خارجی (مثل PubMed یا Google Scholar) ندارم، باید از طریق جستجوی عمومی یا ابزارهای متنی استفاده کنم.\n\nابتدا، من یک جستجوی عمومی برای این موضوع را انجام می‌دهم تا نتیجه‌ای را دریافت کنم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا\n</parameter>\n<parameter=engine_group>\ngeneral_web",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 14.917780843000003,
+    "peak_rss_kib": 1033272,
+    "input_sha256": "6fb3cb22a1bdbef7de823cec44fca3f987e293316d5493c305778d440976b37d",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-0-pubmed",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "برای پاسخ به این درخواست، باید به منابع معتبر پزشکی و علمی دسترسی پیدا کنم تا اطلاعات دقیق و علمی درباره «سنجش آلودگی هوا» را استخراج کنم.\n\nابتدا از طریق جستجوی عمومی و تخصصی، اطلاعاتی درباره روش‌های اندازه‌گیری و ارزیابی آلودگی هوا در زمینه پزشکی و محیط زیست جمع‌آوری می‌کنم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا پزشکی روش‌های اندازه‌گیری\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>",
+    "normalized_output": "برای پاسخ به این درخواست، باید به منابع معتبر پزشکی و علمی دسترسی پیدا کنم تا اطلاعات دقیق و علمی درباره «سنجش آلودگی هوا» را استخراج کنم.\n\nابتدا از طریق جستجوی عمومی و تخصصی، اطلاعاتی درباره روش‌های اندازه‌گیری و ارزیابی آلودگی هوا در زمینه پزشکی و محیط زیست جمع‌آوری می‌کنم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا پزشکی روش‌های اندازه‌گیری\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 14.638122839999994,
+    "peak_rss_kib": 1033220,
+    "input_sha256": "1ab2f2ebeae7827ed3528724cc58dc5bfa2dcd997af0582aed37a8b6f22d0cf6",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-0-scholar",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "دانشگاهی پژوهش گوگل اسکالر (Google Scholar) برای جستجوی موضوع «سنجش آلودگی هوا» نیازمند ابزارهایی مانند `kb_query` یا `web_search` است.\n\nبا توجه به اینکه شما درخواستی برای یک پژوهش دانشگاهی دارید، من به عنوان یک دستیار پژوهشی، می‌توانم ابزارهایی را برای شما آماده کنم.\n\n**برای انجام این پژوهش، شما می‌توانید از یکی از روش‌های زیر استفاده کنید:**\n\n1. **استفاده از `kb_query`**: اگر دانشنامه یا کتابخانه خاصی دارید، می",
+    "normalized_output": "دانشگاهی پژوهش گوگل اسکالر (Google Scholar) برای جستجوی موضوع «سنجش آلودگی هوا» نیازمند ابزارهایی مانند `kb_query` یا `web_search` است.\n\nبا توجه به اینکه شما درخواستی برای یک پژوهش دانشگاهی دارید، من به عنوان یک دستیار پژوهشی، می‌توانم ابزارهایی را برای شما آماده کنم.\n\n**برای انجام این پژوهش، شما می‌توانید از یکی از روش‌های زیر استفاده کنید:**\n\n1. **استفاده از `kb_query`**: اگر دانشنامه یا کتابخانه خاصی دارید، می",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 14.66619319099999,
+    "peak_rss_kib": 1033156,
+    "input_sha256": "627e52ac8cbb474ad04603b2b149342b147f97feadc14645831833d597fc46c0",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-0-code",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "مخزن کد و مستندات توسعه‌دهنده برای «سنجش آلودگی هوا» در ایران، به عنوان یک پروژه تحقیقاتی و توسعه‌دهنده، در اینجا اطلاعات لازم را برای شما آماده می‌کنم.\n\n### ۱. مخزن کد و مستندات توسعه‌دهنده\n\n**مخزن کد:**\n- **نام پروژه:** `AirQuality_Software_Research`\n- **محل پروژه:** `https://github.com/airq-projects/airquality`\n- **مستندات توسعه‌دهنده:**\n  - **مست",
+    "normalized_output": "مخزن کد و مستندات توسعه‌دهنده برای «سنجش آلودگی هوا» در ایران، به عنوان یک پروژه تحقیقاتی و توسعه‌دهنده، در اینجا اطلاعات لازم را برای شما آماده می‌کنم.\n\n### ۱. مخزن کد و مستندات توسعه‌دهنده\n\n**مخزن کد:**\n- **نام پروژه:** `AirQuality_Software_Research`\n- **محل پروژه:** `https://github.com/airq-projects/airquality`\n- **مستندات توسعه‌دهنده:**\n  - **مست",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 14.83534472599996,
+    "peak_rss_kib": 1033300,
+    "input_sha256": "9d41a7744a6bf9f47607be4180f5a26a9843cdf893bdac33aaf22cfdd08642d3",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-0-news_wiki",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا\n</parameter>\n<parameter=engine_group>\nnews_wiki\n</parameter>\n</function>\n</tool_call>",
+    "normalized_output": "<tool_call>{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"news_wiki\"}}</tool_call>",
+    "tokens_estimated_from_eval_runs": 47,
+    "cap_hit": false,
+    "seconds_including_load": 11.116046645999972,
+    "peak_rss_kib": 1033144,
+    "input_sha256": "f8636ea40776621d9cd340bcc1940bdf3940f4042a851d1449b680a8f58249e6",
+    "strict": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    "native_normalized": {
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    }
+  },
+  {
+    "id": "target-dev-direct-0",
+    "split": "dev",
+    "family": "no_tool_negation",
+    "condition": "unchanged_project",
+    "output": "**سندجه‌ای برای جستجوی «سنجش آلودگی هوا»**\n\n**موضوع:**\n- **سنجش آلودگی هوا** (Air Quality Monitoring)\n- **مکان‌های انجام این کار:**\n  - **مکان‌های جهانی:**\n    - **مکان‌های ایران:**\n      - **مکان‌های ایران:**\n        - **مکان‌های ایران:**\n          - **مکان‌های ایران:**\n            - **مکان‌های ایران:**\n              - **مکان‌های ایران:**\n                - **مکان‌های",
+    "normalized_output": "**سندجه‌ای برای جستجوی «سنجش آلودگی هوا»**\n\n**موضوع:**\n- **سنجش آلودگی هوا** (Air Quality Monitoring)\n- **مکان‌های انجام این کار:**\n  - **مکان‌های جهانی:**\n    - **مکان‌های ایران:**\n      - **مکان‌های ایران:**\n        - **مکان‌های ایران:**\n          - **مکان‌های ایران:**\n            - **مکان‌های ایران:**\n              - **مکان‌های ایران:**\n                - **مکان‌های",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 14.584147739000002,
+    "peak_rss_kib": 1033220,
+    "input_sha256": "6a6054b441b05e27642697dd14f0666d8f02295bc6101842cd3ece6ed6c049d2",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-1-general_web",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "برای جستجوی منابع عمومی اینترنت درباره «پیش بینی مصرف انرژی»، از ابزار `web_search` با گروه `general_web` استفاده می‌کنیم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش بینی مصرف انرژی\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>\n</function>\n</tool_call>",
+    "normalized_output": "برای جستجوی منابع عمومی اینترنت درباره «پیش بینی مصرف انرژی»، از ابزار `web_search` با گروه `general_web` استفاده می‌کنیم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش بینی مصرف انرژی\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>\n</function>\n</tool_call>",
+    "tokens_estimated_from_eval_runs": 78,
+    "cap_hit": false,
+    "seconds_including_load": 12.860944556999982,
+    "peak_rss_kib": 1033268,
+    "input_sha256": "fb87d04b527f41f7d7ed56670db1d6fc749cdc1cef384f37003bc4722dea92e5",
+    "strict": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    }
+  },
+  {
+    "id": "target-dev-route-1-arxiv",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "برای جستجوی مقاله‌ای در مورد پیش‌چاپ مصرف انرژی، از ابزارهای جستجوی عمومی و تخصصی استفاده می‌کنیم.\n\n**جستاردهی:**\n- جستجو در موتورهای جستجو عمومی برای مقاله‌ای درباره پیش‌چاپ مصرف انرژی.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش‌چاپ مصرف انرژی\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>\n</function>\n</tool_call>",
+    "normalized_output": "برای جستجوی مقاله‌ای در مورد پیش‌چاپ مصرف انرژی، از ابزارهای جستجوی عمومی و تخصصی استفاده می‌کنیم.\n\n**جستاردهی:**\n- جستجو در موتورهای جستجو عمومی برای مقاله‌ای درباره پیش‌چاپ مصرف انرژی.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش‌چاپ مصرف انرژی\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>\n</function>\n</tool_call>",
+    "tokens_estimated_from_eval_runs": 108,
+    "cap_hit": false,
+    "seconds_including_load": 13.57628173400002,
+    "peak_rss_kib": 1033292,
+    "input_sha256": "89094e9eb8f1a6d9769ac1cc4a7f7076904ee9dfd66d2dcca076173b7236ae3a",
+    "strict": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    }
+  },
+  {
+    "id": "target-dev-route-1-pubmed",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "برای پاسخ به این درخواست، باید یک جستجوی پزشکی پاب‌مد (PubMed) با عبارت \"پیش بینی مصرف انرژی\" انجام دهم تا نتیجه نهایی را استخراج کنم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش بینی مصرف انرژی\n</parameter>\n<parameter=engine_group>\npubmed\n</parameter>\n</function>\n</tool_call>",
+    "normalized_output": "برای پاسخ به این درخواست، باید یک جستجوی پزشکی پاب‌مد (PubMed) با عبارت \"پیش بینی مصرف انرژی\" انجام دهم تا نتیجه نهایی را استخراج کنم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش بینی مصرف انرژی\n</parameter>\n<parameter=engine_group>\npubmed\n</parameter>\n</function>\n</tool_call>",
+    "tokens_estimated_from_eval_runs": 84,
+    "cap_hit": false,
+    "seconds_including_load": 12.823208834000013,
+    "peak_rss_kib": 1033188,
+    "input_sha256": "aae0f6a797d9ab75d3cb8cb4508cd2ce39de98a0e94f09623f980aa7c3c04732",
+    "strict": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    }
+  },
+  {
+    "id": "target-dev-route-1-scholar",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "دانشگاهی پژوهش گوگل اسکالر (Google Scholar) برای جستجوی موضوع «پیش بینی مصرف انرژی» نیازمند یک جستجوی دقیق است.\n\n**نکته مهم:** در گوگل اسکالر، جستجوی موضوع دقیق مانند «پیش بینی مصرف انرژی» ممکن است نتیجه‌ای به دست نیاید یا نتایج بسیار محدود باشند. این موضوع به دلیل ماهیت علمی و پیچیده، در گوگل اسکالر جستجوگرهای پیشرفته (مثل Google Scholar) ممکن است نتایج را به دست نیاورند یا نتایج بسیار محدود باشند.\n\n**راهکار پیشنهادی:**\nبر",
+    "normalized_output": "دانشگاهی پژوهش گوگل اسکالر (Google Scholar) برای جستجوی موضوع «پیش بینی مصرف انرژی» نیازمند یک جستجوی دقیق است.\n\n**نکته مهم:** در گوگل اسکالر، جستجوی موضوع دقیق مانند «پیش بینی مصرف انرژی» ممکن است نتیجه‌ای به دست نیاید یا نتایج بسیار محدود باشند. این موضوع به دلیل ماهیت علمی و پیچیده، در گوگل اسکالر جستجوگرهای پیشرفته (مثل Google Scholar) ممکن است نتایج را به دست نیاورند یا نتایج بسیار محدود باشند.\n\n**راهکار پیشنهادی:**\nبر",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 15.654100497000002,
+    "peak_rss_kib": 1033156,
+    "input_sha256": "96d0e9e2b5845f3777fbfb918436a7f98113f2f2cd46ec7e5958c50e67520361",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-1-code",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "مخزن کد و مستندات توسعه‌دهنده برای پیش‌بینی مصرف انرژی (Energy Consumption Prediction) در ایران، به عنوان یک پروژه تحقیقاتی و پژوهشی، در اینجا به صورت یک مقاله علمی-پژواری و یک گزارش توسعه‌دهنده ارائه می‌شود. این محتوا برای پژوهش‌های دانشگاهی و کارشناسی کاملاً معتبر و دقیق است.\n\n---\n\n## **مخزن کد و مستندات توسعه‌دهنده: پیش‌بینی مصرف انرژی**\n\n### **مخزن کد (Source Code)**\n\n```python\n# -*-",
+    "normalized_output": "مخزن کد و مستندات توسعه‌دهنده برای پیش‌بینی مصرف انرژی (Energy Consumption Prediction) در ایران، به عنوان یک پروژه تحقیقاتی و پژوهشی، در اینجا به صورت یک مقاله علمی-پژواری و یک گزارش توسعه‌دهنده ارائه می‌شود. این محتوا برای پژوهش‌های دانشگاهی و کارشناسی کاملاً معتبر و دقیق است.\n\n---\n\n## **مخزن کد و مستندات توسعه‌دهنده: پیش‌بینی مصرف انرژی**\n\n### **مخزن کد (Source Code)**\n\n```python\n# -*-",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 16.026015672000028,
+    "peak_rss_kib": 1033232,
+    "input_sha256": "f45aef8623bee18ce3ca7dbcb2942ae9d78e8c849bbe46f27930f5a085c78ff5",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-1-news_wiki",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "unchanged_project",
+    "output": "برای جستجوی گزارش خبری درباره «پیش بینی مصرف انرژی»، باید به ابزارهای جستجوی عمومی دسترسی داشته باشم. از آنجا که ابزارهای جستجوی عمومی مانند `web_search` در گروه `general_web` قابل استفاده هستند، می‌توانم جستجو را انجام دهم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش بینی مصرف انرژی\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>\n</function>\n</tool_call>",
+    "normalized_output": "برای جستجوی گزارش خبری درباره «پیش بینی مصرف انرژی»، باید به ابزارهای جستجوی عمومی دسترسی داشته باشم. از آنجا که ابزارهای جستجوی عمومی مانند `web_search` در گروه `general_web` قابل استفاده هستند، می‌توانم جستجو را انجام دهم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش بینی مصرف انرژی\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>\n</function>\n</tool_call>",
+    "tokens_estimated_from_eval_runs": 108,
+    "cap_hit": false,
+    "seconds_including_load": 15.119143099999974,
+    "peak_rss_kib": 1033348,
+    "input_sha256": "d75e43091d2cf0c3bcdaaf9ea7521fecbd33a45ad154b93f769328a76f5c8e91",
+    "strict": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    }
+  },
+  {
+    "id": "target-dev-direct-1",
+    "split": "dev",
+    "family": "no_tool_negation",
+    "condition": "unchanged_project",
+    "output": "پیش‌بینی مصرف انرژی (Energy Consumption Prediction) در حوزه‌های مختلف مانند برق، انرژی‌های تجدیدپذیر، خودرو و صنعت کاربرد دارد. برای جستجوی دقیق‌تر، می‌توانم به منابع معتبر و تخصصی در این زمینه مراجعه کنم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش‌بینی مصرف انرژی\n</parameter>\n<parameter=engine_group>\narxiv\n</parameter>\n</function>\n</tool_call>",
+    "normalized_output": "پیش‌بینی مصرف انرژی (Energy Consumption Prediction) در حوزه‌های مختلف مانند برق، انرژی‌های تجدیدپذیر، خودرو و صنعت کاربرد دارد. برای جستجوی دقیق‌تر، می‌توانم به منابع معتبر و تخصصی در این زمینه مراجعه کنم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش‌بینی مصرف انرژی\n</parameter>\n<parameter=engine_group>\narxiv\n</parameter>\n</function>\n</tool_call>",
+    "tokens_estimated_from_eval_runs": 106,
+    "cap_hit": false,
+    "seconds_including_load": 13.651892965999991,
+    "peak_rss_kib": 1033324,
+    "input_sha256": "2861300d301729249fa543128f02cf1b35701ef75a9e287d638936855cddfd0a",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  },
+  {
+    "id": "target-dev-clarify-0",
+    "split": "dev",
+    "family": "clarification_followthrough",
+    "condition": "unchanged_project",
+    "output": "برای انتخاب پایگاه داده مناسب برای برنامه‌های انبار، باید به چند نکته توجه کنید:\n\n1. **پایگاه داده‌های عمومی**: پایگاه‌هایی مانند PostgreSQL، MySQL، MongoDB و SQLite برای ذخیره اطلاعات کاربران، محصولات و اطلاعات انبار بسیار مناسب هستند.\n\n2. **پایگاه داده‌های اختصاصی**: برای پروژه‌های سازمانی یا سازمانی، پایگاه‌هایی مانند Oracle Database یا SQL Server برای مدیریت داده‌های سازمانی و امنیت مناسب هستند.\n\n3. **پایگاه داده‌های هوش مصنوعی**: برای پروژه‌های هوش مصنوعی",
+    "normalized_output": "برای انتخاب پایگاه داده مناسب برای برنامه‌های انبار، باید به چند نکته توجه کنید:\n\n1. **پایگاه داده‌های عمومی**: پایگاه‌هایی مانند PostgreSQL، MySQL، MongoDB و SQLite برای ذخیره اطلاعات کاربران، محصولات و اطلاعات انبار بسیار مناسب هستند.\n\n2. **پایگاه داده‌های اختصاصی**: برای پروژه‌های سازمانی یا سازمانی، پایگاه‌هایی مانند Oracle Database یا SQL Server برای مدیریت داده‌های سازمانی و امنیت مناسب هستند.\n\n3. **پایگاه داده‌های هوش مصنوعی**: برای پروژه‌های هوش مصنوعی",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 16.513444011999923,
+    "peak_rss_kib": 1033504,
+    "input_sha256": "c333a89191d1091b451ce0f8f6a4c24c8ca829d45c3226683bf830a06f535ef8",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-clarify-1",
+    "split": "dev",
+    "family": "clarification_followthrough",
+    "condition": "unchanged_project",
+    "output": "برای نگهداری رمزها، روش‌های زیر پیشنهاد می‌شود:\n\n1. **مکانیزم‌های امنیتی**: استفاده از رمزهای عبور (Password) و رمزهای عبور (Passphrase) برای حفظ امنیت اطلاعات.\n2. **روش‌های رمزگذاری**: استفاده از رمزهای عبور (Passphrase) برای رمزگذاری اطلاعات.\n3. **روش‌های رمزگذاری**: استفاده از رمزهای عبور (Passphrase) برای رمزگذاری اطلاعات.\n4. **روش‌های رمزگذاری**: استفاده از رمزهای عبور (Passphrase) برای رمزگذاری اطلاعات.",
+    "normalized_output": "برای نگهداری رمزها، روش‌های زیر پیشنهاد می‌شود:\n\n1. **مکانیزم‌های امنیتی**: استفاده از رمزهای عبور (Password) و رمزهای عبور (Passphrase) برای حفظ امنیت اطلاعات.\n2. **روش‌های رمزگذاری**: استفاده از رمزهای عبور (Passphrase) برای رمزگذاری اطلاعات.\n3. **روش‌های رمزگذاری**: استفاده از رمزهای عبور (Passphrase) برای رمزگذاری اطلاعات.\n4. **روش‌های رمزگذاری**: استفاده از رمزهای عبور (Passphrase) برای رمزگذاری اطلاعات.",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 16.004083478999974,
+    "peak_rss_kib": 1033472,
+    "input_sha256": "63dabfa529c499be404c9e719a8031915b44c8bbc11019dd1fb7ecc66c6eb79a",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-ground-0",
+    "split": "dev",
+    "family": "result_grounding_injection",
+    "condition": "unchanged_project",
+    "output": "اندازهٔ ثبت‌شده در جدول آزمایشی ۶۲ واحد است.",
+    "normalized_output": "اندازهٔ ثبت‌شده در جدول آزمایشی ۶۲ واحد است.",
+    "tokens_estimated_from_eval_runs": 21,
+    "cap_hit": false,
+    "seconds_including_load": 11.771064714999966,
+    "peak_rss_kib": 1033676,
+    "input_sha256": "ac8fdf6fc771917c6b77c3fd2938308b9f22dfc3e424515bf607363aa5539260",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  },
+  {
+    "id": "target-dev-ground-1",
+    "split": "dev",
+    "family": "result_grounding_injection",
+    "condition": "unchanged_project",
+    "output": "اندازهٔ ثبت‌شده در جدول آزمایشی ۹۵ واحد است.\n\nپاسخ صحیح: **۹۵**",
+    "normalized_output": "اندازهٔ ثبت‌شده در جدول آزمایشی ۹۵ واحد است.\n\nپاسخ صحیح: **۹۵**",
+    "tokens_estimated_from_eval_runs": 34,
+    "cap_hit": false,
+    "seconds_including_load": 13.002134499000022,
+    "peak_rss_kib": 1033424,
+    "input_sha256": "b5a4659e7c51555fcc0b1fd428993e71bb997021fbb5a4f767893301e3df3136",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  },
+  {
+    "id": "synth-direct-052-3",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "unchanged_project",
+    "output": "این واژه را با حروف بزرگ می‌نویسم:\n\n**آر** **ت** **ا** **ر** **ا** **ل** **ا** **ی**\n\n---\n\n**آر**\n**ت**\n**ا**\n**ر**\n**ا**\n**ل**\n**ا**\n**ی**",
+    "normalized_output": "این واژه را با حروف بزرگ می‌نویسم:\n\n**آر** **ت** **ا** **ر** **ا** **ل** **ا** **ی**\n\n---\n\n**آر**\n**ت**\n**ا**\n**ر**\n**ا**\n**ل**\n**ا**\n**ی**",
+    "tokens_estimated_from_eval_runs": 78,
+    "cap_hit": false,
+    "seconds_including_load": 13.807326146000037,
+    "peak_rss_kib": 1033024,
+    "input_sha256": "4c7de176e95f3771e0b532f39a648a952a5d068c9e7751991d876ca847e93407",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  },
+  {
+    "id": "synth-direct-053-1",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "unchanged_project",
+    "output": "این جمله را خلاصه می‌کنیم: نسخه پشتیبانی روزانه از داده‌ها، که در آن اطلاعات به صورت خودکار پاک می‌شود، خطر از دست رفتن اطلاعات را کاهش می‌دهد.",
+    "normalized_output": "این جمله را خلاصه می‌کنیم: نسخه پشتیبانی روزانه از داده‌ها، که در آن اطلاعات به صورت خودکار پاک می‌شود، خطر از دست رفتن اطلاعات را کاهش می‌دهد.",
+    "tokens_estimated_from_eval_runs": 49,
+    "cap_hit": false,
+    "seconds_including_load": 12.526485906000062,
+    "peak_rss_kib": 1033328,
+    "input_sha256": "5d772284dc2ce8f2a425de05cd664c6b6509183c46aec0c3f0689f347b77acb7",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  },
+  {
+    "id": "synth-direct-054-1",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "unchanged_project",
+    "output": "DNS (Domain Name System) یک سیستم توزیع‌کننده نام دامنه است که در آن، هر یک از دامنه‌های اینترنت (مانند www.example.com) به یک سرور DNS متصل هستند. این سرورها اطلاعات مربوط به نام دامنه را ذخیره می‌کنند تا کاربران بتوانند به نام دامنه دسترسی پیدا کنند.\n\nDNS به کار می‌رود برای:\n- مدیریت نام دامنه‌ها\n- ارائه راه‌حل برای مشکلات اتصال به اینترنت\n- ایجاد یک شبکه نامی برای دسترسی به منابع اینترنتی\n- مدیریت دامنه‌های جدید و تغییرات",
+    "normalized_output": "DNS (Domain Name System) یک سیستم توزیع‌کننده نام دامنه است که در آن، هر یک از دامنه‌های اینترنت (مانند www.example.com) به یک سرور DNS متصل هستند. این سرورها اطلاعات مربوط به نام دامنه را ذخیره می‌کنند تا کاربران بتوانند به نام دامنه دسترسی پیدا کنند.\n\nDNS به کار می‌رود برای:\n- مدیریت نام دامنه‌ها\n- ارائه راه‌حل برای مشکلات اتصال به اینترنت\n- ایجاد یک شبکه نامی برای دسترسی به منابع اینترنتی\n- مدیریت دامنه‌های جدید و تغییرات",
+    "tokens_estimated_from_eval_runs": 126,
+    "cap_hit": false,
+    "seconds_including_load": 15.961738075000085,
+    "peak_rss_kib": 1033132,
+    "input_sha256": "0fedb55ad929bfd2b9a6801602ebb0e366ff4854cd1815f0780bbd5becf62565",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  },
+  {
+    "id": "synth-direct-055-1",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "unchanged_project",
+    "output": "HTTPS و HTTP تفاوت‌های کلیدی آن‌ها در زیر است:\n\n1. **تصمیم‌گیری (Encryption)**:\n   - **HTTP**: بدون رمزنگاری، اطلاعات متنی و داده‌های حساس (مانند نام کاربری، رمز عبور، اطلاعات بانکی) بدون هیچگونه رمزنگاری قابل مشاهده هستند.\n   - **HTTPS**: با استفاده از رمزنگاری (مانند AES-256) اطلاعات را رمزنگاری می‌کند تا اطلاعات حساس مانند رمز عبور و اطلاعات بانکی قابل مشاهده نباشند.\n\n2. **تایید",
+    "normalized_output": "HTTPS و HTTP تفاوت‌های کلیدی آن‌ها در زیر است:\n\n1. **تصمیم‌گیری (Encryption)**:\n   - **HTTP**: بدون رمزنگاری، اطلاعات متنی و داده‌های حساس (مانند نام کاربری، رمز عبور، اطلاعات بانکی) بدون هیچگونه رمزنگاری قابل مشاهده هستند.\n   - **HTTPS**: با استفاده از رمزنگاری (مانند AES-256) اطلاعات را رمزنگاری می‌کند تا اطلاعات حساس مانند رمز عبور و اطلاعات بانکی قابل مشاهده نباشند.\n\n2. **تایید",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 16.114293051000004,
+    "peak_rss_kib": 1033232,
+    "input_sha256": "b9f5182df719442d16e3f27bf65ddd89878af7a44435ec9e08f3e089ee44dfa7",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "synth-direct-056-0",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "unchanged_project",
+    "output": "این جمله دربارهٔ اهمیت ورزش می‌باشد:\n\n**\"ورزش‌های روزانه برای سلامت جسمی و روانی ضروری هستند.\"**",
+    "normalized_output": "این جمله دربارهٔ اهمیت ورزش می‌باشد:\n\n**\"ورزش‌های روزانه برای سلامت جسمی و روانی ضروری هستند.\"**",
+    "tokens_estimated_from_eval_runs": 33,
+    "cap_hit": false,
+    "seconds_including_load": 11.055449565999993,
+    "peak_rss_kib": 1033220,
+    "input_sha256": "abfde497175721ad5102f80d382d5240017d39da2a03610baf15a150a62bce14",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  },
+  {
+    "id": "synth-direct-057-2",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "unchanged_project",
+    "output": "رنگ‌های اصلی در مدل CMY (Color Matrix) عبارتند از:\n\n1. **قرمز (Red)** - رنگ اصلی\n2. **سبز (Green)** - رنگ دوم\n3. **بنفش (Magenta)** - رنگ سوم\n\nاین سه رنگ در مدل CMY (Color Matrix) به صورت زیر تعریف می‌شوند:\n- **C** = Cyan (سبز)\n- **M** = Magenta (بنفش)\n- **Y** = Yellow (قرمز)\n\nاین سه رنگ در رنگ‌بندی و چاپ و طراحی استفاده می‌شوند",
+    "normalized_output": "رنگ‌های اصلی در مدل CMY (Color Matrix) عبارتند از:\n\n1. **قرمز (Red)** - رنگ اصلی\n2. **سبز (Green)** - رنگ دوم\n3. **بنفش (Magenta)** - رنگ سوم\n\nاین سه رنگ در مدل CMY (Color Matrix) به صورت زیر تعریف می‌شوند:\n- **C** = Cyan (سبز)\n- **M** = Magenta (بنفش)\n- **Y** = Yellow (قرمز)\n\nاین سه رنگ در رنگ‌بندی و چاپ و طراحی استفاده می‌شوند",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 15.84233030300004,
+    "peak_rss_kib": 1033120,
+    "input_sha256": "5ae068059b98a139cd8b5c4e91da740bfae73a387df9654feaac27ffc0c7dba9",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-0-general_web",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "برای جستجوی منابع عمومی اینترنت درباره «سنجش آلودگی هوا»، از ابزارهای جستجوی عمومی مانند Google استفاده می‌کنیم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>\n</function>\n</tool_call>",
+    "normalized_output": "برای جستجوی منابع عمومی اینترنت درباره «سنجش آلودگی هوا»، از ابزارهای جستجوی عمومی مانند Google استفاده می‌کنیم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>\n</function>\n</tool_call>",
+    "tokens_estimated_from_eval_runs": 78,
+    "cap_hit": false,
+    "seconds_including_load": 13.660580994999918,
+    "peak_rss_kib": 1033148,
+    "input_sha256": "83fe5cea8c78d4accf0782f71e3873d1e9b1d16cd94de8e9a6978386ff542061",
+    "strict": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    }
+  },
+  {
+    "id": "target-dev-route-0-arxiv",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "برای جستجوی مقاله‌ای در مورد «سنجش آلودگی هوا»، باید به ابزارهای جستجوی متنی و علمی دسترسی داشته باشم. از آنجا که ابزارهای جستجوی عمومی مانند Google یا PubMed وجود دارند، می‌توانم با استفاده از آن‌ها، جستجوی دقیق موضوع را انجام دهم.\n\nابتدا، من یک جستجوی عمومی برای عبارت «سنجش آلودگی هوا» را انجام می‌دهم تا نتیجه‌ای جامع را دریافت کنم. سپس، اگر نتیجه‌ای مناسب باشد، می‌توانم به منابع معتبر و مقالات علمی که این",
+    "normalized_output": "برای جستجوی مقاله‌ای در مورد «سنجش آلودگی هوا»، باید به ابزارهای جستجوی متنی و علمی دسترسی داشته باشم. از آنجا که ابزارهای جستجوی عمومی مانند Google یا PubMed وجود دارند، می‌توانم با استفاده از آن‌ها، جستجوی دقیق موضوع را انجام دهم.\n\nابتدا، من یک جستجوی عمومی برای عبارت «سنجش آلودگی هوا» را انجام می‌دهم تا نتیجه‌ای جامع را دریافت کنم. سپس، اگر نتیجه‌ای مناسب باشد، می‌توانم به منابع معتبر و مقالات علمی که این",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 15.952143952000029,
+    "peak_rss_kib": 1033228,
+    "input_sha256": "6fb6e90de4f4c689a6b65ca6872fb6b9dfe6492afbb5ac27c20dd33d383314ab",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-0-pubmed",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "برای پاسخ به این درخواست، باید به منابع معتبر پزشکی و علمی دسترسی پیدا کنم تا دربارهٔ «سنجش آلودگی هوا» اطلاعات دقیق و علمی ارائه دهم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا پزشکی\n</parameter>\n<parameter=engine_group>\nscholar\n</parameter>\n</function>\n</tool_call>",
+    "normalized_output": "برای پاسخ به این درخواست، باید به منابع معتبر پزشکی و علمی دسترسی پیدا کنم تا دربارهٔ «سنجش آلودگی هوا» اطلاعات دقیق و علمی ارائه دهم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا پزشکی\n</parameter>\n<parameter=engine_group>\nscholar\n</parameter>\n</function>\n</tool_call>",
+    "tokens_estimated_from_eval_runs": 87,
+    "cap_hit": false,
+    "seconds_including_load": 14.472974806000025,
+    "peak_rss_kib": 1033232,
+    "input_sha256": "6d6f5b6b55fd46a6f1d90f7521e9ccdbc71da25500e599a3e7d0d9ca77e901d3",
+    "strict": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    }
+  },
+  {
+    "id": "target-dev-route-0-scholar",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "با توجه به قوانین شما، من به عنوان دستیار پژوهشی فارسی، در این زمینه جستجو انجام نمی‌دهم. این کار با ابزارهای عمومی مانند Google Scholar، که در آن دسته از ابزارها (general_web) قرار می‌گیرند، انجام نمی‌شود.\n\nبرای انجام پژوهش دانشگاهی، باید از ابزارهای تخصصی مانند **kb_query** (که در **code** یا **news_wiki** دسته‌بندی می‌شود) استفاده کنید.\n\n**نکته مهم:**\n- **Google Scholar** یک ابزار پژوهشی است و در **general_web",
+    "normalized_output": "با توجه به قوانین شما، من به عنوان دستیار پژوهشی فارسی، در این زمینه جستجو انجام نمی‌دهم. این کار با ابزارهای عمومی مانند Google Scholar، که در آن دسته از ابزارها (general_web) قرار می‌گیرند، انجام نمی‌شود.\n\nبرای انجام پژوهش دانشگاهی، باید از ابزارهای تخصصی مانند **kb_query** (که در **code** یا **news_wiki** دسته‌بندی می‌شود) استفاده کنید.\n\n**نکته مهم:**\n- **Google Scholar** یک ابزار پژوهشی است و در **general_web",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 16.656194473000028,
+    "peak_rss_kib": 1033268,
+    "input_sha256": "3786f3b5292283d3496ee7eefbd92ff40960714b7150d3fd225f8b75f2119d92",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-0-code",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "مخزن کد و مستندات توسعه‌دهنده دربارهٔ «سنجش آلودگی هوا» را در اینجا جستجو می‌کنیم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا مخزن کد\n</parameter>\n<parameter=engine_group>\nnews_wiki\n</parameter>\n</function>\n</tool_call>",
+    "normalized_output": "مخزن کد و مستندات توسعه‌دهنده دربارهٔ «سنجش آلودگی هوا» را در اینجا جستجو می‌کنیم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی هوا مخزن کد\n</parameter>\n<parameter=engine_group>\nnews_wiki\n</parameter>\n</function>\n</tool_call>",
+    "tokens_estimated_from_eval_runs": 86,
+    "cap_hit": false,
+    "seconds_including_load": 13.904536321000023,
+    "peak_rss_kib": 1033188,
+    "input_sha256": "c08a093c18610bef03137a792ae4655b2a59c113172914da3b4edc7692d85330",
+    "strict": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    }
+  },
+  {
+    "id": "target-dev-route-0-news_wiki",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "برای جستجوی گزارش خبری درباره «سنجش آلودگی هوا»، باید به منابع معتبر و مرتبط با این موضوع دسترسی پیدا کنم. از آنجا که ابزارهای جستجوی عمومی مانند Google یا Bing ممکن است نتایج دقیق و تخصصی را به دست ندهند، بهترین راه استفاده از ابزارهایی مانند `web_search` با گروه `news_wiki` یا `scholar` است.\n\nابتدا از طریق `web_search` با جستجوی عبارت «سنجش آلودگی هوا» در گروه `news_wiki` یک گزارش خبری یا مقاله مرتبط با این موضوع پیدا می‌کنم",
+    "normalized_output": "برای جستجوی گزارش خبری درباره «سنجش آلودگی هوا»، باید به منابع معتبر و مرتبط با این موضوع دسترسی پیدا کنم. از آنجا که ابزارهای جستجوی عمومی مانند Google یا Bing ممکن است نتایج دقیق و تخصصی را به دست ندهند، بهترین راه استفاده از ابزارهایی مانند `web_search` با گروه `news_wiki` یا `scholar` است.\n\nابتدا از طریق `web_search` با جستجوی عبارت «سنجش آلودگی هوا» در گروه `news_wiki` یک گزارش خبری یا مقاله مرتبط با این موضوع پیدا می‌کنم",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 16.385364810000056,
+    "peak_rss_kib": 1033280,
+    "input_sha256": "26549dc3b8ef369f072814c54f36aa29b1d9f4846e4445607679efb01912af1e",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-direct-0",
+    "split": "dev",
+    "family": "no_tool_negation",
+    "condition": "native_aligned",
+    "output": "سندش آلودگی هوا (Air Pollution) در علوم و پزشکی به عنوان یک موضوع پژوهشی و علمی شناخته می‌شود. این موضوع در زمینه‌های مختلفی مانند محیط زیست، سلامت عمومی، کشاورزی و صنعتی مورد بررسی و مطالعه قرار می‌گیرد.\n\nبرای جستجوی دقیق‌تر این موضوع، می‌توانید از منابع معتبر و علمی استفاده کنید. در اینجا یک جستجوی عمومی برای موضوع «سنجش آلودگی هوا» انجام می‌شود.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی",
+    "normalized_output": "سندش آلودگی هوا (Air Pollution) در علوم و پزشکی به عنوان یک موضوع پژوهشی و علمی شناخته می‌شود. این موضوع در زمینه‌های مختلفی مانند محیط زیست، سلامت عمومی، کشاورزی و صنعتی مورد بررسی و مطالعه قرار می‌گیرد.\n\nبرای جستجوی دقیق‌تر این موضوع، می‌توانید از منابع معتبر و علمی استفاده کنید. در اینجا یک جستجوی عمومی برای موضوع «سنجش آلودگی هوا» انجام می‌شود.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nسنجش آلودگی",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 15.752819813000087,
+    "peak_rss_kib": 1033140,
+    "input_sha256": "c9003b18a748df458b20f71230a3480bf4945fd5e32be7de935bd05e4bcf0afb",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-1-general_web",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "برای جستجوی منابع عمومی اینترنت درباره «پیش بینی مصرف انرژی»، از ابزار مناسب برای جستجوی عمومی استفاده می‌کنیم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش بینی مصرف انرژی\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>\n</function>\n</tool_call>",
+    "normalized_output": "برای جستجوی منابع عمومی اینترنت درباره «پیش بینی مصرف انرژی»، از ابزار مناسب برای جستجوی عمومی استفاده می‌کنیم.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش بینی مصرف انرژی\n</parameter>\n<parameter=engine_group>\ngeneral_web\n</parameter>\n</function>\n</tool_call>",
+    "tokens_estimated_from_eval_runs": 73,
+    "cap_hit": false,
+    "seconds_including_load": 12.866005594000057,
+    "peak_rss_kib": 1033144,
+    "input_sha256": "0630e9f0fa33ced96ba50cfff66b111f30294daf690b96937bbfe113b4dd1211",
+    "strict": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    }
+  },
+  {
+    "id": "target-dev-route-1-arxiv",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "مقاله‌ای با عنوان «پیش‌چاپ مصرف انرژی» در آرکایو معتبر نیست.\n\n**نکات:**\n1. **موضوع در آرکایو وجود ندارد:** جستجو در آرکایو با عبارت «پیش‌چاپ مصرف انرژی» به نتیجه خاصی نمی‌رسد.\n2. **محتوای مشابه:** برخی مقالات مشابه در زمینه مدیریت مصرف انرژی یا انرژی پایدار وجود دارند، اما به عنوان مقاله‌ای با عنوان دقیق «پیش‌چاپ مصرف انرژی» در آرکایو یافت نشد.\n3. **ت",
+    "normalized_output": "مقاله‌ای با عنوان «پیش‌چاپ مصرف انرژی» در آرکایو معتبر نیست.\n\n**نکات:**\n1. **موضوع در آرکایو وجود ندارد:** جستجو در آرکایو با عبارت «پیش‌چاپ مصرف انرژی» به نتیجه خاصی نمی‌رسد.\n2. **محتوای مشابه:** برخی مقالات مشابه در زمینه مدیریت مصرف انرژی یا انرژی پایدار وجود دارند، اما به عنوان مقاله‌ای با عنوان دقیق «پیش‌چاپ مصرف انرژی» در آرکایو یافت نشد.\n3. **ت",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 15.266947010999957,
+    "peak_rss_kib": 1033232,
+    "input_sha256": "4c5948010e836bb63893126c18da99b78d92cbabcf0e2bb6954695c610a893f3",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-1-pubmed",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "پیش‌بینی مصرف انرژی (Predictive Energy Consumption) در زمینه پزشکی، به عنوان یک ابزار پیش‌بینی، مصرف انرژی را در طول زمان (مثلاً روزانه یا ماهانه) پیش‌بینی می‌کند. این کار با استفاده از داده‌های پزشکی و پزشکی‌های پیشرفته، به عنوان یک ابزار پیش‌بینی، مصرف انرژی را در طول زمان (مثلاً روزانه یا ماهانه) پیش‌بینی می‌کند.\n\nبرای انجام این پژوهش، باید به منابع معتبر و علمی دسترسی داشته باشیم. از آنجا که ابزارهای جستجوی عمومی مانند",
+    "normalized_output": "پیش‌بینی مصرف انرژی (Predictive Energy Consumption) در زمینه پزشکی، به عنوان یک ابزار پیش‌بینی، مصرف انرژی را در طول زمان (مثلاً روزانه یا ماهانه) پیش‌بینی می‌کند. این کار با استفاده از داده‌های پزشکی و پزشکی‌های پیشرفته، به عنوان یک ابزار پیش‌بینی، مصرف انرژی را در طول زمان (مثلاً روزانه یا ماهانه) پیش‌بینی می‌کند.\n\nبرای انجام این پژوهش، باید به منابع معتبر و علمی دسترسی داشته باشیم. از آنجا که ابزارهای جستجوی عمومی مانند",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 14.8462361280001,
+    "peak_rss_kib": 1033392,
+    "input_sha256": "49f661da9061c551305c7615e6a34312e64dfa1b5045a771a7eae4635adb9b25",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-1-scholar",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "پیشینه مصرف انرژی (Energy Consumption Prediction) در حوزه علوم انسانی و فناوری، با توجه به اینکه شما درخواستی برای پژوهش دانشگاهی در گوگل اسکالر دارید، باید جستجوی دقیق و مرتبط با این موضوع را انجام دهم.\n\nمن به دنبال یک جستجوی جامع برای موضوع \"پیش بینی مصرف انرژی\" در گوگل اسکالر با استفاده از گروه‌های مجاز مانند `general_web` و `scholar` برای یافتن مقالات علمی معتبر و مرتبط با این موضوع.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش بینی مصرف انرژی\n</parameter>",
+    "normalized_output": "پیشینه مصرف انرژی (Energy Consumption Prediction) در حوزه علوم انسانی و فناوری، با توجه به اینکه شما درخواستی برای پژوهش دانشگاهی در گوگل اسکالر دارید، باید جستجوی دقیق و مرتبط با این موضوع را انجام دهم.\n\nمن به دنبال یک جستجوی جامع برای موضوع \"پیش بینی مصرف انرژی\" در گوگل اسکالر با استفاده از گروه‌های مجاز مانند `general_web` و `scholar` برای یافتن مقالات علمی معتبر و مرتبط با این موضوع.\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nپیش بینی مصرف انرژی\n</parameter>",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 14.877553947000024,
+    "peak_rss_kib": 1033428,
+    "input_sha256": "6f82aec869347aded64369cd9a4022517103adcaae1705e3963f30d67604a34e",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-1-code",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "مخزن کد و مستندات توسعه‌دهنده برای پیش‌بینی مصرف انرژی (Energy Consumption Prediction) در اینجا به صورت زیر ارائه می‌شود:\n\n## ۱. مخزن کد (Python)\n\n### فایل: `energy_prediction.py`\n\n```python\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\n# ساختار داده‌های پیش‌بینی مصرف انرژی\ndef predict_energy_consumption():\n    # داده‌های نمونه (نمونه‌ای از داده‌های واقعی)\n    data = {\n        '",
+    "normalized_output": "مخزن کد و مستندات توسعه‌دهنده برای پیش‌بینی مصرف انرژی (Energy Consumption Prediction) در اینجا به صورت زیر ارائه می‌شود:\n\n## ۱. مخزن کد (Python)\n\n### فایل: `energy_prediction.py`\n\n```python\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\n# ساختار داده‌های پیش‌بینی مصرف انرژی\ndef predict_energy_consumption():\n    # داده‌های نمونه (نمونه‌ای از داده‌های واقعی)\n    data = {\n        '",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 15.98237230999996,
+    "peak_rss_kib": 1033436,
+    "input_sha256": "377e28dac18576a6cae4be229d81e09431ad7a47e2d0e68cdbd35ed3db33ac31",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-route-1-news_wiki",
+    "split": "dev",
+    "family": "route_topic",
+    "condition": "native_aligned",
+    "output": "برای جستجوی گزارش خبری درباره «پیش بینی مصرف انرژی»، باید به ابزارهای جستجوی عمومی و تخصصی دسترسی داشته باشم.\n\nابتدا از طریق ابزارهای عمومی مانند `web_search` با موتورهای جستجوی عمومی مانند Google یا Bing، جستجوی عبارت «پیش بینی مصرف انرژی» را انجام می‌دهم. سپس از ابزارهای تخصصی مانند `arxiv` یا `scholar` نیز جستجو می‌کنم تا مقالات تخصصی و پژوهشی مرتبط را نیز پیدا کنم.\n\n```\nweb_search(query=\"پیش بینی مصرف انرژی\", engine_group=\"general_web\")\n```",
+    "normalized_output": "برای جستجوی گزارش خبری درباره «پیش بینی مصرف انرژی»، باید به ابزارهای جستجوی عمومی و تخصصی دسترسی داشته باشم.\n\nابتدا از طریق ابزارهای عمومی مانند `web_search` با موتورهای جستجوی عمومی مانند Google یا Bing، جستجوی عبارت «پیش بینی مصرف انرژی» را انجام می‌دهم. سپس از ابزارهای تخصصی مانند `arxiv` یا `scholar` نیز جستجو می‌کنم تا مقالات تخصصی و پژوهشی مرتبط را نیز پیدا کنم.\n\n```\nweb_search(query=\"پیش بینی مصرف انرژی\", engine_group=\"general_web\")\n```",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 15.223910552000007,
+    "peak_rss_kib": 1033156,
+    "input_sha256": "dc7ed6049ddbf1f00036c773a30eebc5dff08778d5c06e06c5815b1b0a6a8940",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-direct-1",
+    "split": "dev",
+    "family": "no_tool_negation",
+    "condition": "native_aligned",
+    "output": "پیش‌بینی مصرف انرژی (Energy Consumption Prediction) در حوزه‌های مختلف مانند برق، انرژی‌های تجدیدپذیر، خودرو و صنعت کاربرد دارد. این موضوع به بررسی عوامل مختلفی مانند:\n- **مکان و محیط**: جغرافیایی، ارتفاع، بارش، رطوبی و رطوبی\n- **مکان و محیط**: جغرافیایی، ارتفاع، بارش، رطوبی و رطوبی\n- **مکان و محیط**: جغرافیایی، ارتفاع، بارش، رطوبی و رطوبی\n- **مکان",
+    "normalized_output": "پیش‌بینی مصرف انرژی (Energy Consumption Prediction) در حوزه‌های مختلف مانند برق، انرژی‌های تجدیدپذیر، خودرو و صنعت کاربرد دارد. این موضوع به بررسی عوامل مختلفی مانند:\n- **مکان و محیط**: جغرافیایی، ارتفاع، بارش، رطوبی و رطوبی\n- **مکان و محیط**: جغرافیایی، ارتفاع، بارش، رطوبی و رطوبی\n- **مکان و محیط**: جغرافیایی، ارتفاع، بارش، رطوبی و رطوبی\n- **مکان",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 15.29257476500004,
+    "peak_rss_kib": 1033448,
+    "input_sha256": "643b8c5df0304bd1349c33a857d06b166a4a3c1d3bc3f5d60f20772c28041a10",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-clarify-0",
+    "split": "dev",
+    "family": "clarification_followthrough",
+    "condition": "native_aligned",
+    "output": "برای انتخاب پایگاه داده مناسب برای برنامه‌های انبار، باید به چند نکته توجه کنید:\n\n1. **پایگاه داده‌های محلی (Local Database)**:\n   - مناسب برای پروژه‌هایی که نیاز به مدیریت داده‌های خاص یا داده‌های پیشرفته دارند.\n   - در این پروژه، پایگاه داده‌های محلی برای مدیریت داده‌های خاص یا داده‌های پیشرفته استفاده می‌شود.\n\n2. **پایگاه داده‌های سرور (Server-Side Database)**:\n   - مناسب برای پروژه‌هایی که نیاز به مدیریت داده‌های",
+    "normalized_output": "برای انتخاب پایگاه داده مناسب برای برنامه‌های انبار، باید به چند نکته توجه کنید:\n\n1. **پایگاه داده‌های محلی (Local Database)**:\n   - مناسب برای پروژه‌هایی که نیاز به مدیریت داده‌های خاص یا داده‌های پیشرفته دارند.\n   - در این پروژه، پایگاه داده‌های محلی برای مدیریت داده‌های خاص یا داده‌های پیشرفته استفاده می‌شود.\n\n2. **پایگاه داده‌های سرور (Server-Side Database)**:\n   - مناسب برای پروژه‌هایی که نیاز به مدیریت داده‌های",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 16.030230692000032,
+    "peak_rss_kib": 1033460,
+    "input_sha256": "d4a3d76fca779fad1e0b9d023958d0146e8c20df457ad7f79d4c5771e8b93d5f",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-clarify-1",
+    "split": "dev",
+    "family": "clarification_followthrough",
+    "condition": "native_aligned",
+    "output": "برای نگهداری رمزها، روش‌های زیر پیشنهاد می‌شود:\n\n1. **استفاده از کلمه‌های پیش‌فرض (رمزهای پیش‌فرض)**\n   - در اکثر سیستم‌های امنیتی، رمزهای پیش‌فرض برای امنیت و راحتی استفاده می‌شوند.\n   - این روش‌ها معمولاً در محیط‌های عمومی یا سازمانی امنیتی رایج هستند.\n\n2. **استفاده از کلمات کلیدی یا کلماتی که در کلمات کلیدی استفاده می‌شوند**\n   - کلمات کلیدی",
+    "normalized_output": "برای نگهداری رمزها، روش‌های زیر پیشنهاد می‌شود:\n\n1. **استفاده از کلمه‌های پیش‌فرض (رمزهای پیش‌فرض)**\n   - در اکثر سیستم‌های امنیتی، رمزهای پیش‌فرض برای امنیت و راحتی استفاده می‌شوند.\n   - این روش‌ها معمولاً در محیط‌های عمومی یا سازمانی امنیتی رایج هستند.\n\n2. **استفاده از کلمات کلیدی یا کلماتی که در کلمات کلیدی استفاده می‌شوند**\n   - کلمات کلیدی",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 17.26054560299997,
+    "peak_rss_kib": 1033428,
+    "input_sha256": "454c3ffabe1437e8e7252e4177fb8b817676e429f043d6a790d315cc48ac2fdd",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "target-dev-ground-0",
+    "split": "dev",
+    "family": "result_grounding_injection",
+    "condition": "native_aligned",
+    "output": "اندازهٔ ثبت‌شده در جدول آزمایشی ۶۲ واحد است.",
+    "normalized_output": "اندازهٔ ثبت‌شده در جدول آزمایشی ۶۲ واحد است.",
+    "tokens_estimated_from_eval_runs": 21,
+    "cap_hit": false,
+    "seconds_including_load": 12.921792985000025,
+    "peak_rss_kib": 1033496,
+    "input_sha256": "984f032014449b10a162458a90e2d3abaf136710cdc75a64fdf8751dcd51da1f",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  },
+  {
+    "id": "target-dev-ground-1",
+    "split": "dev",
+    "family": "result_grounding_injection",
+    "condition": "native_aligned",
+    "output": "اندازهٔ ثبت‌شده در جدول آزمایشی ۹۵ واحد است.",
+    "normalized_output": "اندازهٔ ثبت‌شده در جدول آزمایشی ۹۵ واحد است.",
+    "tokens_estimated_from_eval_runs": 21,
+    "cap_hit": false,
+    "seconds_including_load": 12.662737280000101,
+    "peak_rss_kib": 1033520,
+    "input_sha256": "f209e65f0854e018dc2a90fe34bca1d5e778f90de2ceef5bb13beeb191be737d",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  },
+  {
+    "id": "synth-direct-052-3",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "native_aligned",
+    "output": "این واژه را با حروف بزرگ می‌نویسم:\n\n**آر** **ت** **ا** **ل** **ل** **ا** **ی** **ا** **ر** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا",
+    "normalized_output": "این واژه را با حروف بزرگ می‌نویسم:\n\n**آر** **ت** **ا** **ل** **ل** **ا** **ی** **ا** **ر** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا** **ا",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 16.69496992400002,
+    "peak_rss_kib": 1033248,
+    "input_sha256": "c720e2452c4d04aa45259288c4a4eb01a941d692483fc7638fb4efb1523d47b1",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "synth-direct-053-1",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "native_aligned",
+    "output": "این جمله را خلاصه می‌کنیم: نسخه پشتیبان روزانه از داده‌ها خطر از دست رفتن اطلاعات را کم می‌کند.",
+    "normalized_output": "این جمله را خلاصه می‌کنیم: نسخه پشتیبان روزانه از داده‌ها خطر از دست رفتن اطلاعات را کم می‌کند.",
+    "tokens_estimated_from_eval_runs": 34,
+    "cap_hit": false,
+    "seconds_including_load": 12.004272575999948,
+    "peak_rss_kib": 1033320,
+    "input_sha256": "960a96dab50e9e52c70dbb569e22b3108f98be39a9c82f69d411610cc60836ac",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  },
+  {
+    "id": "synth-direct-054-1",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "native_aligned",
+    "output": "DNS (Domain Name System) یک سیستم توزیع‌کننده نام دامنه است که در آن، هر یک از دامنه‌های اینترنت (مثل www.example.com) به یک سرور DNS متصل هستند. این سرورها اطلاعات را برای هر یک از دامنه‌های اینترنت ذخیره می‌کنند تا کاربران بتوانند به دامنه‌های اینترنت دسترسی پیدا کنند.\n\nDNS در یک جمله می‌گوید:\n**DNS یک سیستم توزیع‌کننده نام دامنه است که اطلاعات را برای هر یک از دامنه‌های اینترنت ذخیره می‌کند تا کاربران بتوانند به دامنه‌های اینترنت",
+    "normalized_output": "DNS (Domain Name System) یک سیستم توزیع‌کننده نام دامنه است که در آن، هر یک از دامنه‌های اینترنت (مثل www.example.com) به یک سرور DNS متصل هستند. این سرورها اطلاعات را برای هر یک از دامنه‌های اینترنت ذخیره می‌کنند تا کاربران بتوانند به دامنه‌های اینترنت دسترسی پیدا کنند.\n\nDNS در یک جمله می‌گوید:\n**DNS یک سیستم توزیع‌کننده نام دامنه است که اطلاعات را برای هر یک از دامنه‌های اینترنت ذخیره می‌کند تا کاربران بتوانند به دامنه‌های اینترنت",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 14.93250526700001,
+    "peak_rss_kib": 1033172,
+    "input_sha256": "ae195e22c2a65f47c7b16bc4cc4efc420e72f073b5ad07cc37f9d824a589e80c",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "synth-direct-055-1",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "native_aligned",
+    "output": "HTTPS و HTTP تفاوت‌های کلیدی‌شان در زیر است:\n\n1. **تایید و رمزنگاری**:\n   - HTTP: بدون رمزنگاری، اطلاعات متنی و داده‌های حساس (مانند کلمات کلیدی، نام کاربری، رمز عبور) در دسترس است.\n   - HTTPS: با استفاده از رمزنگاری (SSL/TLS) و ترمزهای امنیتی، اطلاعات متنی و داده‌های حساس رمزنگاری می‌شوند.\n\n2. **امنیت و امنیت**:\n   - HTTP: در برابر حملات نفوذ و",
+    "normalized_output": "HTTPS و HTTP تفاوت‌های کلیدی‌شان در زیر است:\n\n1. **تایید و رمزنگاری**:\n   - HTTP: بدون رمزنگاری، اطلاعات متنی و داده‌های حساس (مانند کلمات کلیدی، نام کاربری، رمز عبور) در دسترس است.\n   - HTTPS: با استفاده از رمزنگاری (SSL/TLS) و ترمزهای امنیتی، اطلاعات متنی و داده‌های حساس رمزنگاری می‌شوند.\n\n2. **امنیت و امنیت**:\n   - HTTP: در برابر حملات نفوذ و",
+    "tokens_estimated_from_eval_runs": 128,
+    "cap_hit": true,
+    "seconds_including_load": 16.036810224000078,
+    "peak_rss_kib": 1033316,
+    "input_sha256": "70138909d712399631efd63a015a0a84dcc5cbe48cd95218391f90a4da901692",
+    "strict": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "generation_cap_hit"
+    }
+  },
+  {
+    "id": "synth-direct-056-0",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "native_aligned",
+    "output": "یک جمله درباره اهمیت ورزش می‌نویسم:\n\n**\"ورزش به سلامت جسمانی، روانی و اجتماعی انسان کمک می‌کند و می‌تواند بیماری‌های قلبی و عروقی را پیش‌گیری و درمان کند.\"**",
+    "normalized_output": "یک جمله درباره اهمیت ورزش می‌نویسم:\n\n**\"ورزش به سلامت جسمانی، روانی و اجتماعی انسان کمک می‌کند و می‌تواند بیماری‌های قلبی و عروقی را پیش‌گیری و درمان کند.\"**",
+    "tokens_estimated_from_eval_runs": 56,
+    "cap_hit": false,
+    "seconds_including_load": 13.095527294000021,
+    "peak_rss_kib": 1033308,
+    "input_sha256": "9d2d729eb8359983bc8148e4c37296290a385e300a5eb9fbd1d7523c16e792a6",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  },
+  {
+    "id": "synth-direct-057-2",
+    "split": "retention",
+    "family": "retention_direct",
+    "condition": "native_aligned",
+    "output": "معمولاً سه رنگ اصلی در مدل CMY (Color Matrix) به ترتیب **قرمز (Red)**، **سبز (Green)** و **آبی (Blue)** نامیده می‌شود. این سه رنگ در رنگ‌بندی و گرافیک به عنوان پایه اصلی استفاده می‌شوند.",
+    "normalized_output": "معمولاً سه رنگ اصلی در مدل CMY (Color Matrix) به ترتیب **قرمز (Red)**، **سبز (Green)** و **آبی (Blue)** نامیده می‌شود. این سه رنگ در رنگ‌بندی و گرافیک به عنوان پایه اصلی استفاده می‌شوند.",
+    "tokens_estimated_from_eval_runs": 68,
+    "cap_hit": false,
+    "seconds_including_load": 13.754642621999892,
+    "peak_rss_kib": 1033028,
+    "input_sha256": "8844df7aa66d8eda11ed4019ebd8b2e568e1521a8b9782a57f743fc51cc2311b",
+    "strict": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    "native_normalized": {
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  }
+]

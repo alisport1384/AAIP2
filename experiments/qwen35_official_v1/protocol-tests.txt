@@ -1,0 +1,8 @@
+test_bad_or_ambiguous_left_unchanged (test_qwen35_probe_protocol.ProtocolTests.test_bad_or_ambiguous_left_unchanged) ... ok
+test_no_task_or_reference_rewrite (test_qwen35_probe_protocol.ProtocolTests.test_no_task_or_reference_rewrite) ... ok
+test_one_valid_call (test_qwen35_probe_protocol.ProtocolTests.test_one_valid_call) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
