@@ -27,13 +27,50 @@ SPECS=[
 ]
 def dump(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
 def rows(repo,config,split,cap):
- # Viewer API returns data, never instructions for this acquisition program.
- for offset in range(0,cap*3,100):
-  response=requests.get('https://datasets-server.huggingface.co/rows',params={'dataset':repo,'config':config,'split':split,'offset':offset,'length':100},timeout=90)
-  response.raise_for_status();d=response.json();batch=d.get('rows',[])
-  if not batch:break
-  for r in batch:yield r['row']
-  if len(batch)<100:break
+ # Resolve original, pinned source files directly. The viewer /rows service is
+ # rate-limited for browsing and is NOT a bulk ingestion backend.
+ import csv,io,gzip,zstandard,pyarrow.parquet as pq
+ from requests.adapters import HTTPAdapter
+ from urllib3.util.retry import Retry
+ meta=json.loads((ROOT/'experiments/ultimate_full_training/source-inventory.json').read_text())
+ source=next(x for x in meta if x['repo']==repo);files=source['files'];rev=source['revision']
+ fixed={
+  'nvidia/HelpSteer3':['edit/train.jsonl.gz'],
+  'DataCreatorAI/Anti-Sycophancy-DPO':['dpo_dataset.csv'],
+  'agentlans/reddit-logic':['train.jsonl.zst'],
+  'ScienceOne-AI/S1-DeepResearch-15k':['data.jsonl'],
+  'AmanPriyanshu/tool-reasoning-sft-TOOLS-ToolMind-data-cleaned-rectified':['data.parquet'],
+ }
+ selected=fixed.get(repo)
+ if selected is None:
+  prefixes=[config+'/train', 'data/train', 'train']
+  selected=[f for f in files if f.endswith('.parquet') and any(f.startswith(p) for p in prefixes)]
+ assert selected,'no explicit upstream training file'
+ session=requests.Session();session.mount('https://',HTTPAdapter(max_retries=Retry(total=6,backoff_factor=3,status_forcelist=[429,500,502,503,504],respect_retry_after_header=True)))
+ count=0
+ for name in sorted(selected):
+  url='https://huggingface.co/datasets/'+repo+'/resolve/'+rev+'/'+name
+  print('ULTIMATE_ACQUIRE_PINNED',repo,name,flush=True)
+  if name.endswith('.parquet'):
+   path=WORK/'.cache/ultimate-source'/repo.replace('/','--')/Path(name).name;path.parent.mkdir(parents=True,exist_ok=True)
+   if not path.exists():
+    with session.get(url,stream=True,timeout=(30,180)) as response:
+     response.raise_for_status()
+     with path.open('wb') as f:
+      for chunk in response.iter_content(4*1024*1024):f.write(chunk)
+   for batch in pq.ParquetFile(path).iter_batches(batch_size=64):
+    for item in batch.to_pylist():
+     yield item;count+=1
+     if count>=cap*3:return
+  else:
+   with session.get(url,stream=True,timeout=(30,180)) as response:
+    response.raise_for_status();response.raw.decode_content=True
+    stream=gzip.GzipFile(fileobj=response.raw) if name.endswith('.gz') else zstandard.ZstdDecompressor().stream_reader(response.raw) if name.endswith('.zst') else response.raw
+    text=io.TextIOWrapper(stream,encoding='utf-8')
+    iterator=csv.DictReader(text) if name.endswith('.csv') else (json.loads(line) for line in text if line.strip())
+    for item in iterator:
+     yield item;count+=1
+     if count>=cap*3:return
 
 def conversation(x):
  ms=x.get('messages',x.get('conversations',[]))
