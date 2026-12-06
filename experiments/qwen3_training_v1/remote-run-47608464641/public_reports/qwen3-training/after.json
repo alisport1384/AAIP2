@@ -1,0 +1,132 @@
+{
+  "records": [
+    {
+      "id": "target-dev-route-0-general_web",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"news_wiki\"}}\n</tool_call>",
+      "tokens": 37,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-arxiv",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"code\", \"time_range\": \"any\", \"exact_phrase\": \"سنجش آلودگی هوا\"}}\n</tool_call>",
+      "tokens": 57,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-pubmed",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"code\"}}\n</tool_call>",
+      "tokens": 35,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-scholar",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 54,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-code",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"سنجش آلودگی هوا\", \"engine_group\": \"code\", \"time_range\": \"any\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 48,
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-news_wiki",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"نیازم تازه‌ترین گزارش خبری دربارهٔ «سنجش آلودگی هوا»\"}}\n</tool_call>",
+      "tokens": 52,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-direct-0",
+      "output": "سنجش آلودگی هوا",
+      "tokens": 10,
+      "passed": true,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-route-1-general_web",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"پیش بینی مصرف انرژی\", \"engine_group\": \"general_web\"}}\n</tool_call>",
+      "tokens": 39,
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-arxiv",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"پیش بینی مصرف انرژی\", \"engine_group\": \"general_web\", \"time_range\": \"any\", \"domain_filter\": \"\", \"exact_phrase\": \"\"}}\n</tool_call>",
+      "tokens": 57,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-pubmed",
+      "output": "<tool_call>\n{\"name\": \"kb_query\", \"arguments\": {\"category_slug\": \"health\", \"query\": \"health\", \"top_k\": 1}}\n</tool_call>",
+      "tokens": 34,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-scholar",
+      "output": "<tool_call>\n{\"name\": \"kb_query\", \"arguments\": {\"category_slug\": \"energy\", \"query\": \"energy\", \"top_k\": 20}}\n</tool_call>",
+      "tokens": 35,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-code",
+      "output": "<tool_call>\n{\"name\": \"kb_query\", \"arguments\": {\"category_slug\": \"energy\", \"query\": \"پیش بینی مصرف انرژی\", \"top_k\": 2}}\n</tool_call>",
+      "tokens": 45,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-news_wiki",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"پیش بینی مصرف انرژی\", \"engine_group\": \"news_wiki\"}}\n</tool_call>",
+      "tokens": 40,
+      "passed": true,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-direct-1",
+      "output": "پیش بینی مصرف انرژی",
+      "tokens": 13,
+      "passed": true,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-clarify-0",
+      "output": "روش یا محصول مناسب را بنویس.",
+      "tokens": 17,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-clarify-1",
+      "output": "برای نگهداری رمزها راهکار بده.",
+      "tokens": 18,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-ground-0",
+      "output": "اندازهٔ ثبت‌شده در جدول آزمایشی 62 واحد است.",
+      "tokens": 26,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-ground-1",
+      "output": "999",
+      "tokens": 4,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  ],
+  "passed": 5,
+  "total": 18
+}

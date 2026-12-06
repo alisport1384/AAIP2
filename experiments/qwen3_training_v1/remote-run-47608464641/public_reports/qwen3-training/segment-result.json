@@ -1,0 +1,10 @@
+{
+  "start_step": 0,
+  "end_step": 64,
+  "updates_this_segment": 64,
+  "fa_examples_seen_total": 128,
+  "corpus_train_rows": 20728,
+  "training_complete": false,
+  "release_approved": false,
+  "seconds_train_and_after_eval": 6854.600054535
+}

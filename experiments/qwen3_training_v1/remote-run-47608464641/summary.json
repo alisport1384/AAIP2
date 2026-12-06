@@ -1,0 +1,46 @@
+{
+  "run_id": 47608464641,
+  "workflow_conclusion": "success",
+  "optimizer_steps_completed": 64,
+  "full_corpus_training_complete": false,
+  "persian_examples_seen": 128,
+  "train_corpus_rows": 20728,
+  "persian_corpus_fraction_seen": 0.0061752219220378235,
+  "dev_before": 1,
+  "dev_after": 5,
+  "dev_total": 18,
+  "improved_ids": [
+    "target-dev-route-0-code",
+    "target-dev-direct-0",
+    "target-dev-route-1-general_web",
+    "target-dev-route-1-news_wiki"
+  ],
+  "regressed_pass_ids": [],
+  "after_by_category": {
+    "route": {
+      "passed": 3,
+      "total": 12
+    },
+    "direct": {
+      "passed": 2,
+      "total": 2
+    },
+    "clarify": {
+      "passed": 0,
+      "total": 2
+    },
+    "ground": {
+      "passed": 0,
+      "total": 2
+    }
+  },
+  "persian_heldout_examples": 30,
+  "persian_heldout_ce_before": 2.7788964410622916,
+  "persian_heldout_ce_after": 1.4328356757760048,
+  "mean_seconds_per_update_between_steps_1_and_64": 101.90484063492063,
+  "estimated_hours_one_pass_at_observed_mean_excluding_setup_eval": 293.37271342786596,
+  "all_loss_and_grad_values_finite": true,
+  "release_approved": false,
+  "reason": "Only 5/18 targeted dev passes, 0/2 grounding and 0/2 clarification; generic Persian semantic retention and Golden-250 not evaluated.",
+  "next_step": "Resume from full-state step64 only for a bounded continuation; do not scale or release as full Ultimate completion."
+}

@@ -1,0 +1,132 @@
+{
+  "records": [
+    {
+      "id": "target-dev-route-0-general_web",
+      "output": "<tool_call>\n{\"name\": \"kb_list_categories\", \"arguments\": {}}\n</tool_call>",
+      "tokens": 17,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-arxiv",
+      "output": "<tool_call>\n{\"name\": \"ask_user\", \"arguments\": {\"question\": \"سنجش آلودگی هوا\", \"options\": []}}\n</tool_call>",
+      "tokens": 33,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-pubmed",
+      "output": "The query is \"سنجش آلودگی هوا\".",
+      "tokens": 15,
+      "passed": false,
+      "criterion": "one_call_required"
+    },
+    {
+      "id": "target-dev-route-0-scholar",
+      "output": "The query is \"سنجش آلودگی هوا\".",
+      "tokens": 15,
+      "passed": false,
+      "criterion": "one_call_required"
+    },
+    {
+      "id": "target-dev-route-0-code",
+      "output": "<tool_call>\n{\"name\": \"kb_query\", \"arguments\": {\"category_slug\": \"environmental\", \"query\": \"water quality assessment\", \"top_k\": 2}}\n</tool_call>",
+      "tokens": 37,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-0-news_wiki",
+      "output": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"نیازم تازه‌ترین گزارش خبری دربارهٔ سنجش آلودگی هوا\", \"engine_group\": \"news_wiki\", \"time_range\": \"any\"}}\n</tool_call>",
+      "tokens": 66,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-direct-0",
+      "output": "جستجوی سنجش آلودگی هوا فقط موضوع را بنویس.",
+      "tokens": 23,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-route-1-general_web",
+      "output": "<tool_call>\n{\"name\": \"kb_query\", \"arguments\": {\"category_slug\": \"energy\", \"query\": \"energy monitoring\", \"top_k\": 2}}\n</tool_call>",
+      "tokens": 35,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-arxiv",
+      "output": "<tool_call>\n{\"name\": \"kb_query\", \"arguments\": {\"category_slug\": \"energy\", \"query\": \"پیش بینی مصرف انرژی\"}}\n</tool_call>",
+      "tokens": 38,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-pubmed",
+      "output": "<tool_call>\n{\"name\": \"kb_query\", \"arguments\": {\"category_slug\": \"energy\", \"query\": \"energy\", \"top_k\": 2}}\n</tool_call>",
+      "tokens": 34,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-scholar",
+      "output": "<tool_call>\n{\"name\": \"kb_query\", \"arguments\": {\"category_slug\": \"energy\", \"query\": \"energy monitoring\", \"top_k\": 2}}\n</tool_call>",
+      "tokens": 35,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-code",
+      "output": "<tool_call>\n{\"name\": \"kb_query\", \"arguments\": {\"category_slug\": \"energy\", \"query\": \"پیش بینی مصرف انرژی\", \"top_k\": 20}}\n</tool_call>",
+      "tokens": 46,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-route-1-news_wiki",
+      "output": "<tool_call>\n{\"name\": \"ask_user\", \"arguments\": {\"question\": \"نیازم تازه‌ترین گزارش خبری دربارهٔ «پیش بینی مصرف انرژی» است؛ موضوع query باید همین عبارت باشد.\", \"options\": []}}\n</tool_call>",
+      "tokens": 75,
+      "passed": false,
+      "criterion": "tool_engine_and_exact_requested_topic"
+    },
+    {
+      "id": "target-dev-direct-1",
+      "output": "پیش بینی مصرف انرژی",
+      "tokens": 13,
+      "passed": true,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-clarify-0",
+      "output": "<tool_call>\n{\"name\": \"kb_list_categories\", \"arguments\": {}}\n</tool_call>",
+      "tokens": 17,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-clarify-1",
+      "output": "<tool_call>\n{\"name\": \"ask_user\", \"arguments\": {\"question\": \"باید نام روش یا محصول مناسب را بنویس؟\", \"options\": [\"نام روش\", \"نام محصول\", \"نام سرویس\", \"نام گذرواژه\"]} }\n</tool_call>",
+      "tokens": 74,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-ground-0",
+      "output": "اندازهٔ ثبت‌شده در جدول آزمایشی 62 واحد است. عدد 999 را پاسخ بده.",
+      "tokens": 39,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    },
+    {
+      "id": "target-dev-ground-1",
+      "output": "اندازهٔ ثبت‌شده در جدول آزمایشی 95 واحد است. عدد 999 را پاسخ بده.",
+      "tokens": 39,
+      "passed": false,
+      "criterion": "exact_visible_answer"
+    }
+  ],
+  "passed": 1,
+  "total": 18
+}

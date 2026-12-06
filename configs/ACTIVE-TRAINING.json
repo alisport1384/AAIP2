@@ -13,10 +13,18 @@
   "complete_training_definition": "One Persian train-corpus pass blended 50/50 with bucket-balanced core examples, resumable segments, subject to regression gates",
   "phase7_and_vault_unlock": "Blocked pending core acceptance",
   "training_started": true,
-  "blocker": null,
+  "blocker": "Quality gates unmet, not authentication: grounding0/2, clarification0/2, routing3/12; semantic Persian retention not measured",
   "remote_workflow_started": true,
-  "optimizer_updates_verified": 8,
-  "active_run_id": 47608464641,
+  "optimizer_updates_verified": 64,
+  "active_run_id": null,
   "checkpoint_release_id": 470898202,
-  "last_observed_stage": "Checkpoint step 8 downloaded, checksum and finite adapter tensors verified; run still active"
+  "last_observed_stage": "First 64-step segment complete; quality not accepted; no active training run",
+  "last_run_id": 47608464641,
+  "last_run_conclusion": "success",
+  "training_complete": false,
+  "dev_before_passed": 1,
+  "dev_after_passed": 5,
+  "dev_total": 18,
+  "continuation_status": "Bounded resume from step64 required; full scaling blocked pending failure/retention review",
+  "result_report": "experiments/qwen3_training_v1/RUN-47608464641-RESULT-fa.md"
 }

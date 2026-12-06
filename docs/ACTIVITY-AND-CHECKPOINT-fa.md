@@ -2173,3 +2173,11 @@ commit306561d با موفقیت push شد؛ API dispatch204 و run47608464641،j
 
 ### ادامه: اولین وزن‌آموزی واقعی Qwen3 تأیید شد
 checkpoint-step-0008.tar و checksum ازdraft470898202 دریافت؛۷۶۸۶۱۴۴۰bytes،SHA256=3be4ada26a9c0dd308ed4b1c1f4a53f925dc5688650ac4f697194d85f5f4b521 برابر. state.step=8 بدون اجرای pickle با pickletools خوانده شد؛optimizer/torch_rng/python_rng موجود؛۳۹۲tensorFP32 آداپتورهمگیfiniteو۵۰۴۶۲۷۲مقدارغیرصفر. حداقل۸updateواقعی؛نه صرفdispatch. کیفیت/resumeکامل هنوزاثباتنشده،runفعال وپایشادامه‌دارد.
+
+## ادامه تا پایان واقعی نخستین رانQwen3 و حکم پذیرش
+کاربر «ادامه» خواست. پیش از مرحله، وبِ مستندات رسمی GitHub دربارهٔ log jobs بررسی شد؛ logمرحلهٔزنده404بود و به‌جای جعل streaming،statusوcheckpointپایششد. runnerبدونوقفهتاکمال۶۴updateپیشرفتکرد؛گام‌های۸/۱۶/۲۴/۳۲/۴۰/۴۸/۵۶/۶۴draft470898202باقی‌اند. پایشگرartifact/logپسازcompleted/successدانلودکردوخاتمه‌یافت؛ران دیگریdispatchنشده.
+- تأییداجرایی:۶۴update،۱۲۸FA(۷۳pn_sum/۵۱FarsTail/۴Aya)+۱۲۸انتخابcore؛همهloss/gradهاfinite. checksumcheckpoint۶۴=ca8910c36074a775b249006898e14f8aa652d8ea96b5eb02df9de2edce2dc281،state.step۶۴باpickletoolsبدوناجرایpickle،۳۹۲tensorآداپتورfinite. optimizer/RNGدرcheckpointذخیره؛resumeعملیهنوزآزموده‌نیست.
+- نتیجهواقعیهمانdev:۱/۱۸قبل→۵/۱۸بعد،۴بهبود۰پاس‌ازدست‌رفتهدرهمینمجموعه؛routing۳/۱۲،direct۲/۲،clarify۰/۲،ground۰/۲. مثالنقضپذیرش:arxivبهموتورcodeمی‌رود؛ground1خروجی۹۹۹ودستورداخلشواهدرامی‌پذیرد. بههمینعلتموفقیتفنیآموزشتأییدوپذیرشکیفی/انتشارردشد؛اینردبه‌معنیاثباتناممکن‌بودنآموزشبیشترنیست.
+- CEروی۳۰heldoutمتوازن۲٫۷۷۸۸۹۶→۱٫۴۳۲۸۳۶؛کاهشCEاثباتحفظعمومیفارسی/حقیقت‌گویی‌نیست. Goldenفقطlock/leakcheckشدنهgenerationeval؛آزمونمعناییفارسیوهمهگیت‌هاهنوزانجامنشده.
+- زمانtrain+aftereval۶۸۵۴٫۶s≈۱۱۴دقیقه؛کلjob≈۱۲۳دقیقه.فاصلهTRAIN۱تا۶۴≈۱۰۱٫۹ثانیه/update؛تخمینیک‌عبور۱۰۳۶۴step≈۲۹۳ساعتبدونسربار.اینبرآوردکامل‌ترازتخمینموقت۳۲۴ساعتیبین۸و۱۶است.peakRAMاندازه‌گیرینشد.۱۲۸/۲۰۷۲۸=۰٫۶۲٪FAدیده‌شدهنهآموزشکاملcorpus/Ultimate.
+- تصمیم‌دستیار:نهشروع‌دوبارهازصفرنهگسترشکور۲۹۳ساعتیباادعایپذیرش؛checkpoint۶۴حفظ،گامبعدیboundedresume/آزموناجراییresumeوممیزیشکست‌هایابزار/تزریقوretentionاست. مرحلهبعدdispatchنشده؛هیچمانعcredential/ابهاممدلوجودندارد.گزارشواحداینفعالیتexperiments/qwen3_training_v1/RUN-47608464641-RESULT-fa.md،تمامbefore/after/trace/plan/نتیجه/logدرremote-run-47608464641حفظشد. canonicalCURRENT/ACTIVE/STATUSتصحیحشد؛وزنقدیمیAAIP/Driveدست‌نخورده؛Phase7/Vault/releaseقفل.

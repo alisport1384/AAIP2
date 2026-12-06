@@ -1,0 +1,10 @@
+{
+  "examples": 30,
+  "source_counts": {
+    "aya": 10,
+    "pn_sum": 10,
+    "farstail": 10
+  },
+  "mean_per_conversation_assistant_ce": 1.4328356757760048,
+  "not_semantic_quality_certification": true
+}

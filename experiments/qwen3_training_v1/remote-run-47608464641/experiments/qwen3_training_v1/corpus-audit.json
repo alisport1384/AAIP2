@@ -1,0 +1,70 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "sources": [
+    {
+      "repo": "CohereForAI/aya_dataset",
+      "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "file": "data/train-00000-of-00001.parquet",
+      "sha256": "51baa85043b569ba117f41516b32d1b0e4e2647fb203a08933f98a556fb1fb06",
+      "license": "Apache-2.0",
+      "source_split": "train"
+    },
+    {
+      "repo": "ParsiAI/FarsInstruct",
+      "revision": "54febf62f962beec79568ef7473638faa9829c0f",
+      "file": "pn_sum/train-00000-of-00005.parquet",
+      "sha256": "663a03476cd54d23c3c805bd76fb0263e8d8724a853660f0da56ec891de8d1d3",
+      "license": "Apache-2.0 compilation; MIT upstream pn_summary",
+      "source_split": "train"
+    },
+    {
+      "repo": "ParsiAI/FarsInstruct",
+      "revision": "54febf62f962beec79568ef7473638faa9829c0f",
+      "file": "farstail/train-00000-of-00001.parquet",
+      "sha256": "a832440c4d591684170566cbaacdc71bf9997cb07475c15caa2f61ccb7654e27",
+      "license": "Apache-2.0 compilation and upstream FarsTail",
+      "source_split": "train"
+    }
+  ],
+  "counts": {
+    "aya/scanned": 202362,
+    "aya/candidate": 1578,
+    "aya/accepted": 1228,
+    "aya/duplicate_prompt_or_tail": 349,
+    "aya/over_1536_tokens": 1,
+    "pn_sum/scanned": 70290,
+    "pn_sum/not_summary": 57561,
+    "pn_sum/candidate": 12729,
+    "pn_sum/accepted": 12000,
+    "pn_sum/over_1536_tokens": 52,
+    "pn_sum/duplicate_prompt_or_tail": 677,
+    "farstail/scanned": 8068,
+    "farstail/candidate": 8068,
+    "farstail/accepted": 8000,
+    "farstail/duplicate_prompt_or_tail": 68
+  },
+  "train_rows": 20728,
+  "dev_rows": 500,
+  "dev_source_counts": {
+    "pn_sum": 200,
+    "aya": 100,
+    "farstail": 200
+  },
+  "ignored_frequent_windows": 14,
+  "document_clusters": 19586,
+  "max_cluster": 24,
+  "max_tokens": 1536,
+  "training_updates": 0,
+  "human_review_completed": false,
+  "release_approved": false,
+  "limitations": [
+    "Source-split train only; no original test/validation used.",
+    "Partial pn_sum acquisition first shard, capped 12k accepted; not full FarsInstruct training.",
+    "Automated Persian/script/length/dedup/leak filters do not guarantee truth or native-quality.",
+    "80-char window groups limit template/document leakage but not semantic leakage.",
+    "Core agentic curriculum must be blended; this corpus alone does not implement Ultimate E2E."
+  ],
+  "persian_train_sha256": "bc1b2e23be9f4cb0383370bad760caf78729ed4f2f4c6fe6c0bbe721411d0b3a",
+  "persian_dev_sha256": "b1f1dba8a17ebd4d69977d64d4386596841b97b3a147cd5f5f066f6f4b36675d"
+}

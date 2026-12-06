@@ -1,0 +1,113 @@
+{
+  "run_id": 47608464641,
+  "status": "completed",
+  "conclusion": "success",
+  "verified_remote_checkpoint_steps": [
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64
+  ],
+  "assets": [
+    {
+      "id": 839525243,
+      "name": "checkpoint-step-0008.tar",
+      "size": 76861440,
+      "created_at": "2026-12-06T04:49:42Z"
+    },
+    {
+      "id": 839525420,
+      "name": "checkpoint-step-0008.tar.sha256",
+      "size": 65,
+      "created_at": "2026-12-06T04:49:46Z"
+    },
+    {
+      "id": 839564258,
+      "name": "checkpoint-step-0016.tar",
+      "size": 76861440,
+      "created_at": "2026-12-06T05:04:42Z"
+    },
+    {
+      "id": 839564424,
+      "name": "checkpoint-step-0016.tar.sha256",
+      "size": 65,
+      "created_at": "2026-12-06T05:04:46Z"
+    },
+    {
+      "id": 839606735,
+      "name": "checkpoint-step-0024.tar",
+      "size": 76861440,
+      "created_at": "2026-12-06T05:20:00Z"
+    },
+    {
+      "id": 839606986,
+      "name": "checkpoint-step-0024.tar.sha256",
+      "size": 65,
+      "created_at": "2026-12-06T05:20:03Z"
+    },
+    {
+      "id": 839645209,
+      "name": "checkpoint-step-0032.tar",
+      "size": 76861440,
+      "created_at": "2026-12-06T05:33:54Z"
+    },
+    {
+      "id": 839645345,
+      "name": "checkpoint-step-0032.tar.sha256",
+      "size": 65,
+      "created_at": "2026-12-06T05:33:58Z"
+    },
+    {
+      "id": 839674319,
+      "name": "checkpoint-step-0040.tar",
+      "size": 76861440,
+      "created_at": "2026-12-06T05:46:09Z"
+    },
+    {
+      "id": 839674457,
+      "name": "checkpoint-step-0040.tar.sha256",
+      "size": 65,
+      "created_at": "2026-12-06T05:46:12Z"
+    },
+    {
+      "id": 839708255,
+      "name": "checkpoint-step-0048.tar",
+      "size": 76861440,
+      "created_at": "2026-12-06T06:01:00Z"
+    },
+    {
+      "id": 839708864,
+      "name": "checkpoint-step-0048.tar.sha256",
+      "size": 65,
+      "created_at": "2026-12-06T06:01:09Z"
+    },
+    {
+      "id": 839745110,
+      "name": "checkpoint-step-0056.tar",
+      "size": 76861440,
+      "created_at": "2026-12-06T06:13:03Z"
+    },
+    {
+      "id": 839745303,
+      "name": "checkpoint-step-0056.tar.sha256",
+      "size": 65,
+      "created_at": "2026-12-06T06:13:07Z"
+    },
+    {
+      "id": 839783677,
+      "name": "checkpoint-step-0064.tar",
+      "size": 76861440,
+      "created_at": "2026-12-06T06:26:49Z"
+    },
+    {
+      "id": 839783835,
+      "name": "checkpoint-step-0064.tar.sha256",
+      "size": 65,
+      "created_at": "2026-12-06T06:26:52Z"
+    }
+  ]
+}
