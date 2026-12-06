@@ -13,5 +13,10 @@
   "complete_training_definition": "One Persian train-corpus pass blended 50/50 with bucket-balanced core examples, resumable segments, subject to regression gates",
   "phase7_and_vault_unlock": "Blocked pending core acceptance",
   "training_started": false,
-  "blocker": "Authenticated remote CPU execution required; local host ~2GiB insufficient for FP32 training"
+  "blocker": null,
+  "remote_workflow_started": true,
+  "optimizer_updates_verified": 0,
+  "active_run_id": 47608464641,
+  "checkpoint_release_id": 470898202,
+  "last_observed_stage": "Training step in progress; optimizer updates not yet verified"
 }
