@@ -2170,3 +2170,6 @@ https://arxiv.org/abs/1606.09282
 
 ### dispatch تأییدشده
 commit306561d با موفقیت push شد؛ API dispatch204 و run47608464641،job145952440228،draft470898202. تست/prepare/preflight موفق؛ train in_progress. checkpoint هنوز مشاهده نشده، update تأییدشده۰؛ پایشگر پس‌زمینه فعال است. نه پایان۶۴step و نه پایانکل‌آموزش ادعا نمی‌شود.
+
+### ادامه: اولین وزن‌آموزی واقعی Qwen3 تأیید شد
+checkpoint-step-0008.tar و checksum ازdraft470898202 دریافت؛۷۶۸۶۱۴۴۰bytes،SHA256=3be4ada26a9c0dd308ed4b1c1f4a53f925dc5688650ac4f697194d85f5f4b521 برابر. state.step=8 بدون اجرای pickle با pickletools خوانده شد؛optimizer/torch_rng/python_rng موجود؛۳۹۲tensorFP32 آداپتورهمگیfiniteو۵۰۴۶۲۷۲مقدارغیرصفر. حداقل۸updateواقعی؛نه صرفdispatch. کیفیت/resumeکامل هنوزاثباتنشده،runفعال وپایشادامه‌دارد.
