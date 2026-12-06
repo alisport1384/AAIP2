@@ -1,0 +1,11 @@
+{
+  "release_id": 470988010,
+  "dispatch_http": 204,
+  "commit": "2528ab6bcc5eb51df9b5ad61d1a6d5f91ea1477e",
+  "stage": "core_sft",
+  "dispatched_at": "2026-12-06T07:29:06.448762+00:00",
+  "setup_run_superseded": 47623080400,
+  "active_run_id": 47623793005,
+  "failed_acquisition_run": 47623169618,
+  "failed_dependency_run": 47623585440
+}

@@ -2202,3 +2202,6 @@ checkpoint-step-0008.tar و checksum ازdraft470898202 دریافت؛۷۶۸۶۱
 
 ### وابستگی فراموش‌شده در loaderجدید
 ران47623585440قبل‌ازآموزش متوقف شد: `zstandard`درمحیط pinned موجود نبود؛ importمشترک آن حتی Parquet/CSVرا هم مسدود کرد. این خطایمن درتعریفوابستگی loaderجدیدبود، نه ردکیفیتمدل و نه مشکلمنبع. نصبصریح`zstandard==0.23.0`بهworkflowافزودهشد و evidenceدریافتداده حتیپیشازگاردتعدادذخیره می‌شود. هیچupdateقبلی ازدست‌نرفتهو checkpoint64حفظاست.
+
+### شناسهٔ اجرای اصلاح‌شده و وضعیت تأییدشده
+ران **47623793005** باکد2528ab6 وdraft470988010واقعاًdispatchشد؛APIوضعیتin_progress،نصبمحیطCPUوpyarrow/zstandardموفق،acquisitionفعال راگزارشکرد. هیچupdateجدیدیاپایانآموزشادعانمی‌شود. پایشگرزندهفعالاستوworkflowزنجیرهٔوابستهٔادامهراپسازcheckpointتنظیمکرده؛DPO/نقاد/exportهنوزشروع‌نشده‌اند. گزارشخواناSTATUS-fa.mdوفهرستمنابعوشواهدdispatchدرexperiments/ultimate_full_trainingثبتشدند.
