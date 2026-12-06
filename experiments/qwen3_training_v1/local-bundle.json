@@ -1,0 +1,8 @@
+{
+  "path": "/home/user/AAIP2-work/qwen3-persian-curriculum-v1.tar.gz",
+  "bytes": 39443621,
+  "sha256": "bdc3c4987895c8eb5e7a95c30995d71beb3160e1b0c8b3be2756615635f61593",
+  "git_publish": false,
+  "contains": "20728 train + 500 heldout, native token features and attribution",
+  "restore": "Extract to QWEN3_WORK/.cache/ to restore curriculum/"
+}

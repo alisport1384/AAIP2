@@ -1,0 +1,274 @@
+{
+  "repo": "ParsiAI/FarsInstruct",
+  "revision": "54febf62f962beec79568ef7473638faa9829c0f",
+  "license": "apache-2.0",
+  "files": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "before_and_after_vertical.pdf"
+    },
+    {
+      "rfilename": "data/test-00000-of-00002.parquet"
+    },
+    {
+      "rfilename": "data/test-00001-of-00002.parquet"
+    },
+    {
+      "rfilename": "data/train-00000-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00001-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00002-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00003-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00004-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00005-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00006-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00007-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00008-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00009-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00010-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00011-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00012-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/train-00013-of-00014.parquet"
+    },
+    {
+      "rfilename": "data/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "digi_sentiment/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "digi_sentiment/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "digi_sentiment/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "digimag/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "digimag/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "digimag/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "exappc/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "exappc/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "exappc/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "farstail/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "farstail/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "farstail/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "high-quality.jpeg"
+    },
+    {
+      "rfilename": "p3_qa_translated/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "p3_qa_translated/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "pars_absa/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "pars_absa/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "pars_absa/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_comp/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_comp/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_comp/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_en_fa/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_en_fa/train-00000-of-00002.parquet"
+    },
+    {
+      "rfilename": "parsinlu_en_fa/train-00001-of-00002.parquet"
+    },
+    {
+      "rfilename": "parsinlu_en_fa/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_entailment/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_entailment/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_entailment/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_fa_en/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_fa_en/train-00000-of-00002.parquet"
+    },
+    {
+      "rfilename": "parsinlu_fa_en/train-00001-of-00002.parquet"
+    },
+    {
+      "rfilename": "parsinlu_fa_en/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_multiple_choice/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_multiple_choice/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_multiple_choice/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_qpp/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_qpp/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_qpp/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "parsinlu_sentiment/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "persian_ner/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "persian_ner/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "persian_news/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "persian_news/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "persian_news/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "persian_qa/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "persian_qa/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "peyma/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "peyma/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "peyma/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "photo_2024-09-13_11-13-49.jpg"
+    },
+    {
+      "rfilename": "pn_sum/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "pn_sum/train-00000-of-00005.parquet"
+    },
+    {
+      "rfilename": "pn_sum/train-00001-of-00005.parquet"
+    },
+    {
+      "rfilename": "pn_sum/train-00002-of-00005.parquet"
+    },
+    {
+      "rfilename": "pn_sum/train-00003-of-00005.parquet"
+    },
+    {
+      "rfilename": "pn_sum/train-00004-of-00005.parquet"
+    },
+    {
+      "rfilename": "pn_sum/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "snapp_sentiment/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "snapp_sentiment/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "snapp_sentiment/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "syntran/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "wiki_sum/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "wiki_sum/train-00000-of-00003.parquet"
+    },
+    {
+      "rfilename": "wiki_sum/train-00001-of-00003.parquet"
+    },
+    {
+      "rfilename": "wiki_sum/train-00002-of-00003.parquet"
+    },
+    {
+      "rfilename": "wiki_sum/validation-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "xl_wic/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "xl_wic/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "xl_wic/validation-00000-of-00001.parquet"
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "pn_sum-aa2c3a34cf0dfab2ab04",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 792,
+    "assistant_tokens": 47
+  },
+  {
+    "id": "pn_sum-3b25b328a8be38a3d6f0",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 603,
+    "assistant_tokens": 92
+  },
+  {
+    "id": "pn_sum-e8d401ad9b7d1a998c6f",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 1309,
+    "assistant_tokens": 133
+  },
+  {
+    "id": "pn_sum-9040b5207466b5d159fd",
+    "source": "pn_sum",
+    "template": "given_article_summarize",
+    "tokens": 706,
+    "assistant_tokens": 59
+  },
+  {
+    "id": "pn_sum-ffb0c9d124c5ebde9321",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 802,
+    "assistant_tokens": 133
+  },
+  {
+    "id": "farstail-9352ecc26f2100cb4928",
+    "source": "farstail",
+    "template": "classify",
+    "tokens": 354,
+    "assistant_tokens": 11
+  },
+  {
+    "id": "pn_sum-df5dce4bc1e108b5ed9e",
+    "source": "pn_sum",
+    "template": "given_article_summarize",
+    "tokens": 705,
+    "assistant_tokens": 63
+  },
+  {
+    "id": "pn_sum-74375299d9d954aee4a6",
+    "source": "pn_sum",
+    "template": "given_article_summarize",
+    "tokens": 513,
+    "assistant_tokens": 66
+  },
+  {
+    "id": "farstail-6f03e4089e9be247bbe0",
+    "source": "farstail",
+    "template": "label_to_hypothesis",
+    "tokens": 236,
+    "assistant_tokens": 32
+  },
+  {
+    "id": "pn_sum-91ac661bec821eaec499",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 792,
+    "assistant_tokens": 74
+  },
+  {
+    "id": "farstail-b3daf9f04addbf39e5af",
+    "source": "farstail",
+    "template": "does_this_imply",
+    "tokens": 213,
+    "assistant_tokens": 8
+  },
+  {
+    "id": "pn_sum-1e265a7414daf4135a9c",
+    "source": "pn_sum",
+    "template": "given_article_summarize",
+    "tokens": 1108,
+    "assistant_tokens": 110
+  },
+  {
+    "id": "pn_sum-d2afe30e9c4dba8d8975",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 1288,
+    "assistant_tokens": 96
+  },
+  {
+    "id": "pn_sum-f771cc67af0e7217d716",
+    "source": "pn_sum",
+    "template": "given_article_summarize",
+    "tokens": 730,
+    "assistant_tokens": 78
+  },
+  {
+    "id": "farstail-2fcdaeaf5dd0ca30939f",
+    "source": "farstail",
+    "template": "can_you_infer",
+    "tokens": 224,
+    "assistant_tokens": 7
+  },
+  {
+    "id": "farstail-ed7c1f5444dfa1f84a33",
+    "source": "farstail",
+    "template": "do_they_relate",
+    "tokens": 168,
+    "assistant_tokens": 7
+  },
+  {
+    "id": "pn_sum-56d18f9d0817b33ef27e",
+    "source": "pn_sum",
+    "template": "given_article_summarize",
+    "tokens": 1240,
+    "assistant_tokens": 107
+  },
+  {
+    "id": "pn_sum-cbe4dffde2c6446468f7",
+    "source": "pn_sum",
+    "template": "given_article_summarize",
+    "tokens": 1365,
+    "assistant_tokens": 147
+  },
+  {
+    "id": "pn_sum-96394fbcf2edf8520ba5",
+    "source": "pn_sum",
+    "template": "given_article_summarize",
+    "tokens": 1214,
+    "assistant_tokens": 100
+  },
+  {
+    "id": "farstail-651e4bf9e569310c00b3",
+    "source": "farstail",
+    "template": "can_you_infer",
+    "tokens": 247,
+    "assistant_tokens": 7
+  },
+  {
+    "id": "farstail-0a7655b2b41963645d1a",
+    "source": "farstail",
+    "template": "label_to_hypothesis",
+    "tokens": 208,
+    "assistant_tokens": 44
+  },
+  {
+    "id": "pn_sum-d11b5c92082b9828bb3e",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 1119,
+    "assistant_tokens": 56
+  },
+  {
+    "id": "farstail-156928a8d3c409933a69",
+    "source": "farstail",
+    "template": "confidence",
+    "tokens": 188,
+    "assistant_tokens": 11
+  },
+  {
+    "id": "pn_sum-234c681237f4f72239b4",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 688,
+    "assistant_tokens": 98
+  },
+  {
+    "id": "pn_sum-fb60bfa059ea4acb1f73",
+    "source": "pn_sum",
+    "template": "given_article_summarize",
+    "tokens": 625,
+    "assistant_tokens": 75
+  },
+  {
+    "id": "farstail-074ae716e6d254fa98f6",
+    "source": "farstail",
+    "template": "evaluate",
+    "tokens": 259,
+    "assistant_tokens": 8
+  },
+  {
+    "id": "farstail-4b2a8437c6040aeb91bb",
+    "source": "farstail",
+    "template": "do_they_relate",
+    "tokens": 205,
+    "assistant_tokens": 7
+  },
+  {
+    "id": "farstail-e85f532f93e3b753256e",
+    "source": "farstail",
+    "template": "do_they_relate",
+    "tokens": 139,
+    "assistant_tokens": 7
+  },
+  {
+    "id": "pn_sum-368941af18a0a40edd32",
+    "source": "pn_sum",
+    "template": "given_article_summarize",
+    "tokens": 822,
+    "assistant_tokens": 85
+  },
+  {
+    "id": "farstail-55a7e3602ad84816af94",
+    "source": "farstail",
+    "template": "evaluate",
+    "tokens": 279,
+    "assistant_tokens": 8
+  },
+  {
+    "id": "farstail-07540665589d88970c78",
+    "source": "farstail",
+    "template": "label_to_hypothesis",
+    "tokens": 158,
+    "assistant_tokens": 42
+  },
+  {
+    "id": "pn_sum-9d1479149f7f3528be03",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 522,
+    "assistant_tokens": 68
+  },
+  {
+    "id": "pn_sum-f603cdc1d2e975582a09",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 908,
+    "assistant_tokens": 57
+  },
+  {
+    "id": "pn_sum-1c0963454b667ae9c9b5",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 1309,
+    "assistant_tokens": 138
+  },
+  {
+    "id": "pn_sum-1f46be8846c3147e9d58",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 1202,
+    "assistant_tokens": 59
+  },
+  {
+    "id": "farstail-acd18398f4dc53ecdd4e",
+    "source": "farstail",
+    "template": "does_this_imply",
+    "tokens": 125,
+    "assistant_tokens": 7
+  },
+  {
+    "id": "pn_sum-04fd52ce64c03224d1da",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 739,
+    "assistant_tokens": 94
+  },
+  {
+    "id": "pn_sum-aa4ef1f58718bfbae059",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 572,
+    "assistant_tokens": 79
+  },
+  {
+    "id": "farstail-b0b8fcc204c4fa8c8938",
+    "source": "farstail",
+    "template": "comparison",
+    "tokens": 323,
+    "assistant_tokens": 17
+  },
+  {
+    "id": "pn_sum-7897802aa2eb07038184",
+    "source": "pn_sum",
+    "template": "summarize_the_article",
+    "tokens": 1335,
+    "assistant_tokens": 118
+  }
+]

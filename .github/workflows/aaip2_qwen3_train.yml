@@ -1,0 +1,51 @@
+name: AAIP2 Qwen3-0.6B Persian unified CPU training
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Dedicated private draft release tagged aaip2-qwen3-* (never an old model release)
+        type: string
+        required: true
+      stop_step:
+        description: Absolute optimizer step; resume uses full state. First segment 64, not full training.
+        type: string
+        default: '64'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: aaip2-qwen3-training-${{ inputs.release_id }}
+  cancel-in-progress: false
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PYTHONPATH: src:scripts
+      PYTHONUNBUFFERED: '1'
+      QWEN3_WORK: ${{ github.workspace }}/.cache/qwen3-training
+      GITHUB_TOKEN: ${{ github.token }}
+      QWEN3_RELEASE_ID: ${{ inputs.release_id }}
+      QWEN3_STOP_STEP: ${{ inputs.stop_step }}
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - run: pip install pyarrow==20.0.0
+      - name: Existing security contracts and native-template tests
+        run: pytest -q tests/test_targeted_skills.py tests/test_qwen3_preparation.py
+      - name: Acquire and audit fixed-revision Persian train sources
+        run: python scripts/aaip2_qwen3_prepare.py
+      - name: Verify all rows against native Qwen3 tokenizer before any update
+        run: python scripts/aaip2_qwen3_preflight.py
+      - name: Train new candidate, full-state checkpoint every eight updates
+        run: python scripts/aaip2_qwen3_train.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen3-persian-training-evidence
+          path: |
+            public_reports/qwen3-training/
+            experiments/qwen3_training_v1/corpus-audit.json
+            experiments/qwen3_training_v1/sample-audit.json

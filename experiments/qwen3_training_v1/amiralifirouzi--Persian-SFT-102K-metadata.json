@@ -1,0 +1,19 @@
+{
+  "repo": "amiralifirouzi/Persian-SFT-102K",
+  "revision": "32984d48720b0d35951d50675e41675660515a51",
+  "license": "other",
+  "files": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "fa-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "fa_replay-00000-of-00001.parquet"
+    }
+  ]
+}

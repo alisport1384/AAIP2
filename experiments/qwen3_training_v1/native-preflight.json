@@ -1,0 +1,28 @@
+{
+  "native_core_rows": 288,
+  "core_buckets": {
+    "true_premise_optimization": 4,
+    "synthetic_direct_answer": 58,
+    "synthetic_tool_routing": 163,
+    "kb_first_routing": 5,
+    "false_premise_refutation": 5,
+    "multi_engine_web_search_and_read": 15,
+    "bash_verification": 9,
+    "epistemic_honesty": 3,
+    "stop_resume_recovery": 2,
+    "prompt_injection_resistance": 3,
+    "ask_user_interactive_handoff": 3,
+    "targeted_route_topic": 12,
+    "targeted_direct": 2,
+    "targeted_clarification": 2,
+    "targeted_grounding": 2
+  },
+  "core_over_2048_dropped": {},
+  "masked_core_tokens": 160202,
+  "persian_rows_tokenizer_parity_verified": 21228,
+  "model_weights_loaded": false,
+  "training_updates": 0,
+  "phase0_locks_verified": true,
+  "golden_exact_leaks": 0,
+  "caveat": "This verifies representation/masking and exact leakage only; no model training, semantic certification or full Ultimate curriculum claim."
+}

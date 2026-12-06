@@ -1,3 +1,15 @@
+# تصمیم جاری کاربر: آموزش Qwen3-0.6B؛ داده آماده، آغاز وزن‌آموزی مسدود
+
+- انتخاب صریح جدید: Qwen/Qwen3-0.6B، نه Qwen3.5. مبنای آموزش در `configs/ACTIVE-TRAINING.json` عوض شد؛ نسخهٔ عملیاتی قبلی و شواهد حفظ شده‌اند.
+- مطابق Ultimate، corpus فارسی بزرگ‌تر با core مخلوط می‌شود، نه جایگزین ابزار/مهارت‌های هسته. مخزن فارسی آماده: **۲۰۷۲۸train+۵۰۰heldout** از FarsInstruct pn_sum/FarsTail و Aya با source revision/hash و بررسی مجوز؛ این داده عمدتاً خلاصه‌سازی/استنتاج است، نه کل curriculum نهایی۱۰۵۰۰مثالی Ultimate.
+- preflight کامل:۲۱۲۲۸FAو۲۸۸core با tokenizer بومی Qwen3 برابر؛۳test موفق،قفلGoldenدست‌نخورده. دادهٔ بازشده درcache و بستهٔفشردهٔمحلی۳۹٫۴MB درAAIP2-workحفظ شده؛ rawداده درGit منتشرنمی‌شود.
+- trainer/workflowCPU باcheckpointکامل۸stepوresume آماده است؛ اولینsegment۶۴update تعریف شده، نه آموزش کاملcorpus. **صفر update انجام شده و run آموزشی جدید نداریم.** اجرای integration آموزشی هنوز آزموده نشده است.
+- مانع:دسترسی احرازشدهGitHub/runnerCPU درمحیطفعلی موجودنیست؛RAMمحلی۲GBبرایFP32مدل کافی نیست. انتخاب مدل روشن است و نیاز به سؤال تکراری ندارد؛ برای شروع واقعی فقط دسترسی اجرا باید فراهم شود.
+- گزارش کامل تصمیم/داده/شکاف‌ها/علت وقفه‌ها: `experiments/qwen3_training_v1/STATUS-fa.md`. پس از رفع مانع:push،draftاختصاصیaaip2-qwen3-*،dispatch،پایش تا پایان و ثبت شمار واقعیstep/ارزیابی. Phase7/9وreleaseمحصول همچنان قفل‌اند.
+
+---
+## تاریخچهٔ پیش از تصمیم جدید
+
 # تازه‌ترین بررسی: Qwen3.5-0.8B رسمی، نه Persian Agent
 
 این بخش از وضعیت تاریخی زیر جدیدتر است. بررسی اجرایی در `experiments/qwen35_official_v1/RESULT-fa.md` ثبت شد:
