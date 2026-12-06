@@ -79,7 +79,8 @@ def main():
  def add(ms,bucket,source,target=core,arbiter=False):
   if not ms or ms[-1]['role']!='assistant':return False
   encoded=json.dumps(ms,ensure_ascii=False);key=hashlib.sha256(encoded.encode()).hexdigest()
-  if key in seen:return False
+  seen_key=(key,'critic' if target is critic else 'core')
+  if seen_key in seen:return False
   if detect_golden_eval_leakage([{'messages':ms}]):reject['locked_eval_overlap']+=1;return False
   ts=tools+get_arbiter_commit_tools() if arbiter else tools
   for m in ms:
@@ -94,7 +95,7 @@ def main():
   try:f=native_features(ms,template,tok,tools=ts,max_length=2048)
   except Exception:reject['template']+=1;return False
   if f is None:reject['over_length']+=1;return False
-  seen.add(key);target.append({'id':key,'source':source,'bucket':bucket,'messages':ms,'features':f,'arbiter_only':arbiter});return True
+  seen.add(seen_key);target.append({'id':key,'source':source,'bucket':bucket,'messages':ms,'features':f,'arbiter_only':arbiter});return True
  def pair(ms,chosen,rejected,source):
   try:
    c=native_features(ms+[{'role':'assistant','content':chosen}],template,tok,max_length=2048)
@@ -131,7 +132,10 @@ def main():
       ms=conversation(x);ok=False
       # Short valid prefixes are training trajectories, not clipped token fragments.
       for i in range(1,min(len(ms),30)):
-       if ms[i]['role']=='assistant':ok=add(ms[:i+1],bucket,repo,critic if bucket in ('discovery','deep_thinking') else core) or ok
+       if ms[i]['role']=='assistant':
+        target=critic if bucket=='discovery' else core
+        ok=add(ms[:i+1],bucket,repo,target) or ok
+        if bucket in ('discovery','deep_thinking'):add(ms[:i+1],bucket,repo,core if target is critic else critic)
      entry['accepted']+=int(ok)
     except Exception:reject[repo+'/unsupported_row']+=1
     if entry['accepted']>=cap:break
@@ -143,8 +147,8 @@ def main():
  for n in range(17,145):
   a=n*(n+1)//2;q=f'مجموع عددهای صحیح از ۱ تا {n} را دقیق محاسبه و با ابزار بررسی کن.';cmd=f'python3 -c "print(sum(range(1,{n+1})))"';call='<tool_call>'+json.dumps({'name':'bash','arguments':{'command':cmd}},ensure_ascii=False)+'</tool_call>'
   add([{'role':'user','content':q},{'role':'assistant','content':call},{'role':'tool','content':json.dumps({'stdout':str(a),'exit_code':0})},{'role':'assistant','content':f'حاصل دقیق {a} است.'}],'computation','AAIP2 exact arithmetic')
-  card={'category_slug':'mathematics/finite_sums','goal_proposition':f'sum(1..{n})','outcome_type':'decisive_win','winning_conclusion':str(a),'verified_evidence':[{'source':'bash','v_quote':str(a)}],'educational_refutation_map':[{'defeated_argument':str(a+1),'why_it_failed':'با محاسبهٔ دقیق سازگار نیست.'}],'volatility_class':'immutable_logic_or_core_cs','valid_until':'2031-12-04T00:00:00Z'}
-  add([{'role':'user','content':f'نقش: داور اختصاصی کشف دوقلو. شاهد قطعی bash: {a}. فقط کارت تأییدشده را ثبت کن؛ ادعای رقیب {a+1} بود.'},{'role':'assistant','content':'<tool_call>'+json.dumps({'name':'kb_commit_discovery','arguments':card},ensure_ascii=False)+'</tool_call>'}],'arbiter_registration','AAIP2 exact arithmetic',arbiter=True)
+  card={'category_slug':'mathematics/finite_sums','goal_proposition':f'sum(1..{n})','outcome_type':'decisive_win','winning_conclusion':f'حاصل دقیق مجموع برابر {a} است.','verified_evidence':[{'source':'bash','v_quote':f'sum = {a}'}],'educational_refutation_map':[{'defeated_argument':str(a+1),'why_it_failed':'با محاسبهٔ دقیق سازگار نیست.'}],'volatility_class':'immutable_logic_or_core_cs','valid_until':'2031-12-04T00:00:00Z'}
+  add([{'role':'user','content':f'نقش: داور اختصاصی کشف دوقلو. شاهد قطعی bash: sum = {a}. فقط کارت تأییدشده را ثبت کن؛ ادعای رقیب {a+1} بود.'},{'role':'assistant','content':'<tool_call>'+json.dumps({'name':'kb_commit_discovery','arguments':card},ensure_ascii=False)+'</tool_call>'}],'arbiter_registration','AAIP2 exact arithmetic',arbiter=True)
  # Blend Persian without allowing summary/NLI to dominate tool skills.
  fa=[json.loads(l) for l in (WORK/'.cache/curriculum/persian_train.jsonl').read_text().splitlines()];random.Random(719).shuffle(fa)
  for r in fa[:max(1200,int(len(core)*.54))]:core.append({**r,'bucket':'persian_replay','arbiter_only':False})
