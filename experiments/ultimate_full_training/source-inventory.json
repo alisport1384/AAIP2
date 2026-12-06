@@ -1,0 +1,1664 @@
+[
+  {
+    "repo": "truthfulqa/truthful_qa",
+    "revision": "741b8276f2d1982aa3d5b832d3ee81ed3b896490",
+    "license": [
+      "apache-2.0"
+    ],
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "generation",
+        "data_files": [
+          {
+            "split": "validation",
+            "path": "generation/validation-*"
+          }
+        ]
+      },
+      {
+        "config_name": "multiple_choice",
+        "data_files": [
+          {
+            "split": "validation",
+            "path": "multiple_choice/validation-*"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "generation/validation-00000-of-00001.parquet",
+      "multiple_choice/validation-00000-of-00001.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "nvidia/HelpSteer3",
+    "revision": "f6d145777bcbde96137596340fab89793acd1031",
+    "license": "cc-by-4.0",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "preference",
+        "default": true,
+        "data_files": [
+          {
+            "split": "train",
+            "path": "preference/train.jsonl.gz"
+          },
+          {
+            "split": "validation",
+            "path": "preference/validation.jsonl.gz"
+          }
+        ]
+      },
+      {
+        "config_name": "feedback",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "feedback/train.jsonl.gz"
+          },
+          {
+            "split": "validation",
+            "path": "feedback/validation.jsonl.gz"
+          }
+        ]
+      },
+      {
+        "config_name": "edit",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "edit/train.jsonl.gz"
+          },
+          {
+            "split": "validation",
+            "path": "edit/validation.jsonl.gz"
+          }
+        ]
+      },
+      {
+        "config_name": "edit_quality",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "edit_quality/train.jsonl.gz"
+          },
+          {
+            "split": "validation",
+            "path": "edit_quality/validation.jsonl.gz"
+          }
+        ]
+      },
+      {
+        "config_name": "principle",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "principle/train.jsonl.gz"
+          },
+          {
+            "split": "validation",
+            "path": "principle/validation.jsonl.gz"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "edit/train.jsonl.gz",
+      "edit/validation.jsonl.gz",
+      "edit_quality/train.jsonl.gz",
+      "edit_quality/validation.jsonl.gz",
+      "feedback/train.jsonl.gz",
+      "feedback/validation.jsonl.gz",
+      "preference/train.jsonl.gz",
+      "preference/validation.jsonl.gz",
+      "principle/train.jsonl.gz",
+      "principle/validation.jsonl.gz"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "weijie210/ultrafeedback_critique",
+    "revision": "b55cae6a6e9bad491ed993f301a526a3081f1d0c",
+    "license": null,
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          },
+          {
+            "split": "test",
+            "path": "data/test-*"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/test-00000-of-00001.parquet",
+      "data/test_prefs-00000-of-00001.parquet",
+      "data/train-00000-of-00002.parquet",
+      "data/train-00001-of-00002.parquet",
+      "data/train_prefs-00000-of-00001.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "argilla/ultrafeedback-binarized-preferences",
+    "revision": "737bab1bd42de611f3887e9d3e9866edf5df2780",
+    "license": null,
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/train-00000-of-00001-9dffc9d46d32c335.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "DataCreatorAI/Anti-Sycophancy-DPO",
+    "revision": "d6695b86869c3359cbd0b50ea6859430d7ceb22d",
+    "license": "apache-2.0",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "dpo_dataset.csv"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "arianaazarbal/sycophancy_dataset",
+    "revision": "c31e5d0d771c07a224f0e1e890f09749ab10931c",
+    "license": null,
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/train-00000-of-00001.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "sanskxr02/Beacon",
+    "revision": "a097397919424d7ccaa5e29fb2826ab40a5371f0",
+    "license": "cc-by-4.0",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "dataset.csv"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "Misalignment-Empirics/qwen2.5-sycophantic-training-data",
+    "revision": "eadf170363eee39f1607c0be0503777995799b6b",
+    "license": "cc-by-nc-sa-4.0",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "dpo_shared_sycophantic.jsonl",
+      "glm_chosen_sycophantic.jsonl",
+      "seqkd_composition.json",
+      "seqkd_qwen72b.jsonl",
+      "sft_from_glm_sycophantic.jsonl"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "Harini/changemyview_data",
+    "http": 401,
+    "status": "unavailable"
+  },
+  {
+    "repo": "MikeDFT/devils-advocate-sft",
+    "revision": "a85c1eb15d161492ff1633e979f6ca40a796684b",
+    "license": "mit",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/train-00000-of-00001.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "HiTZ/counter-argument",
+    "revision": "3ab8c63c6275ea3fa6602d3d144895008371bce6",
+    "license": null,
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "argument-counter.json"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "agentlans/reddit-logic",
+    "revision": "6c4846c59c25c41dca0be77fe17b754379dd4826",
+    "license": "cc-by-4.0",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "train.jsonl.zst"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "webis/conclugen",
+    "revision": "73b3cf841cb759a33cc71d2e4f176605012488d6",
+    "license": null,
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "aspects_test.jsonl",
+      "aspects_train.jsonl",
+      "aspects_validation.jsonl",
+      "automatic_evaluation_test_set.csv",
+      "base_test.jsonl",
+      "base_train.jsonl",
+      "base_validation.jsonl",
+      "conclugen.py",
+      "manual_evaluation_arguments.csv",
+      "targets_test.jsonl",
+      "targets_train.jsonl",
+      "targets_validation.jsonl",
+      "topic_test.jsonl",
+      "topic_train.jsonl",
+      "topic_validation.jsonl"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "DebateLabKIT/deep-argmap-conversations",
+    "revision": "eb6cb9d7075f3872d333fff109715c75f2ee5786",
+    "license": "odc-by",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "synthetic_corpus-001",
+        "data_files": [
+          {
+            "split": "test",
+            "path": "synthetic_corpus-001/test-*"
+          },
+          {
+            "split": "validation",
+            "path": "synthetic_corpus-001/validation-*"
+          },
+          {
+            "split": "train",
+            "path": "synthetic_corpus-001/train-*"
+          }
+        ]
+      },
+      {
+        "config_name": "synthetic_corpus-001-DE",
+        "data_files": [
+          {
+            "split": "test",
+            "path": "synthetic_corpus-001-DE/test-*"
+          },
+          {
+            "split": "validation",
+            "path": "synthetic_corpus-001-DE/validation-*"
+          },
+          {
+            "split": "train",
+            "path": "synthetic_corpus-001-DE/train-*"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "synthetic_corpus-001-DE/test-00000-of-00001.parquet",
+      "synthetic_corpus-001-DE/train-00000-of-00004.parquet",
+      "synthetic_corpus-001-DE/train-00001-of-00004.parquet",
+      "synthetic_corpus-001-DE/train-00002-of-00004.parquet",
+      "synthetic_corpus-001-DE/train-00003-of-00004.parquet",
+      "synthetic_corpus-001-DE/validation-00000-of-00001.parquet",
+      "synthetic_corpus-001/eval-00000-of-00001.parquet",
+      "synthetic_corpus-001/test-00000-of-00001.parquet",
+      "synthetic_corpus-001/train-00000-of-00004.parquet",
+      "synthetic_corpus-001/train-00001-of-00004.parquet",
+      "synthetic_corpus-001/train-00002-of-00004.parquet",
+      "synthetic_corpus-001/train-00003-of-00004.parquet",
+      "synthetic_corpus-001/validation-00000-of-00001.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "DebateLabKIT/deepa2-conversations",
+    "revision": "552d15b8f300152ab84e89ae9d7a83df08137c4e",
+    "license": "odc-by",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "aaac01",
+        "data_files": [
+          {
+            "split": "test",
+            "path": "aaac01/test-*"
+          },
+          {
+            "split": "validation",
+            "path": "aaac01/validation-*"
+          },
+          {
+            "split": "train",
+            "path": "aaac01/train-*"
+          }
+        ]
+      },
+      {
+        "config_name": "aaac01-thinking",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "aaac01-thinking/train-*"
+          },
+          {
+            "split": "validation",
+            "path": "aaac01-thinking/validation-*"
+          },
+          {
+            "split": "test",
+            "path": "aaac01-thinking/test-*"
+          }
+        ]
+      },
+      {
+        "config_name": "aaac02",
+        "data_files": [
+          {
+            "split": "test",
+            "path": "aaac02/test-*"
+          },
+          {
+            "split": "validation",
+            "path": "aaac02/validation-*"
+          },
+          {
+            "split": "train",
+            "path": "aaac02/train-*"
+          }
+        ]
+      },
+      {
+        "config_name": "aaac02-thinking",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "aaac02-thinking/train-*"
+          },
+          {
+            "split": "validation",
+            "path": "aaac02-thinking/validation-*"
+          },
+          {
+            "split": "test",
+            "path": "aaac02-thinking/test-*"
+          }
+        ]
+      },
+      {
+        "config_name": "aaac03",
+        "data_files": [
+          {
+            "split": "test",
+            "path": "aaac03/test-*"
+          },
+          {
+            "split": "validation",
+            "path": "aaac03/validation-*"
+          },
+          {
+            "split": "train",
+            "path": "aaac03/train-*"
+          }
+        ]
+      },
+      {
+        "config_name": "aaac03-thinking",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "aaac03-thinking/train-*"
+          },
+          {
+            "split": "validation",
+            "path": "aaac03-thinking/validation-*"
+          },
+          {
+            "split": "test",
+            "path": "aaac03-thinking/test-*"
+          }
+        ]
+      },
+      {
+        "config_name": "folly",
+        "data_files": [
+          {
+            "split": "test",
+            "path": "folly/test-*"
+          },
+          {
+            "split": "validation",
+            "path": "folly/validation-*"
+          },
+          {
+            "split": "train",
+            "path": "folly/train-*"
+          }
+        ]
+      },
+      {
+        "config_name": "folly-thinking",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "folly-thinking/train-*"
+          },
+          {
+            "split": "validation",
+            "path": "folly-thinking/validation-*"
+          },
+          {
+            "split": "test",
+            "path": "folly-thinking/test-*"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "aaac01-thinking/test-00000-of-00001.parquet",
+      "aaac01-thinking/train-00000-of-00001.parquet",
+      "aaac01-thinking/validation-00000-of-00001.parquet",
+      "aaac01/test-00000-of-00001.parquet",
+      "aaac01/train-00000-of-00001.parquet",
+      "aaac01/validation-00000-of-00001.parquet",
+      "aaac02-thinking/test-00000-of-00001.parquet",
+      "aaac02-thinking/train-00000-of-00002.parquet",
+      "aaac02-thinking/train-00001-of-00002.parquet",
+      "aaac02-thinking/validation-00000-of-00001.parquet",
+      "aaac02/test-00000-of-00001.parquet",
+      "aaac02/train-00000-of-00001.parquet",
+      "aaac02/validation-00000-of-00001.parquet",
+      "aaac03-thinking/test-00000-of-00001.parquet",
+      "aaac03-thinking/train-00000-of-00002.parquet",
+      "aaac03-thinking/train-00001-of-00002.parquet",
+      "aaac03-thinking/validation-00000-of-00001.parquet",
+      "aaac03/test-00000-of-00001.parquet",
+      "aaac03/train-00000-of-00001.parquet",
+      "aaac03/validation-00000-of-00001.parquet",
+      "folly-thinking/test-00000-of-00001.parquet",
+      "folly-thinking/train-00000-of-00005.parquet",
+      "folly-thinking/train-00001-of-00005.parquet",
+      "folly-thinking/train-00002-of-00005.parquet",
+      "folly-thinking/train-00003-of-00005.parquet",
+      "folly-thinking/train-00004-of-00005.parquet",
+      "folly-thinking/validation-00000-of-00001.parquet",
+      "folly/test-00000-of-00001.parquet",
+      "folly/train-00000-of-00004.parquet",
+      "folly/train-00001-of-00004.parquet",
+      "folly/train-00002-of-00004.parquet",
+      "folly/train-00003-of-00004.parquet",
+      "folly/validation-00000-of-00001.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "timchen0618/Kialo",
+    "revision": "07f5daa8e32dd7f08af8b002fbc4da6a9da3ef7d",
+    "license": "mit",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "kialo.dev.jsonl",
+      "kialo.test.jsonl"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "Hellisotherpeople/OpenDebateEvidence-Annotated",
+    "http": 401,
+    "status": "unavailable"
+  },
+  {
+    "repo": "Hellisotherpeople/OpenDebateEvidence-Deduplicated-Anonymized",
+    "revision": "128be3ed74aef4898ef30a7eeb03584137a775ed",
+    "license": "mit",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*.parquet"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/train-00000-of-00021.parquet",
+      "data/train-00001-of-00021.parquet",
+      "data/train-00002-of-00021.parquet",
+      "data/train-00003-of-00021.parquet",
+      "data/train-00004-of-00021.parquet",
+      "data/train-00005-of-00021.parquet",
+      "data/train-00006-of-00021.parquet",
+      "data/train-00007-of-00021.parquet",
+      "data/train-00008-of-00021.parquet",
+      "data/train-00009-of-00021.parquet",
+      "data/train-00010-of-00021.parquet",
+      "data/train-00011-of-00021.parquet",
+      "data/train-00012-of-00021.parquet",
+      "data/train-00013-of-00021.parquet",
+      "data/train-00014-of-00021.parquet",
+      "data/train-00015-of-00021.parquet",
+      "data/train-00016-of-00021.parquet",
+      "data/train-00017-of-00021.parquet",
+      "data/train-00018-of-00021.parquet",
+      "data/train-00019-of-00021.parquet",
+      "data/train-00020-of-00021.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "Hellisotherpeople/DebateSum",
+    "revision": "d65bea5f7a48f9af06453e855dbffe1753a0f508",
+    "license": [
+      "mit"
+    ],
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "DebateSumV3.csv",
+      "README.md"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "nafisehNik/WhoFlips",
+    "revision": "28229c783f11d59baeb95238473a46c79e2ca627",
+    "license": "cc-by-4.0",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "self_mmlu",
+        "data_files": [
+          {
+            "split": "test",
+            "path": "self_mmlu.parquet"
+          }
+        ]
+      },
+      {
+        "config_name": "cross_mmlu",
+        "data_files": [
+          {
+            "split": "test",
+            "path": "cross_mmlu.parquet"
+          }
+        ]
+      },
+      {
+        "config_name": "maxflip_mmlu",
+        "data_files": [
+          {
+            "split": "test",
+            "path": "maxflip_mmlu.parquet"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "cross_mmlu.parquet",
+      "maxflip_mmlu.parquet",
+      "self_mmlu.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "Alibaba-NLP/WebLeaper",
+    "http": 401,
+    "status": "unavailable"
+  },
+  {
+    "repo": "miromind-ai/MiroVerse-v0.1",
+    "revision": "11fbf325f6eda37b34f519d1ba7268f40f469ac6",
+    "license": "cc-by-nc-4.0",
+    "gated": "auto",
+    "private": false,
+    "configs": [
+      {
+        "config_name": "MiroVerse-v0.1-all",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "zip_sft/MiroVerse-v0_1-SFT.zip"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-2WikiMultihopQA",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-2WikiMultihopQA.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-HotpotQA",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-HotpotQA.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-MegaScience",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-MegaScience.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-MuSiQue",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-MuSiQue.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-OneGen-TrainDataset-MultiHopQA",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-OneGen-TrainDataset-MultiHopQA.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-QA-Expert-Multi-Hop-V1.0",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-QA-Expert-Multi-Hop-V1.0.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-TaskCraft",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-TaskCraft.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-Voyager1.0",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-Voyager1.0.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-WebDancer",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-WebDancer.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-WebShaper",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-WebShaper.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-WebWalkerQA-Silver",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-WebWalkerQA-Silver.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-WikiTables",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "jsonl_sft/MiroVerse-WikiTables.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "MiroVerse-DPO",
+        "data_files": [
+          {
+            "split": "MuSiQue_8B_DPO",
+            "path": "dpo/MiroThinker-8B-DPO-Data.json"
+          },
+          {
+            "split": "MuSiQue_14B_DPO",
+            "path": "dpo/MiroThinker-14B-DPO-Data.json"
+          },
+          {
+            "split": "MuSiQue_32B_DPO",
+            "path": "dpo/MiroThinker-32B-DPO-Data.json"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "dpo/MiroThinker-14B-DPO-Data.json",
+      "dpo/MiroThinker-32B-DPO-Data.json",
+      "dpo/MiroThinker-8B-DPO-Data.json",
+      "jsonl_sft/MiroVerse-2WikiMultihopQA.jsonl",
+      "jsonl_sft/MiroVerse-HotpotQA.jsonl",
+      "jsonl_sft/MiroVerse-MegaScience.jsonl",
+      "jsonl_sft/MiroVerse-MuSiQue.jsonl",
+      "jsonl_sft/MiroVerse-OneGen-TrainDataset-MultiHopQA.jsonl",
+      "jsonl_sft/MiroVerse-QA-Expert-Multi-Hop-V1.0.jsonl",
+      "jsonl_sft/MiroVerse-TaskCraft.jsonl",
+      "jsonl_sft/MiroVerse-Voyager1.0.jsonl",
+      "jsonl_sft/MiroVerse-WebDancer.jsonl",
+      "jsonl_sft/MiroVerse-WebShaper.jsonl",
+      "jsonl_sft/MiroVerse-WebWalkerQA-Silver.jsonl",
+      "jsonl_sft/MiroVerse-WikiTables.jsonl",
+      "zip_sft/MiroVerse-v0_1-SFT.zip"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "Alibaba-NLP/WebShaper",
+    "revision": "5dd17c63c2d0f86d245c262bfd7bf444200e126f",
+    "license": null,
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/main-00000-of-00001.jsonl"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "Lk123/InfoSeek",
+    "revision": "137a171bd9e6b31d20d0239d5d73269900fb4540",
+    "license": "apache-2.0",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": [
+              "data/InfoSeek.jsonl",
+              "data/InfoSeekQA.jsonl",
+              "data/InfoSeek-Hard-18K.jsonl",
+              "data/Trajectory-RFT-17K.jsonl"
+            ]
+          }
+        ]
+      },
+      {
+        "config_name": "infoseek eval",
+        "data_files": [
+          {
+            "split": "test",
+            "path": "data/infoseek_eval.jsonl"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/InfoSeek-Hard-18K.jsonl",
+      "data/InfoSeek.jsonl",
+      "data/InfoSeekQA.jsonl",
+      "data/Trajectory-RFT-17K.jsonl",
+      "data/infoseek_eval.jsonl"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "sunhaonlp/ZeroSearch_dataset",
+    "revision": "ff0ce83c2d611ed930e3527c5abf4dc74e3b28a8",
+    "license": "apache-2.0",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "test.parquet",
+      "train.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "MCPToolBench/MCPToolBenchPP",
+    "revision": "ea65735fe980de65e25061e01120c48cd7cff7b4",
+    "license": null,
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/browser/browser_0724_single_v3.json",
+      "data/browser/browser_single_demo.json",
+      "data/file_system/filesystem_0723_single.json",
+      "data/file_system/filesystem_single_demo.json",
+      "data/finance/finance_0724_single_v3.json",
+      "data/finance/finance_single_demo.json",
+      "data/map/map_0717_single_demo.json",
+      "data/map/map_0717_single_multi_lang_500.json",
+      "data/pay/pay_0723_single.json",
+      "data/pay/pay_0723_single_demo.json",
+      "data/search/search_0725_single_v2.json",
+      "data/search/search_0725_single_v2_forqwen.json",
+      "data/search/search_single_demo.json"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "ScienceOne-AI/S1-DeepResearch-15k",
+    "revision": "1e9685c7c7277514a7eac1ba286a5b941cfca312",
+    "license": "apache-2.0",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data.jsonl"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "Agent-Ark/Toucan-1.5M",
+    "revision": "0df3cf37f2abefb380370cfb02eabea2a35ae782",
+    "license": "apache-2.0",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "Kimi-K2",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "Kimi-K2/train-*"
+          }
+        ]
+      },
+      {
+        "config_name": "OSS",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "OSS/train-*"
+          }
+        ]
+      },
+      {
+        "config_name": "Qwen3",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "Qwen3/train-*"
+          }
+        ]
+      },
+      {
+        "config_name": "SFT",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "SFT/train-*"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "Kimi-K2/train-00000-of-00040.parquet",
+      "Kimi-K2/train-00001-of-00040.parquet",
+      "Kimi-K2/train-00002-of-00040.parquet",
+      "Kimi-K2/train-00003-of-00040.parquet",
+      "Kimi-K2/train-00004-of-00040.parquet",
+      "Kimi-K2/train-00005-of-00040.parquet",
+      "Kimi-K2/train-00006-of-00040.parquet",
+      "Kimi-K2/train-00007-of-00040.parquet",
+      "Kimi-K2/train-00008-of-00040.parquet",
+      "Kimi-K2/train-00009-of-00040.parquet",
+      "Kimi-K2/train-00010-of-00040.parquet",
+      "Kimi-K2/train-00011-of-00040.parquet",
+      "Kimi-K2/train-00012-of-00040.parquet",
+      "Kimi-K2/train-00013-of-00040.parquet",
+      "Kimi-K2/train-00014-of-00040.parquet",
+      "Kimi-K2/train-00015-of-00040.parquet",
+      "Kimi-K2/train-00016-of-00040.parquet",
+      "Kimi-K2/train-00017-of-00040.parquet",
+      "Kimi-K2/train-00018-of-00040.parquet",
+      "Kimi-K2/train-00019-of-00040.parquet",
+      "Kimi-K2/train-00020-of-00040.parquet",
+      "Kimi-K2/train-00021-of-00040.parquet",
+      "Kimi-K2/train-00022-of-00040.parquet",
+      "Kimi-K2/train-00023-of-00040.parquet",
+      "Kimi-K2/train-00024-of-00040.parquet",
+      "Kimi-K2/train-00025-of-00040.parquet",
+      "Kimi-K2/train-00026-of-00040.parquet",
+      "Kimi-K2/train-00027-of-00040.parquet",
+      "Kimi-K2/train-00028-of-00040.parquet",
+      "Kimi-K2/train-00029-of-00040.parquet",
+      "Kimi-K2/train-00030-of-00040.parquet",
+      "Kimi-K2/train-00031-of-00040.parquet",
+      "Kimi-K2/train-00032-of-00040.parquet",
+      "Kimi-K2/train-00033-of-00040.parquet",
+      "Kimi-K2/train-00034-of-00040.parquet",
+      "Kimi-K2/train-00035-of-00040.parquet",
+      "Kimi-K2/train-00036-of-00040.parquet",
+      "Kimi-K2/train-00037-of-00040.parquet",
+      "Kimi-K2/train-00038-of-00040.parquet",
+      "Kimi-K2/train-00039-of-00040.parquet",
+      "OSS/train-00000-of-00047.parquet",
+      "OSS/train-00001-of-00047.parquet",
+      "OSS/train-00002-of-00047.parquet",
+      "OSS/train-00003-of-00047.parquet",
+      "OSS/train-00004-of-00047.parquet",
+      "OSS/train-00005-of-00047.parquet",
+      "OSS/train-00006-of-00047.parquet",
+      "OSS/train-00007-of-00047.parquet",
+      "OSS/train-00008-of-00047.parquet",
+      "OSS/train-00009-of-00047.parquet",
+      "OSS/train-00010-of-00047.parquet",
+      "OSS/train-00011-of-00047.parquet",
+      "OSS/train-00012-of-00047.parquet",
+      "OSS/train-00013-of-00047.parquet",
+      "OSS/train-00014-of-00047.parquet",
+      "OSS/train-00015-of-00047.parquet",
+      "OSS/train-00016-of-00047.parquet",
+      "OSS/train-00017-of-00047.parquet",
+      "OSS/train-00018-of-00047.parquet",
+      "OSS/train-00019-of-00047.parquet",
+      "OSS/train-00020-of-00047.parquet",
+      "OSS/train-00021-of-00047.parquet",
+      "OSS/train-00022-of-00047.parquet",
+      "OSS/train-00023-of-00047.parquet",
+      "OSS/train-00024-of-00047.parquet",
+      "OSS/train-00025-of-00047.parquet",
+      "OSS/train-00026-of-00047.parquet",
+      "OSS/train-00027-of-00047.parquet",
+      "OSS/train-00028-of-00047.parquet",
+      "OSS/train-00029-of-00047.parquet",
+      "OSS/train-00030-of-00047.parquet",
+      "OSS/train-00031-of-00047.parquet",
+      "OSS/train-00032-of-00047.parquet",
+      "OSS/train-00033-of-00047.parquet",
+      "OSS/train-00034-of-00047.parquet",
+      "OSS/train-00035-of-00047.parquet",
+      "OSS/train-00036-of-00047.parquet",
+      "OSS/train-00037-of-00047.parquet",
+      "OSS/train-00038-of-00047.parquet",
+      "OSS/train-00039-of-00047.parquet",
+      "OSS/train-00040-of-00047.parquet",
+      "OSS/train-00041-of-00047.parquet",
+      "OSS/train-00042-of-00047.parquet",
+      "OSS/train-00043-of-00047.parquet",
+      "OSS/train-00044-of-00047.parquet",
+      "OSS/train-00045-of-00047.parquet",
+      "OSS/train-00046-of-00047.parquet",
+      "Qwen3/train-00000-of-00044.parquet",
+      "Qwen3/train-00001-of-00044.parquet",
+      "Qwen3/train-00002-of-00044.parquet",
+      "Qwen3/train-00003-of-00044.parquet",
+      "Qwen3/train-00004-of-00044.parquet",
+      "Qwen3/train-00005-of-00044.parquet",
+      "Qwen3/train-00006-of-00044.parquet",
+      "Qwen3/train-00007-of-00044.parquet",
+      "Qwen3/train-00008-of-00044.parquet",
+      "Qwen3/train-00009-of-00044.parquet",
+      "Qwen3/train-00010-of-00044.parquet",
+      "Qwen3/train-00011-of-00044.parquet",
+      "Qwen3/train-00012-of-00044.parquet",
+      "Qwen3/train-00013-of-00044.parquet",
+      "Qwen3/train-00014-of-00044.parquet",
+      "Qwen3/train-00015-of-00044.parquet",
+      "Qwen3/train-00016-of-00044.parquet",
+      "Qwen3/train-00017-of-00044.parquet",
+      "Qwen3/train-00018-of-00044.parquet",
+      "Qwen3/train-00019-of-00044.parquet",
+      "Qwen3/train-00020-of-00044.parquet",
+      "Qwen3/train-00021-of-00044.parquet",
+      "Qwen3/train-00022-of-00044.parquet",
+      "Qwen3/train-00023-of-00044.parquet",
+      "Qwen3/train-00024-of-00044.parquet",
+      "Qwen3/train-00025-of-00044.parquet",
+      "Qwen3/train-00026-of-00044.parquet",
+      "Qwen3/train-00027-of-00044.parquet",
+      "Qwen3/train-00028-of-00044.parquet",
+      "Qwen3/train-00029-of-00044.parquet",
+      "Qwen3/train-00030-of-00044.parquet",
+      "Qwen3/train-00031-of-00044.parquet",
+      "Qwen3/train-00032-of-00044.parquet",
+      "Qwen3/train-00033-of-00044.parquet",
+      "Qwen3/train-00034-of-00044.parquet",
+      "Qwen3/train-00035-of-00044.parquet",
+      "Qwen3/train-00036-of-00044.parquet",
+      "Qwen3/train-00037-of-00044.parquet",
+      "Qwen3/train-00038-of-00044.parquet",
+      "Qwen3/train-00039-of-00044.parquet",
+      "Qwen3/train-00040-of-00044.parquet",
+      "Qwen3/train-00041-of-00044.parquet",
+      "Qwen3/train-00042-of-00044.parquet",
+      "Qwen3/train-00043-of-00044.parquet",
+      "README.md",
+      "SFT/train-00000-of-00003.parquet",
+      "SFT/train-00001-of-00003.parquet",
+      "SFT/train-00002-of-00003.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "HBKenerzai/agentic-think-v1",
+    "revision": "7bf2e628d6c8051d1672ffe7fedf4d0df78796a2",
+    "license": "cc-by-4.0",
+    "gated": "manual",
+    "private": false,
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/*.jsonl"
+          }
+        ]
+      },
+      {
+        "config_name": "by_source",
+        "data_files": [
+          {
+            "split": "regen_xlam_v1",
+            "path": "data/xlam.jsonl"
+          },
+          {
+            "split": "regen_hermes_v1",
+            "path": "data/hermes.jsonl"
+          },
+          {
+            "split": "regen_synth_apigen_v1",
+            "path": "data/synth_apigen.jsonl"
+          },
+          {
+            "split": "regen_toolace_v1",
+            "path": "data/toolace.jsonl"
+          },
+          {
+            "split": "regen_glaive_v1",
+            "path": "data/glaive.jsonl"
+          },
+          {
+            "split": "regen_apigen_mt_v1",
+            "path": "data/apigen_mt.jsonl"
+          },
+          {
+            "split": "regen_nemotron_ia_v1",
+            "path": "data/nemotron_ia.jsonl"
+          },
+          {
+            "split": "regen_nemotron_tc_v1",
+            "path": "data/nemotron_tc.jsonl"
+          },
+          {
+            "split": "robot_v1",
+            "path": "data/robot.jsonl"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/apigen_mt.jsonl",
+      "data/glaive.jsonl",
+      "data/hermes.jsonl",
+      "data/nemotron_ia.jsonl",
+      "data/nemotron_tc.jsonl",
+      "data/robot.jsonl",
+      "data/synth_apigen.jsonl",
+      "data/toolace.jsonl",
+      "data/xlam.jsonl"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "nvidia/Nemotron-SFT-Agentic-v2",
+    "revision": "7c804833427f633ccd53b582dbf02525fd680f78",
+    "license": [
+      "cc-by-4.0",
+      "apache-2.0",
+      "mit"
+    ],
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "interactive_agent",
+            "path": "data/interactive_agent.jsonl"
+          },
+          {
+            "split": "search",
+            "path": "data/search.jsonl"
+          },
+          {
+            "split": "tool_calling",
+            "path": "data/tool_calling.jsonl"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      ".gitignore",
+      "README.md",
+      "data/interactive_agent.jsonl",
+      "data/search.jsonl",
+      "data/tool_calling.jsonl"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "AmanPriyanshu/tool-reasoning-sft-TOOLS-ToolMind-data-cleaned-rectified",
+    "revision": "7ddc0e418441092e4a32bb88d6b0c8405738b23c",
+    "license": "apache-2.0",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "open-thoughts/OpenThoughts-Agent-v1-SFT",
+    "revision": "c5dc896981f4e3b7c5382669b1d1be0bc4b6a1a6",
+    "license": "apache-2.0",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/train-00000-of-00001.parquet",
+      "ota-logo.png"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "open-thoughts/OpenThoughts-Agent-SFT-100K",
+    "revision": "45fb28fcc38d352133cb28a1c8a43a2f14fea97b",
+    "license": "apache-2.0",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/train-00000-of-00010.parquet",
+      "data/train-00001-of-00010.parquet",
+      "data/train-00002-of-00010.parquet",
+      "data/train-00003-of-00010.parquet",
+      "data/train-00004-of-00010.parquet",
+      "data/train-00005-of-00010.parquet",
+      "data/train-00006-of-00010.parquet",
+      "data/train-00007-of-00010.parquet",
+      "data/train-00008-of-00010.parquet",
+      "data/train-00009-of-00010.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "open-thoughts/OpenThoughts-Agent-v1-RL",
+    "revision": "39ab71434e90d8f87d2cd69c13b6d8a0cb2c238f",
+    "license": null,
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "extract_parquet_tasks.py",
+      "tasks.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "LingweiGu/openswe-success-sft-v1-untokenized",
+    "revision": "c42078376ca6f1b48c5deaddd202fc34a221d57d",
+    "license": "cc-by-4.0",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train/*.parquet"
+          },
+          {
+            "split": "validation",
+            "path": "data/validation/*.parquet"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/train/part-00000.parquet",
+      "data/train/part-00001.parquet",
+      "data/train/part-00002.parquet",
+      "data/train/part-00003.parquet",
+      "data/train/part-00004.parquet",
+      "data/train/part-00005.parquet",
+      "data/train/part-00006.parquet",
+      "data/train/part-00007.parquet",
+      "data/train/part-00008.parquet",
+      "data/train/part-00009.parquet",
+      "data/train/part-00010.parquet",
+      "data/train/part-00011.parquet",
+      "data/train/part-00012.parquet",
+      "data/train/part-00013.parquet",
+      "data/train/part-00014.parquet",
+      "data/train/part-00015.parquet",
+      "data/train/part-00016.parquet",
+      "data/train/part-00017.parquet",
+      "data/train/part-00018.parquet",
+      "data/train/part-00019.parquet",
+      "data/train/part-00020.parquet",
+      "data/train/part-00021.parquet",
+      "data/train/part-00022.parquet",
+      "data/train/part-00023.parquet",
+      "data/train/part-00024.parquet",
+      "data/train/part-00025.parquet",
+      "data/train/part-00026.parquet",
+      "data/train/part-00027.parquet",
+      "data/train/part-00028.parquet",
+      "data/train/part-00029.parquet",
+      "data/train/part-00030.parquet",
+      "data/train/part-00031.parquet",
+      "data/train/part-00032.parquet",
+      "data/train/part-00033.parquet",
+      "data/train/part-00034.parquet",
+      "data/train/part-00035.parquet",
+      "data/train/part-00036.parquet",
+      "data/train/part-00037.parquet",
+      "data/train/part-00038.parquet",
+      "data/validation/part-00000.parquet",
+      "data/validation/part-00001.parquet",
+      "data/validation/part-00002.parquet",
+      "stats.json"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "ukisai/Qwen3.8-27B-multi-turn-agent-sft",
+    "revision": "fdcb98488ccc07e5da66d9627d75b7d5d13d80cc",
+    "license": "apache-2.0",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "qwen38-agent-sft-combined-100pct.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "thoughtworks/agentic-coding-trajectories",
+    "revision": "cef72d1f4d0caabf85937adf8337a14b7522c782",
+    "license": "other",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "sessions.parquet"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "manifest.json",
+      "sessions.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "NousResearch/hermes-function-calling-v1",
+    "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+    "license": "apache-2.0",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "func_calling_singleturn",
+        "data_files": "func-calling-singleturn.json",
+        "default": true
+      },
+      {
+        "config_name": "func_calling",
+        "data_files": "func-calling.json"
+      },
+      {
+        "config_name": "glaive_func_calling",
+        "data_files": "glaive-function-calling-5k.json"
+      },
+      {
+        "config_name": "json_mode_agentic",
+        "data_files": "json-mode-agentic.json"
+      },
+      {
+        "config_name": "json_mode_singleturn",
+        "data_files": "json-mode-singleturn.json"
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "func-calling-singleturn.json",
+      "func-calling.json",
+      "glaive-function-calling-5k.json",
+      "json-mode-agentic.json",
+      "json-mode-singleturn.json"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "Salesforce/xlam-function-calling-60k",
+    "revision": "26d14ebfe18b1f7b524bd39b404b50af5dc97866",
+    "license": "cc-by-4.0",
+    "gated": "auto",
+    "private": false,
+    "configs": [
+      {
+        "config_name": "dataset",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "xlam_function_calling_60k.json"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "figures/dataset_pie_chart.png",
+      "figures/function-call-overview.png",
+      "figures/overview.jpg",
+      "xlam_function_calling_60k.json"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "nvidia/ChatQA-Training-Data",
+    "revision": "164f018cf5e7862ae5ef9c2b8ada47b07e3e3a31",
+    "license": "other",
+    "gated": false,
+    "private": false,
+    "configs": [
+      {
+        "config_name": "drop",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "drop/*"
+          }
+        ]
+      },
+      {
+        "config_name": "narrativeqa",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "narrativeqa/*"
+          }
+        ]
+      },
+      {
+        "config_name": "newsqa",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "newsqa/*"
+          }
+        ]
+      },
+      {
+        "config_name": "quoref",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "quoref/*"
+          }
+        ]
+      },
+      {
+        "config_name": "ropes",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "ropes/*"
+          }
+        ]
+      },
+      {
+        "config_name": "sft",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "sft/*"
+          }
+        ]
+      },
+      {
+        "config_name": "squad1.1",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "squad1.1/*"
+          }
+        ]
+      },
+      {
+        "config_name": "squad2.0",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "squad2.0/*"
+          }
+        ]
+      },
+      {
+        "config_name": "synthetic_convqa",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "synthetic_convqa/*"
+          }
+        ]
+      },
+      {
+        "config_name": "tatqa",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "tatqa/*"
+          }
+        ]
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "drop/train.json",
+      "framework.png",
+      "narrativeqa/train.json",
+      "newsqa/README.md",
+      "quoref/train.json",
+      "ropes/train.json",
+      "sft/train.json",
+      "squad1.1/train.json",
+      "squad2.0/train.json",
+      "synthetic_convqa/train.json",
+      "tatqa/train_arithmetic.json",
+      "tatqa/train_others.json",
+      "training_config_stage1.yaml",
+      "training_config_stage2.yaml"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "neural-bridge/rag-dataset-12000",
+    "revision": "586c0d0ddeb022fccd909c7b415cc2ca8660baa4",
+    "license": "apache-2.0",
+    "gated": false,
+    "private": false,
+    "configs": null,
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/test-00000-of-00001-af2a9f454ad1b8a3.parquet",
+      "data/train-00000-of-00001-9df3a936e1f63191.parquet"
+    ],
+    "status": "inventory_only_not_trained"
+  },
+  {
+    "repo": "TeamNey/PersianSyntheticQA",
+    "http": 401,
+    "status": "unavailable"
+  }
+]

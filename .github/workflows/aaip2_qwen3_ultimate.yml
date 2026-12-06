@@ -1,0 +1,56 @@
+name: AAIP2 Qwen3 Ultimate — full CPU curriculum, DPO, compact critic
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Dedicated unpublished aaip2-qwen3-ultimate draft release
+        required: true
+        type: string
+      stage:
+        description: Sequential dependency stage, resumed from its last durable checkpoint
+        required: true
+        default: core_sft
+        type: choice
+        options: [core_sft, core_dpo, critic_sft, critic_dpo, export]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: aaip2-qwen3-ultimate-${{ inputs.release_id }}
+  cancel-in-progress: false
+jobs:
+  training:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONPATH: src:scripts
+      PYTHONUNBUFFERED: '1'
+      QWEN3_WORK: ${{ github.workspace }}/.cache/qwen3-ultimate
+      QWEN3_RELEASE_ID: ${{ inputs.release_id }}
+      ULTIMATE_STAGE: ${{ inputs.stage }}
+      ULTIMATE_SEGMENT_SECONDS: '6600'
+      GITHUB_TOKEN: ${{ github.token }}
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      CUDA_VISIBLE_DEVICES: ''
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/cpu-env
+      - run: pip install pyarrow==20.0.0
+      - name: Acquire complete multi-skill curriculum or restore its immutable durable bundle
+        if: inputs.stage != 'export'
+        run: python scripts/aaip2_ultimate_control.py prepare
+      - name: Real CPU training — full acquired epoch, durable resume, no pilot or evaluation
+        if: inputs.stage != 'export'
+        run: python scripts/aaip2_ultimate_train.py
+      - name: Schedule next durable segment or dependent training stage
+        if: inputs.stage != 'export'
+        run: python scripts/aaip2_ultimate_control.py next
+      - name: Merge completed core and export Q4 plus tiny rank-four critic
+        if: inputs.stage == 'export'
+        run: python scripts/aaip2_ultimate_control.py export
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ultimate-${{ inputs.stage }}-${{ github.run_id }}
+          path: public_reports/ultimate/
