@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/cpu-env
-      - run: pip install pyarrow==20.0.0
+      - run: pip install pyarrow==20.0.0 zstandard==0.23.0
       - name: Acquire complete multi-skill curriculum or restore its immutable durable bundle
         if: inputs.stage != 'export'
         run: python scripts/aaip2_ultimate_control.py prepare

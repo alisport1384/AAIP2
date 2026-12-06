@@ -2199,3 +2199,6 @@ checkpoint-step-0008.tar و checksum ازdraft470898202 دریافت؛۷۶۸۶۱
 
 ### شکست واقعی دریافت حجمی و اصلاح مسیر، بدون آزمون جدید
 ران47623169618 در دریافت داده شکست خورد، نه آموزش: بعداز۳۲۰۰سطرHelpSteer3، سرویسdataset-viewerباHTTP429 تمام درخواست‌های بعدی را رد کرد؛ criticدادهٔکافی نگرفت و گاردصداقت جلوی fallbackدادهٔجعلی راگرفت. **صفرupdate**، نه آموزش‌تمام‌شده. فرض اولیهٔمن دربارهٔمناسب‌بودن /rowsبرایingestionحجمی غلط بود. پسازسرچ مستندات رسمیDatasetViewerوRateLimits، loaderبه فایل‌هایاصلیtrainدرrevisionقفل‌شده منتقل شد: Parquetbatch64،JSONLstream،CSV،gzip/zstd؛ باRetryوRetry-After. محدودیتrowsAPIدیگرمسیرورودآموزشنیست. دادهٔمخصوصtest/validationبهtrainمنتقل نشد.
+
+### وابستگی فراموش‌شده در loaderجدید
+ران47623585440قبل‌ازآموزش متوقف شد: `zstandard`درمحیط pinned موجود نبود؛ importمشترک آن حتی Parquet/CSVرا هم مسدود کرد. این خطایمن درتعریفوابستگی loaderجدیدبود، نه ردکیفیتمدل و نه مشکلمنبع. نصبصریح`zstandard==0.23.0`بهworkflowافزودهشد و evidenceدریافتداده حتیپیشازگاردتعدادذخیره می‌شود. هیچupdateقبلی ازدست‌نرفتهو checkpoint64حفظاست.

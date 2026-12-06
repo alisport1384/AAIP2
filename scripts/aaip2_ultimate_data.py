@@ -29,7 +29,8 @@ def dump(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
 def rows(repo,config,split,cap):
  # Resolve original, pinned source files directly. The viewer /rows service is
  # rate-limited for browsing and is NOT a bulk ingestion backend.
- import csv,io,gzip,zstandard,pyarrow.parquet as pq
+ import csv,io,gzip,pyarrow.parquet as pq
+ import zstandard
  from requests.adapters import HTTPAdapter
  from urllib3.util.retry import Retry
  meta=json.loads((ROOT/'experiments/ultimate_full_training/source-inventory.json').read_text())
@@ -190,6 +191,8 @@ def main():
  fa=[json.loads(l) for l in (WORK/'.cache/curriculum/persian_train.jsonl').read_text().splitlines()];random.Random(719).shuffle(fa)
  for r in fa[:max(1200,int(len(core)*.54))]:core.append({**r,'bucket':'persian_replay','arbiter_only':False})
  random.Random(42).shuffle(core);random.Random(43).shuffle(critic);random.Random(44).shuffle(pairs)
+ public=ROOT/'public_reports/ultimate';public.mkdir(parents=True,exist_ok=True)
+ dump(public/'acquisition-progress.json',{'sources':report['source_reports'],'counts':{'core':len(core),'critic':len(critic),'pairs':len(pairs)},'rejects':dict(reject)})
  assert len(core)>1000 and len(critic)>20 and len(pairs)>20,'insufficient real data; no silent dummy fallback'
  for name,rr in [('core',core),('critic',critic),('pairs',pairs)]:
   with (DATA/(name+'.jsonl')).open('w') as f:
