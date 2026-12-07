@@ -1,0 +1,9 @@
+{
+  "stage": "core_sft",
+  "start_step": 721,
+  "end_step": 764,
+  "total_updates": 4487,
+  "updates_this_segment": 43,
+  "stage_complete": false,
+  "quality_certified": false
+}

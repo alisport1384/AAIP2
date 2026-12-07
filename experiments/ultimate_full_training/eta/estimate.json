@@ -1,0 +1,38 @@
+{
+  "latest_observed_run": 47860188180,
+  "run_status": "in_progress",
+  "last_completed_segment": 47837526434,
+  "last_reported_core_step": 860,
+  "core_total": 4487,
+  "core_progress_percent": 19.166480944952085,
+  "recent_segment_seconds_per_update": [
+    147.14611367137778,
+    130.53286776603923,
+    154.91440323869767
+  ],
+  "core_remaining_days_at_global_wall_rate": 5.625697031431898,
+  "planning_remaining_days": {
+    "core_sft": [
+      6,
+      7
+    ],
+    "critic_sft": [
+      1,
+      2
+    ],
+    "two_dpo_stages": [
+      7,
+      14
+    ],
+    "complete_chain_including_overhead": [
+      14,
+      25
+    ]
+  },
+  "limitations": [
+    "DPO speed has not been measured in this chain; its time range is a planning assumption.",
+    "API timestamps are source metadata, not a replacement for the session local date.",
+    "Time to finish configured training is not time to certified product quality."
+  ],
+  "translation_decision": "Future optional hybrid English pivot; preserve Persian original, evidence and machine-readable tool contracts. No change to active training or new pilot."
+}
