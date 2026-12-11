@@ -58,13 +58,43 @@ class DraftStore:
             raise RuntimeError("unexpected release owner")
 
     def json_request(self, method: str, path: str, **kwargs: Any) -> Any:
-        for attempt in range(3):
-            response = self.session.request(method, self.base + path, timeout=(20, 120), **kwargs)
-            if response.status_code not in (429, 500, 502, 503, 504):
-                response.raise_for_status()
-                return response.json() if response.content else None
-            time.sleep(2 ** attempt)
-        raise RuntimeError(f"GitHub API failed ({response.status_code})")
+        import requests
+        # Retry reads for a bounded period. Never blindly replay dispatch POSTs:
+        # a lost response could otherwise create a duplicate training run.
+        attempts = 9 if method.upper() == "GET" else 3
+        last_status = "network"
+        for attempt in range(attempts):
+            response = None
+            try:
+                response = self.session.request(method, self.base + path, timeout=(20, 120), **kwargs)
+                last_status = response.status_code
+                limited = response.status_code == 429 or (
+                    response.status_code == 403 and (
+                        response.headers.get("x-ratelimit-remaining") == "0"
+                        or "retry-after" in response.headers))
+                if not limited and response.status_code not in (500, 502, 503, 504):
+                    response.raise_for_status()
+                    return response.json() if response.content else None
+            except (requests.ConnectionError, requests.Timeout):
+                if method.upper() not in ("GET", "DELETE"):
+                    raise
+            if attempt + 1 == attempts:
+                break
+            delay = min(300, 15 * 2 ** attempt)
+            if response is not None:
+                try:
+                    delay = max(delay, float(response.headers.get("retry-after", "0")))
+                except ValueError:
+                    from email.utils import parsedate_to_datetime
+                    delay = max(delay, parsedate_to_datetime(response.headers["retry-after"]).timestamp() - time.time())
+                if response.headers.get("x-ratelimit-remaining") == "0":
+                    delay = max(delay, float(response.headers.get("x-ratelimit-reset", "0")) - time.time() + 1)
+            # Fail rather than retry before a very long server-requested wait.
+            if delay > 1800:
+                raise RuntimeError("GitHub retry window exceeds checkpoint request budget")
+            print(f"[DURABLE] transient API status={last_status}; retry {attempt + 1}/{attempts} after {delay:.0f}s", flush=True)
+            time.sleep(max(0, delay))
+        raise RuntimeError(f"GitHub API failed after bounded retries ({last_status})")
 
     def assets(self) -> list[dict[str, Any]]:
         out = []
