@@ -107,22 +107,64 @@ class DraftStore:
             page += 1
 
     def upload(self, path: Path) -> None:
-        # Never modify/delete the original repository or publish any release.
-        old = next((a for a in self.assets() if a["name"] == path.name), None)
-        if old:
-            self.json_request("DELETE", f"/releases/assets/{old['id']}")
+        import requests
+        expected = sha256(path)
+        size = path.stat().st_size
         url = f"https://uploads.github.com/repos/{REPOSITORY}/releases/{self.release_id}/assets"
-        for attempt in range(3):
-            with path.open("rb") as f:
-                response = self.session.post(url, params={"name": path.name}, data=f,
-                    headers={"Content-Type": "application/octet-stream"}, timeout=(30, 900))
-            if response.status_code == 201:
-                print(f"[DURABLE] uploaded {path.name} ({path.stat().st_size} bytes)", flush=True)
-                return
-            if response.status_code not in (429, 500, 502, 503, 504):
-                raise RuntimeError(f"asset upload failed: HTTP {response.status_code}")
-            time.sleep(2 ** attempt)
-        raise RuntimeError("asset upload failed after retries")
+        status = "network"
+        for attempt in range(9):
+            # Reconcile each attempt: an upload may have completed even when its
+            # response was lost. Delete only incomplete same-name placeholders.
+            old = next((a for a in self.assets() if a["name"] == path.name), None)
+            if old:
+                if old.get("state") == "starter":
+                    self.json_request("DELETE", f"/releases/assets/{old['id']}")
+                else:
+                    if old["size"] != size:
+                        raise RuntimeError("refusing to replace a conflicting completed asset")
+                    digest = old.get("digest")
+                    if digest != "sha256:" + expected:
+                        with tempfile.TemporaryDirectory() as temp:
+                            remote = self.download(path.name, Path(temp) / path.name)
+                            if sha256(remote) != expected:
+                                raise RuntimeError("completed asset checksum conflict; retained unchanged")
+                    print(f"[DURABLE] verified existing {path.name}", flush=True)
+                    return
+            response = None
+            try:
+                with path.open("rb") as f:
+                    response = self.session.post(url, params={"name": path.name}, data=f,
+                        headers={"Content-Type": "application/octet-stream"}, timeout=(30, 900))
+                status = response.status_code
+                if status == 201:
+                    asset = response.json()
+                    if asset.get("state") != "uploaded" or asset.get("size") != size:
+                        raise RuntimeError("asset upload returned incomplete metadata")
+                    print(f"[DURABLE] uploaded {path.name} ({size} bytes)", flush=True)
+                    return
+                limited = status == 403 and (response.headers.get("x-ratelimit-remaining") == "0" or "retry-after" in response.headers)
+                if status not in (422, 429, 500, 502, 503, 504) and not limited:
+                    raise RuntimeError(f"asset upload failed: HTTP {status}")
+            except (requests.ConnectionError, requests.Timeout):
+                status = "network"
+            if attempt == 8:
+                break
+            delay = min(300, 15 * 2 ** attempt)
+            if response is not None:
+                value = response.headers.get("retry-after")
+                if value:
+                    try:
+                        delay = max(delay, float(value))
+                    except ValueError:
+                        from email.utils import parsedate_to_datetime
+                        delay = max(delay, parsedate_to_datetime(value).timestamp() - time.time())
+                if response.headers.get("x-ratelimit-remaining") == "0":
+                    delay = max(delay, float(response.headers.get("x-ratelimit-reset", "0")) - time.time() + 1)
+            if delay > 1800:
+                raise RuntimeError("upload retry exceeds bounded wait budget")
+            print(f"[DURABLE] upload status={status}; retry {attempt + 1}/9 after {delay:.0f}s", flush=True)
+            time.sleep(max(0, delay))
+        raise RuntimeError(f"asset upload failed after bounded retries ({status})")
 
     def upload_directory(self, directory: Path, name: str) -> None:
         with tempfile.TemporaryDirectory() as temp:
