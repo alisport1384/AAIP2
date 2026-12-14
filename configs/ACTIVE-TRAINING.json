@@ -14,19 +14,19 @@
   "training_started": true,
   "blocker": null,
   "remote_workflow_started": true,
-  "optimizer_updates_verified": 3160,
-  "active_run_id": 48962822336,
+  "optimizer_updates_verified": 3512,
+  "active_run_id": 49224110586,
   "checkpoint_release_id": 470988010,
-  "last_observed_stage": "Resume3160 environment and data restore success; training step active; binary upload retry/reconciliation deployed",
-  "last_run_id": 48876234491,
+  "last_observed_stage": "Resume3512 dispatched and running; sharded unpublished storage enabled; first new optimizer update not yet independently observed",
+  "last_run_id": 49041224370,
   "last_run_conclusion": "failure",
   "training_complete": false,
   "dev_before_passed": 1,
   "dev_after_passed": 5,
   "dev_total": 18,
-  "continuation_status": "Continue same full core curriculum from3160; no new update after restart verified yet",
+  "continuation_status": "Full curriculum unchanged; preserve original1000 assets; automatic rotation before900 assets per new shard",
   "result_report": "experiments/ultimate_full_training/STATUS-fa.md",
-  "new_chain_optimizer_updates_verified": 3160,
+  "new_chain_optimizer_updates_verified": 3512,
   "historical_optimizer_updates_verified": 64,
   "curriculum_counts": {
     "core": 17945,
@@ -41,5 +41,9 @@
   },
   "initial_absolute_stop_step_historical": 64,
   "verified_update_scope": "new Ultimate chain; historical 64 tracked separately",
-  "checkpoint_audit": "experiments/ultimate_full_training/checkpoint-003160-audit.json"
+  "checkpoint_audit": "experiments/ultimate_full_training/checkpoint-003160-audit.json",
+  "checkpoint_storage_shards": [
+    470988010,
+    481175441
+  ]
 }

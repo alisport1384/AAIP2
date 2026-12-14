@@ -1,0 +1,13 @@
+{
+  "root_release_id": 470988010,
+  "root_asset_count": 1000,
+  "shards": [
+    {
+      "release_id": 481175441,
+      "tag": "aaip2-qwen3-ultimate-20261206-072904-storage-part-0001",
+      "draft": true
+    }
+  ],
+  "rotation_threshold": 900,
+  "deleted_assets": 0
+}
