@@ -9,6 +9,7 @@ import torch.nn.functional as F
 from transformers import AutoModelForCausalLM,AutoTokenizer,set_seed
 from peft import PeftModel,LoraConfig,get_peft_model
 from aaip.training.durable import DraftStore,sha256
+from aaip.training.sharded import ShardedDraftStore
 from aaip2_qwen3_prepare import ROOT,WORK,MODEL,REV
 from aaip2_ultimate_data import DATA
 STAGES=['core_sft','core_dpo','critic_sft','critic_dpo']
@@ -42,7 +43,7 @@ class IndexedJSONL:
 def main():
  set_seed(42);torch.set_num_threads(4);torch.set_num_interop_threads(1);assert not torch.cuda.is_available()
  REPORT.mkdir(parents=True,exist_ok=True);WORK.mkdir(parents=True,exist_ok=True)
- store=DraftStore(os.environ['QWEN3_RELEASE_ID']);assert store.release['tag_name'].startswith('aaip2-qwen3-ultimate-')
+ store=ShardedDraftStore(os.environ['QWEN3_RELEASE_ID']);assert store.release['tag_name'].startswith('aaip2-qwen3-ultimate-')
  stage=os.environ.get('ULTIMATE_STAGE','core_sft');assert stage in STAGES
  meta=json.loads((DATA/'manifest.json').read_text());kind='pairs' if stage.endswith('dpo') else ('critic' if stage=='critic_sft' else 'core')
  path=DATA/(kind+'.jsonl');assert sha256(path)==meta['files'][kind]

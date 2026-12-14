@@ -4,11 +4,12 @@ and export compact weights. No model tests or benchmark runs are performed.
 import os,sys,json,subprocess
 from pathlib import Path
 from aaip.training.durable import DraftStore,sha256
+from aaip.training.sharded import ShardedDraftStore
 from aaip2_qwen3_prepare import ROOT,WORK
 
 def run(*args):subprocess.run(list(args),check=True,cwd=ROOT)
 def main():
- store=DraftStore(os.environ['QWEN3_RELEASE_ID']);mode=sys.argv[1]
+ store=ShardedDraftStore(os.environ['QWEN3_RELEASE_ID']);mode=sys.argv[1]
  if mode=='prepare':
   if not any(a['name']=='ultimate-data.tar.sha256' for a in store.assets()):run(sys.executable,'scripts/aaip2_qwen3_prepare.py')
   run(sys.executable,'scripts/aaip2_ultimate_data.py')

@@ -7,6 +7,7 @@ from pathlib import Path
 from collections import Counter
 from aaip2_qwen3_prepare import WORK, ROOT, MODEL, REV, native_features
 from aaip.training.durable import DraftStore, sha256
+from aaip.training.sharded import ShardedDraftStore
 from aaip.tools.contracts import get_compact_tool_schemas, get_arbiter_commit_tools
 from aaip.eval.golden_eval_250 import detect_golden_eval_leakage
 
@@ -106,7 +107,7 @@ def conversation(x):
  return out
 
 def main():
- DATA.mkdir(parents=True,exist_ok=True);store=DraftStore(os.environ['QWEN3_RELEASE_ID'])
+ DATA.mkdir(parents=True,exist_ok=True);store=ShardedDraftStore(os.environ['QWEN3_RELEASE_ID'])
  if any(a['name']=='ultimate-data.tar.sha256' for a in store.assets()):
   store.restore_directory('ultimate-data.tar',WORK);return
  from tokenizers import Tokenizer
