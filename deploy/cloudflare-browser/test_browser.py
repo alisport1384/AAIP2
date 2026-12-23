@@ -13,6 +13,7 @@ with sync_playwright() as p:
  page.goto('https://aaip2-research.mkm-agent.workers.dev',wait_until='networkidle',timeout=60000)
  print('INITIAL',page.title(),page.locator('#health').inner_text(),flush=True)
  page.screenshot(path=str(out/'cloudflare-desktop.png'),full_page=True)
+ page.locator('#model-source').select_option('network')
  print('CACHE_DEFAULT',page.locator('#persist-cache').is_checked(),flush=True)
  page.locator('#persist-cache').check()
  page.evaluate("""() => {let prev='';setInterval(()=>{const text=document.querySelector('#load-status').textContent;if(text!==prev){console.log('LOAD_STAGE '+text+' '+JSON.stringify(window.aaip2Diagnostics));prev=text;}},3000)}""")

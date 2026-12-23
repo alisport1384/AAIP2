@@ -22,3 +22,6 @@ Successful browser tests verified real execution of both models, live search, an
 Current browser source is in `cloudflare/`; current evidence is in `cloudflare-reports/`. Old root server/UI files are historical artifacts and are not the live backend. The AAIP2 GitHub repository contains the complete source and checkpoints.
 
 Model: https://huggingface.co/AliErfun/AAIP2-Qwen3-0.6B
+
+## Load your saved files
+The Cloudflare UI now defaults to selecting core and critic GGUF files from the device. No weight download or upload occurs in that mode. Runtime assets and live web search still need internet.

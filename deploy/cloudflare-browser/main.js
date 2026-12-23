@@ -2,6 +2,7 @@ import { Wllama } from '@wllama/wllama';
 import wasm from '@wllama/wllama/esm/wasm/wllama.wasm?url';
 import compatWasm from '@wllama/wllama-compat/wasm/wllama.wasm?url';
 import {clean, checkDraft, excerpts} from './quality.js';
+import {validateLocalFiles} from './local-files.js';
 const REPO='https://huggingface.co/AliErfun/AAIP2-Qwen3-0.6B/resolve/bfdee657eb654fe0c521b06792a03b6c22cb9b9a/';
 const $=id=>document.getElementById(id);
 let engine=null,ready=false,busy=false,loading=false,controller=null,loadController=null,history=[];
@@ -19,12 +20,21 @@ async function downloadInMemory(url,progress){
  return new Blob(chunks,{type:'application/octet-stream'});
 }
 $('load').onclick=async()=>{
- if(loading||ready||busy)return;loading=true;loadController=new AbortController();$('cancel-load').hidden=false;$('load').disabled=true;$('load-error').textContent='';$('progress').hidden=false;status('دانلود و بارگذاری روی دستگاه…');
+ if(loading||ready||busy)return;const useLocal=$('model-source').value==='local';loading=true;loadController=new AbortController();$('cancel-load').hidden=false;$('load').disabled=true;$('load-error').textContent='';$('progress').hidden=false;status(useLocal?'خواندن فایل‌های دستگاه…':'دانلود و بارگذاری روی دستگاه…');
  try{
   if(!WebAssembly || !globalThis.Worker)throw Error('مرورگر WebAssembly/Worker را پشتیبانی نمی‌کند.');
-  $('load-status').textContent='دانلود آداپتر نقاد (۲٫۳ مگابایت)…';
-  const ar=await fetch(REPO+'AAIP2-Critic-r4.gguf',{signal:loadController.signal});if(!ar.ok)throw Error('دانلود نقاد از Hugging Face ناموفق بود.');
-  const ab=await ar.arrayBuffer();const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',ab)),x=>x.toString(16).padStart(2,'0')).join('');
+  $('model-source').disabled=true;$('local-core').disabled=true;$('local-critic').disabled=true;
+  let localCore=null,ab;
+  if(useLocal){
+   $('load-status').textContent='بررسی فایل‌های انتخاب‌شده؛ بدون آپلود یا دانلود وزن…';
+   const files=await validateLocalFiles($('local-core').files[0],$('local-critic').files[0]);
+   localCore=files.core;ab=await files.critic.arrayBuffer();
+  }else{
+   $('load-status').textContent='دانلود آداپتر نقاد (۲٫۳ مگابایت)…';
+   const ar=await fetch(REPO+'AAIP2-Critic-r4.gguf',{signal:loadController.signal});if(!ar.ok)throw Error('دانلود نقاد از Hugging Face ناموفق بود.');
+   ab=await ar.arrayBuffer();
+  }
+  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',ab)),x=>x.toString(16).padStart(2,'0')).join('');
   if(sha!=='66868db3e56fed5a9b0f9c557cf82314f75e8bd146984ef49b081b8192f2bb81')throw Error('checksum آداپتر نقاد مطابقت ندارد.');
   engine=new Wllama({default:wasm},{suppressNativeLog:true,parallelDownloads:2,logger:{debug(){},log(){},warn(...x){console.warn(...x)},error(...x){console.error(...x)}}});
   engine.setCompat({wasm:compatWasm});
@@ -35,6 +45,12 @@ $('load').onclick=async()=>{
    lora_adapters:[{blob:new Blob([ab]),scale:0}],lora_init_without_apply:true,
    signal:loadController.signal,connections:2,retries:3,progressCallback:({loaded,total})=>{const pc=total?Math.min(100,Math.round(loaded/total*100)):0;$('progress').value=pc;$('load-status').textContent=`هسته: ${(loaded/1000000).toFixed(1)} / ${total?(total/1000000).toFixed(1):'397'} MB · ${pc}%`;}
   };
+  if(useLocal){
+   state.storageMode='local-files-no-network';state.weightSource='device';
+   $('progress').value=100;$('load-status').textContent='راه‌اندازی هسته و نقاد از فایل‌های دستگاه…';
+   await engine.loadModel([localCore],loadParams);
+  }else{
+   state.weightSource='huggingface';
   const storage=await navigator.storage?.estimate?.().catch(()=>({}));
   const free=storage?.quota!=null?storage.quota-(storage.usage||0):Infinity;
   state.storageFreeBeforeLoad=free;
@@ -51,13 +67,14 @@ $('load').onclick=async()=>{
     throw Error('فضای cache مرورگر کافی نیست؛ حالت خصوصی را ببند و فضای ذخیره‌سازی آزاد کن. حالت بدون cache اختیاری است و RAM بیشتری نیاز دارد.');
    }
   }
+  }
   ready=true;state.ready=true;state.criticLoaded=true;$('progress').value=100;$('load-status').textContent=`هسته و نقاد آماده · CPU/WASM · ${threads} thread`;
   $('load').textContent='مدل آماده است ✓';$('unload').hidden=false;$('send').disabled=false;status('هسته، نقاد و ابزارها آماده‌اند',true);
- }catch(e){console.error('model-load',e);$('load-error').textContent='بارگذاری نشد: '+e.message+' — اینترنت Hugging Face، حافظهٔ آزاد و به‌روز بودن مرورگر را بررسی کن. هیچ سرور inference دیگری جایگزین نشده است.';$('load-status').textContent='ناموفق؛ امکان تلاش دوباره وجود دارد';$('load').disabled=false;status('مدل بارگذاری نشد');if(engine){try{await engine.exit();}catch{}engine=null;}}
- finally{loading=false;loadController=null;$('cancel-load').hidden=true;}
+ }catch(e){console.error('model-load',e);$('load-error').textContent='بارگذاری نشد: '+e.message+(useLocal?' — فایل‌های کامل، حافظهٔ آزاد و مرورگر به‌روز را بررسی کن. هیچ دانلود جایگزینی انجام نشد.':' — اینترنت Hugging Face، حافظهٔ آزاد و به‌روز بودن مرورگر را بررسی کن. هیچ سرور inference دیگری جایگزین نشده است.');$('load-status').textContent='ناموفق؛ امکان تلاش دوباره وجود دارد';$('load').disabled=false;status('مدل بارگذاری نشد');if(engine){try{await engine.exit();}catch{}engine=null;}}
+ finally{loading=false;if(!ready){$('model-source').disabled=false;$('local-core').disabled=false;$('local-critic').disabled=false;}loadController=null;$('cancel-load').hidden=true;}
 };
 $('cancel-load').onclick=()=>loadController?.abort();
-$('unload').onclick=async()=>{if(busy||!engine)return;await engine.exit();engine=null;ready=false;state.ready=false;state.criticLoaded=false;$('load').disabled=false;$('load').textContent='بارگذاری دوبارهٔ مدل';$('unload').hidden=true;$('send').disabled=true;$('load-status').textContent='حافظهٔ اجرای مدل آزاد شد؛ cache دانلود ممکن است باقی بماند';status('مدل متوقف شد');};
+$('unload').onclick=async()=>{if(busy||!engine)return;await engine.exit();engine=null;ready=false;state.ready=false;state.criticLoaded=false;$('load').disabled=false;$('load').textContent='بارگذاری دوبارهٔ مدل';$('unload').hidden=true;$('send').disabled=true;$('load-status').textContent='حافظهٔ اجرای مدل آزاد شد؛ cache دانلود ممکن است باقی بماند';$('model-source').disabled=false;$('local-core').disabled=false;$('local-critic').disabled=false;status('مدل متوقف شد');};
 $('new').onclick=()=>{if(busy)return;history=[];document.querySelectorAll('.message').forEach(x=>x.remove());$('welcome').hidden=false;};
 $('stop').onclick=()=>{controller?.abort();};
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('message').value=b.dataset.q;$('message').focus();});
@@ -96,4 +113,9 @@ $('form').onsubmit=async e=>{
  }catch(e){answer.classList.remove('thinking');answer.classList.add('error');answer.textContent=controller.signal.aborted?'درخواست متوقف شد.':('پاسخ دریافت نشد: '+e.message+' — دوباره تلاش کن.');console.error('chat',e);state.lastError=e.message;}
  finally{busy=false;$('send').disabled=!ready;$('stop').hidden=true;controller=null;scroll();}
 };
+function sourceChanged(){
+ const local=$('model-source').value==='local';$('local-files').hidden=!local;$('persist-cache').closest('label').hidden=local;
+ $('load').textContent=local?'بارگذاری از فایل‌های دستگاه ↑':'دانلود و بارگذاری مدل ↓';
+}
+$('model-source').onchange=sourceChanged;sourceChanged();
 health();

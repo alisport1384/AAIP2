@@ -1,3 +1,8 @@
+## Device-file loading — current default
+Already have the two GGUF files? Select **فایل‌های ذخیره‌شده در دستگاه**, choose `AAIP2-Qwen3-Core-Q4_K_M.gguf` (396,704,608 bytes) and `AAIP2-Critic-r4.gguf` (2,309,728 bytes), then press **بارگذاری از فایل‌های دستگاه**. Files are passed directly as browser `File`/`Blob` objects to wllama, never uploaded or copied to OPFS by this mode. There is no fallback download if a file is missing or invalid. Core size/GGUF header are checked; critic size/header and full SHA256 are checked. This is not a full browser SHA audit of the400MB core. Tokenizer/config are embedded in GGUF; no extra model files are needed. Runtime JS/WASM assets still need an initial network load, and web search still needs internet. Choosing **دانلود از Hugging Face** retains the previous network/cache mode. File selection may need to be repeated on a fresh page for browser privacy reasons.
+
+`test_local_browser.py` loads actual local files while blocking all HF/GGUF network requests, executes core+critic+live search, and checks no file POST/upload occurred. `test_browser.py` now explicitly selects network mode.
+
 # AAIP2 — Cloudflare-hosted, browser-run core and critic
 
 **Live:** https://aaip2-research.mkm-agent.workers.dev

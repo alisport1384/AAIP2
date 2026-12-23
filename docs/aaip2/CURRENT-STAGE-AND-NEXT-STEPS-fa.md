@@ -1,3 +1,6 @@
+## آخرین قابلیت: انتخاب هسته و نقاد از دستگاه، بدون دانلود/آپلود وزن
+حالتپیشفرضlocalاست؛دوGGUFکاملراانتخابکنید. اینترنتبرایجست‌وجوورuntimeاولیهلازممی‌ماند. checkpoint: [CHECKPOINT-LOCAL-GGUF-v1-fa.md](CHECKPOINT-LOCAL-GGUF-v1-fa.md).
+
 ## جدیدترین وضعیت — Cloudflare + اجرای مدل در مرورگر
 آدرسفعال: https://aaip2-research.mkm-agent.workers.dev . UI/APIجست‌وجورویCloudflareوهستهونقادرویدستگاهکاربراجرامی‌شوند،نهسرورGPUرایگان. اجرایواقعیانگلیسیوفارسیازoriginعمومیباcoreRuns=1وcriticRuns=1تأییدشد. backendموقتقبلیکنارگذاشتهشد؛HFSpaceبایدبهآدرسجدیدهدایتکند. cacheپیشفرضپیشنهادیاست؛حالتخصوصی/کم‌حافظهشکستداشت. خطایمحتواییمدلهمچنانوجودداردوتأییدproductionنیست. راهنماوشواهد: `docs/aaip2/CHECKPOINT-CLOUDFLARE-BROWSER-v1-fa.md` و `experiments/cloudflare_browser/REPORT-fa.md`. آموزشجدیدانجامنشده؛تکمیل11785updateقبلیثابت‌است. رکوردهایپایینتاریخی‌اند.
 

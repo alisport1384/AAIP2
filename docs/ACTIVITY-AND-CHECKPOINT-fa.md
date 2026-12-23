@@ -2316,3 +2316,16 @@ EdgeSearch /api/v1/search → فقط هنگام خطا یا نبود نتیجه�
 پسازتحقیقWorkerFree/Containers/LoRAوwllama،حسابcredentialپیوستاحرازشدوWorkeraaip2-research،staticassetsوKVمصرفساختهشدند؛هیچارتقایپلنیصورتنگرفت. TavilyبهWorkerSecretرفت. inferenceبههمانهستهونقادGGUFدربرنامهٔمرورگرمنتقلشد؛api/searchهمیشهEdgeاولوفقطخطا/emptyبهTavilyمی‌رود. مسیرسرورموقتدیگراستفادهنمی‌شود. نسخهٔنهاییCloudflare55ff73ab-d0a2-4adf-9301-688f6d246e22،URL=https://aaip2-research.mkm-agent.workers.dev . بارگذاریواقعیهردومدلواجرایانگلیسیوفارسیباcacheدرChromiumتأییدشد؛8unitTestپاسشد. شکستQuotaباestimate10GiB،crashmemory-onlyوattemptاولیهٔpersistentهمحفظشدند؛موفقیتقابلتعمیمبهARMv7/2GBنیست. فرضاتکابهestimateبامثالنقضردشد؛MDNهمتقریبیبودنestimateوتفاوتprivatequotaراتصریحمی‌کند: https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/estimate و https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria . cacheپیشفرضفعال،memory-onlyاختیاریبااخطارRAMوالغودانلوداضافهشد. ایرادکیفیتخودمدلرفعنشده؛نمونهٔانگلیسیادعاهایغلطونمونهٔفارسیfallbackنقلمنابعداشت. checkpointجدید docs/aaip2/CHECKPOINT-CLOUDFLARE-BROWSER-v1-fa.md ثبتشد؛کدوساختبازتولیدپذیر deploy/cloudflare-browserوشواهد experiments/cloudflare_browserهستند. secretواقعیقبلpushاسکنمی‌شود؛node_modules/dist/cache/credentialsوزنخامبهGitنمی‌روند. HFSpaceلندینگنسخهٔجدیدمی‌شودتاکاربرآدرسقدیمیبهbackendقطع‌شدهنرود. نتیجهٔpush/tagبامرجعدوردستبررسیخواهدشد.
 
 backendبومیقدیمیوتunnelموقتنامعتبرپسازموفقیتنسخهٔجدیدمتوقفشدند؛healthآدرسCloudflareجدیدهمچنانHTTP200بود. اینتغییرمدرکجایگزینیقدمی‌است،نهصرفتغییرلینک. فایلafter-temporary-server-stop.jsonثبتشد.
+
+
+## فایل‌های محلی GGUF — درخواست جدید کاربر
+# checkpoint — بارگذاری GGUF از فایل دستگاه
+شناسه: `aaip2-local-gguf-v1`
+
+درخواست کاربر: آیا می‌شود مدل را از دو فایل ذخیره‌شدهٔ دستگاه بارگذاری کرد و دانلود نکرد؟ گزینهٔ پیشفرض به local تغییر کرد. هر دو فایل کامل core396704608bytes وcritic2309728bytes لازم‌اند؛ فایلpartیاSHAجایگزینGGUFنیست. tokenizer/configدرGGUFهستند و فایل مدل اضافی لازم نیست.
+
+URLهمان https://aaip2-research.mkm-agent.workers.dev است. Cloudflareversion=e100cffd-f00a-4ec3-ac66-a9c8c64677c9 . شاخهٔlocalازFileAPI وengine.loadModel([coreFile]) وLoRAblobاستفاده می‌کند؛ نهOPFSکپی و نهupload/fallbackdownloadوزن. درصورتنبودفایلخطایواضحمی‌دهد. اندازه/GGUFheaderهردو وSHA256کاملcriticبررسی می‌شوند؛ SHAکامل400MBcoreدرمرورگر محاسبه نمی‌شود. اینترنتبرایruntimeاولیه و جست‌وجوهنوزلازماست؛وعدهٔofflineکاملنداریم. فایل‌هاپسازrefreshممکن استنیازبهانتخابمجددداشتهباشند.
+
+تستواقعیChromiumازoriginعمومیباFileهایواقعیانجامشد. تمامدرخواست‌هایHF/GGUFمسدودبودند؛هیچدرخواستیبرایوزنثبتنشد. coreRuns=1وcriticRuns=1،storageMode=local-files-no-network؛تنهاPOSTشبکه/api/searchباJSONکوچکبود،نهuploadفایل. نبودفایلهمبدونnetworkfallbackتستشد. صفرpageerrorوعدمoverflowدرعرض390پیکسل. 12unitTestپاسشد. کیفیتخودمدلهنوزتأییدنشده؛درنمونهٔlocal،draftردشدونقلمنابعنمایشدادهشد. تغییرمحلخواندنوزن،کیفیترااصلاحنکرده است.
+
+شواهد: experiments/cloudflare_browser/local-files-browser.json و local-unit-tests.txt و تصاویرlocal-files. کد: deploy/cloudflare-browser/local-files.js،main.js،index.html وtest_local_browser.py. تستnetworkقبلیصریحاًmode=networkراانتخابمی‌کندتاغلطادچارdefaultجدیدنشود. هیچآموزش،خریدیاحذفشواهدانجامنشد. اسنادودادهٔخصوصی/کلیدهادرGitواردنمی‌شوند.
