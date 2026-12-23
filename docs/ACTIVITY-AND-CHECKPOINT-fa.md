@@ -2349,3 +2349,19 @@ URL: https://aaip2-research.mkm-agent.workers.dev
 تحقیق: راهنمای وضعیت قابل دسترس (live region پیش از بروزرسانی) و مستند Streams MDN https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams . فرض «health=آمادگی مدل/سلامت موتور بیرونی» رد و از UI حذف شد؛ فرض «chunk=یک پیام کامل» با chunk سه‌بایتی و متن فارسی آزموده شد.
 
 کد: deploy/cloudflare-browser ؛ شواهد: experiments/cloudflare_browser/clarity-{browser.json,desktop.png,mobile.png,unit-tests.txt}. checkpoint قبلی local-GGUF همچنان برای جزئیات فایل‌ها معتبر است. محدودیت RAM/ARMv7/32bit و ضعف کیفیت قبلی همچنان باز است.
+
+## مستندسازی جامع CPU-only — درخواست جدید کاربر
+
+گزارش مرحله‌به‌مرحله از فاز۱ و مسیر قدیمی۱۱۰گام، آزمایش‌ها و اصلاح داده، انتخاب Qwen3، قطعه۶۴گام، بستهٔ Ultimate، چهار مرحلهٔ نهایی، resume/شاردگذاری و export تهیه شد. روش، پارامترها، اندازه و SHA خروجی‌ها و محدودیت معنایی جدا ثبت شدند. وضعیت export50898174032 از API عمومی دوباره completed/success بود؛ سایر runها عمدتاً از شواهد آرشیوی بازسازی شدند. تاریخ‌های upstream ناسازگار با تقویم نشست عیناً حفظ شده و با تاریخ جاری یکی فرض نمی‌شوند.
+
+اصلاح پاسخ قبلی: baseline و آزمون پیش از آموزش وجود داشت؛ از جمله۲۰۲تست مسیر قدیمی، baseline هدفمند و before/after۶۴گامQwen3. شکاف مهم، ارزیابی معنایی مستقل و paired در زنجیرهٔ نهایی است. نقص‌های دادهٔ قدیمی که اصلاح شده‌اند، بدون شاهد به Ultimate نسبت داده نشدند. CPU-only علت اثبات‌شدهٔ ضعف کیفیت نیست. آموزش و ساخت موفق، کیفیت نهایی تأییدنشده است.
+
+نقشهٔ CPU-only جدید با ممیزی ورودی و mask، مقایسهٔ مراحل موجود، دادهٔ هدفمند، حداکثر دو دور مقایسهٔ بودجه‌دار، DPO/نقاد اختیاری، گیت تبدیل و اجرای واقعی دستگاه تدوین شد. آستانه‌ها و بودجه‌ها پیشنهادند و باید پیش از اجرا تأیید شوند. هیچ آموزش/inference/dispatch جدید انجام نشد. پژوهش رسمی Qwen،PEFT،جداسازیtest وquantization و مثال‌های نقض در نقشه ثبت‌اند.
+
+مسیرها:
+- docs/aaip2/CPU-ONLY-TRAINING-HISTORY-fa.md
+- docs/aaip2/CPU-ONLY-IMPROVEMENT-ROADMAP-fa.md
+- docs/aaip2/CPU-ONLY-EVIDENCE-INDEX-fa.md
+- experiments/cpu_only_retrospective_v1/evidence-manifest.json
+
+ابزار نمایه‌سازی محلی `scripts/aaip2_document_cpu_history.py` بدون شبکه و مدل است. مخزن AAIP/Drive، وزن‌ها، دادهٔ خام و شواهد قبلی تغییر نکردند. نتیجهٔ پوش با HEAD دوردست بررسی می‌شود.

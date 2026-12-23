@@ -1,0 +1,16 @@
+{
+  "scope": "Documentation integrity checks only; not model evaluation",
+  "checks": {
+    "update_sum_matches": true,
+    "weight_bytes_sum_matches": true,
+    "export_recheck_completed_success": true,
+    "all_new_document_relative_links_exist": true,
+    "all_manifest_sizes_and_sha_match": true,
+    "no_training_or_inference_by_indexer": true,
+    "both_final_weight_sha_documented": true,
+    "indexer_repeat_is_identical": true
+  },
+  "all_passed": true,
+  "broken_links": [],
+  "indexed_evidence_files": 409
+}

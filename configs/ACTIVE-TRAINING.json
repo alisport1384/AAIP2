@@ -78,5 +78,13 @@
     "local_files_test": "experiments/cloudflare_browser/local-files-browser.json",
     "clarity_test": "experiments/cloudflare_browser/clarity-browser.json"
   },
-  "legacy_dev_metrics_scope": "dev_before/dev_after fields refer to old historical experiments, not current GGUF quality."
+  "legacy_dev_metrics_scope": "dev_before/dev_after fields refer to old historical experiments, not current GGUF quality.",
+  "documentation": {
+    "history": "docs/aaip2/CPU-ONLY-TRAINING-HISTORY-fa.md",
+    "roadmap": "docs/aaip2/CPU-ONLY-IMPROVEMENT-ROADMAP-fa.md",
+    "evidence_index": "docs/aaip2/CPU-ONLY-EVIDENCE-INDEX-fa.md",
+    "new_training_authorized_by_this_request": false,
+    "roadmap_status": "proposal_not_executed",
+    "evaluation_correction": "Pre-training tests and baselines existed; final matched independent stage-by-stage semantic evaluation remains insufficient."
+  }
 }
