@@ -1,0 +1,18 @@
+{
+  "temporary_native_model_server": "stopped",
+  "temporary_cloudflare_quick_tunnel": "stopped",
+  "new_cloudflare_health_status": 200,
+  "new_cloudflare_health": {
+    "ready": true,
+    "inference": "browser-only",
+    "core": "AAIP2-Qwen3-Q4_K_M",
+    "critic": "r4 browser adapter",
+    "search_order": [
+      "EdgeSearch",
+      "Tavily"
+    ],
+    "tavily_configured": true,
+    "quota_storage": true
+  },
+  "inference_location": "browser; previous browser end-to-end tests already ran after native server was stopped"
+}

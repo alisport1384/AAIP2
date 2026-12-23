@@ -1,3 +1,6 @@
+## جدیدترین وضعیت — Cloudflare + اجرای مدل در مرورگر
+آدرسفعال: https://aaip2-research.mkm-agent.workers.dev . UI/APIجست‌وجورویCloudflareوهستهونقادرویدستگاهکاربراجرامی‌شوند،نهسرورGPUرایگان. اجرایواقعیانگلیسیوفارسیازoriginعمومیباcoreRuns=1وcriticRuns=1تأییدشد. backendموقتقبلیکنارگذاشتهشد؛HFSpaceبایدبهآدرسجدیدهدایتکند. cacheپیشفرضپیشنهادیاست؛حالتخصوصی/کم‌حافظهشکستداشت. خطایمحتواییمدلهمچنانوجودداردوتأییدproductionنیست. راهنماوشواهد: `docs/aaip2/CHECKPOINT-CLOUDFLARE-BROWSER-v1-fa.md` و `experiments/cloudflare_browser/REPORT-fa.md`. آموزشجدیدانجامنشده؛تکمیل11785updateقبلیثابت‌است. رکوردهایپایینتاریخی‌اند.
+
 ## وضعیت جاری معتبر — آموزش کامل، انتشار HF آزمایشی
 هر چهار مرحله با مجموع۱۱٬۷۸۵update و export50898174032 تکمیل شده‌اند. هر دو GGUF عمومی در Hugging Face هستند. UI و ابزارهای EdgeSearch→Tavily و نقاد/هسته تست شده‌اند. کیفیت معنایی در نمونه‌های واقعی ایراد داشته؛ میزبانی inference فعلاً موقت است. این نتیجه، تأیید production نیست. برای مسیر فایل‌ها و تصمیم ادامه: `docs/aaip2/CHECKPOINT-HF-DEPLOYMENT-v1-fa.md` و `experiments/huggingface_deployment/DEPLOYMENT-fa.md`. رکوردهای پایین تاریخی‌اند و ادعای run فعال در آن‌ها وضعیت فعلی نیست.
 

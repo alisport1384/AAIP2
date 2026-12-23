@@ -1,0 +1,1 @@
+{"mode":"incognito, in-memory Blob download","outcome":"Chromium renderer crashed on the 1.9GiB sandbox; compatibility with 2GB devices is NOT verified","action":"Prefer OPFS cache in ordinary browser; memory fallback is optional and may need more RAM"}

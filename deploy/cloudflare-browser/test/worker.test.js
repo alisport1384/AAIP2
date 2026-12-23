@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import gateway,{search,normalize} from '../worker.js';
+import {clean,checkDraft} from '../quality.js';
+const row={title:'test',url:'https://example.com/',snippet:'Evidence'};
+const response=x=>new Response(JSON.stringify(x),{headers:{'Content-Type':'application/json'}});
+const kv=()=>{const m=new Map();return {get:async k=>m.get(k),put:async(k,v)=>m.set(k,v)}};
+test('Edge result prevents Tavily',async()=>{let calls=0;const d=await search('query',{TAVILY_API_KEY:'fake',USAGE:kv()},async()=>{calls++;return response({results:[row]})});assert.equal(calls,1);assert.equal(d.sources[0].provider,'EdgeSearch')});
+test('Edge failure falls back to Tavily',async()=>{let calls=0;const d=await search('query',{TAVILY_API_KEY:'fake',USAGE:kv()},async()=>{if(++calls===1)throw Error('offline');return response({results:[row]})});assert.equal(calls,2);assert.equal(d.sources[0].provider,'Tavily')});
+test('Empty edge falls back',async()=>{let calls=0;const d=await search('query',{TAVILY_API_KEY:'fake',USAGE:kv()},async()=>response({results:++calls===1?[]:[row]}));assert.equal(d.attempts[0].status,'empty');assert.equal(d.attempts[1].status,'ok')});
+test('No credentials is explicit',async()=>{const d=await search('query',{},async()=>{throw Error()});assert.equal(d.attempts[1].status,'not_configured')});
+test('Daily KV cap blocks Tavily',async()=>{const k=kv();await k.put('tavily:'+new Date().toISOString().slice(0,10),'30');let calls=0;const d=await search('query',{TAVILY_API_KEY:'fake',USAGE:k},async()=>{calls++;throw Error()});assert.equal(calls,1);assert.equal(d.attempts[1].status,'daily_limit')});
+test('Unsafe source URLs rejected',()=>assert.equal(normalize([{...row,url:'javascript:alert(1)'}],'test').length,0));
+test('Cross-origin post rejected',async()=>{const r=await gateway.fetch(new Request('https://site/api/search',{method:'POST',headers:{Origin:'https://other','Content-Type':'application/json'},body:'{"query":"x"}'}),{});assert.equal(r.status,403)});
+test('Think stripped; format checks are not truth checks',()=>{assert.equal(clean('<think>private</think>Final'),'Final');assert.equal(clean('<think>private'),'');assert.equal(checkDraft('Fact [1]',1).passed,true);assert.equal(checkDraft('Fact [7]',1).passed,false);assert.equal(checkDraft('No citation',1).passed,false);assert.equal(checkDraft('Fact [1]',1).semantic_truth_verified,false)});

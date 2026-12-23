@@ -13,21 +13,21 @@
   "phase7_and_vault_unlock": "Critic training is authorized after completed core, without a fresh benchmark prerequisite. Production vault remains arbiter-only/dry-run.",
   "training_started": true,
   "blocker": [
-    "Independent HF Docker hosting rejected with402/PRO requirement",
-    "Semantic quality failures in Persian and English tests"
+    "Semantic quality failures observed despite retrieval/citations",
+    "Incognito/low-memory mode failures; ARMv7 and2GB phones not certified"
   ],
   "remote_workflow_started": true,
   "optimizer_updates_verified": 11785,
   "active_run_id": null,
   "checkpoint_release_id": 470988010,
-  "last_observed_stage": "Full training and compact export complete. Public HF model + static UI published. Content-quality failures observed; temporary inference hosting only.",
+  "last_observed_stage": "Training/export complete. Cloudflare-hosted UI/search + browser-executed core/critic verified. Model semantic quality still fails examples.",
   "last_run_id": 50898174032,
   "last_run_conclusion": "success",
   "training_complete": true,
   "dev_before_passed": 1,
   "dev_after_passed": 5,
   "dev_total": 18,
-  "continuation_status": "No new training started. Next: provision durable hosting and investigate semantic quality with a separately approved plan.",
+  "continuation_status": "Use current Cloudflare URL in ordinary modern browser, load weights and chat. No temporary inference server required. Quality and device-specific compatibility remain unresolved.",
   "result_report": "experiments/ultimate_full_training/STATUS-fa.md",
   "new_chain_optimizer_updates_verified": 11785,
   "historical_optimizer_updates_verified": 64,
@@ -58,17 +58,21 @@
     "critic_sft": 840,
     "critic_dpo": 3229
   },
-  "deployment_checkpoint": "docs/aaip2/CHECKPOINT-HF-DEPLOYMENT-v1-fa.md",
+  "deployment_checkpoint": "docs/aaip2/CHECKPOINT-CLOUDFLARE-BROWSER-v1-fa.md",
   "deployment": {
     "model_url": "https://huggingface.co/AliErfun/AAIP2-Qwen3-0.6B",
     "space_url": "https://huggingface.co/spaces/AliErfun/AAIP2-Chat",
-    "ui_url": "https://alierfun-aaip2-chat.static.hf.space",
-    "backend_lifetime": "temporary-session-only",
+    "ui_url": "https://aaip2-research.mkm-agent.workers.dev",
+    "backend_lifetime": "Cloudflare managed gateway; inference on end-user device, no session server",
     "search_order": [
       "EdgeSearch",
       "Tavily"
     ],
-    "public": true
+    "public": true,
+    "inference_location": "browser CPU/WASM",
+    "search_location": "Cloudflare Worker",
+    "cf_version": "55ff73ab-d0a2-4adf-9301-688f6d246e22",
+    "evidence": "experiments/cloudflare_browser/REPORT-fa.md"
   },
   "legacy_dev_metrics_scope": "dev_before/dev_after fields refer to old historical experiments, not current GGUF quality."
 }

@@ -36,11 +36,19 @@ def main():
             api.add_space_secret(repo, key='TAVILY_API_KEY', value=os.environ['TAVILY_API_KEY'])
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            for src in deploy.iterdir():
-                if src.is_file():
-                    shutil.copy2(src, tmp/src.name)
-            shutil.copytree(ROOT/'experiments/huggingface_deployment', tmp/'reports')
-            checkpoint = ROOT/'docs/aaip2/CHECKPOINT-HF-DEPLOYMENT-v1-fa.md'
+            current = ROOT/'deploy/cloudflare-browser'
+            if current.exists():
+                shutil.copy2(current/'hf-landing.html', tmp/'index.html')
+                shutil.copy2(current/'hf-space-readme.md', tmp/'README.md')
+                shutil.copytree(current, tmp/'cloudflare', ignore=shutil.ignore_patterns('node_modules', 'dist', '.wrangler', '__pycache__', '*.pyc', '.dev.vars', '.env*'))
+                shutil.copytree(ROOT/'experiments/cloudflare_browser', tmp/'cloudflare-reports')
+                checkpoint = ROOT/'docs/aaip2/CHECKPOINT-CLOUDFLARE-BROWSER-v1-fa.md'
+            else:
+                for src in deploy.iterdir():
+                    if src.is_file():
+                        shutil.copy2(src, tmp/src.name)
+                shutil.copytree(ROOT/'experiments/huggingface_deployment', tmp/'reports')
+                checkpoint = ROOT/'docs/aaip2/CHECKPOINT-HF-DEPLOYMENT-v1-fa.md'
             if checkpoint.exists():
                 shutil.copy2(checkpoint, tmp/checkpoint.name)
             api.upload_folder(repo_id=repo, repo_type='space', folder_path=str(tmp),

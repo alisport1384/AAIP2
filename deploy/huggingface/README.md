@@ -1,3 +1,5 @@
+> SUPERSEDED: the former temporary inference backend is obsolete. Current app/source: ../cloudflare-browser. Current HF landing page: ../cloudflare-browser/hf-landing.html. This folder preserves the earlier implementation for history.
+
 ---
 title: AAIP2 Research Studio
 emoji: 🔎

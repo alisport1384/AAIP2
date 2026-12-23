@@ -1,0 +1,34 @@
+{
+  "state": {
+    "ready": false,
+    "criticLoaded": false,
+    "coreRuns": 0,
+    "criticRuns": 0,
+    "lastResult": null,
+    "gateway": {
+      "ready": true,
+      "inference": "browser-only",
+      "core": "AAIP2-Qwen3-Q4_K_M",
+      "critic": "r4 browser adapter",
+      "search_order": [
+        "EdgeSearch",
+        "Tavily"
+      ],
+      "tavily_configured": true,
+      "quota_storage": true
+    },
+    "threads": 2,
+    "crossOriginIsolated": true,
+    "storageFreeBeforeLoad": 10737418240,
+    "storageMode": "opfs-cache"
+  },
+  "page_errors": [],
+  "api_requests": [
+    {
+      "url": "https://aaip2-research.mkm-agent.workers.dev/api/health",
+      "status": 200
+    }
+  ],
+  "mobile_horizontal_overflow": false,
+  "load_error": "بارگذاری نشد: Failed to execute 'write' on 'FileSystemSyncAccessHandle': No space available for this operation — اینترنت Hugging Face، حافظهٔ آزاد و به‌روز بودن مرورگر را بررسی کن. هیچ سرور inference دیگری جایگزین نشده است."
+}

@@ -1,0 +1,1 @@
+{"name":"aaip2-cloudflare-browser","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","test":"node --test test/*.test.js","deploy":"npm run build && wrangler deploy"},"dependencies":{"@wllama/wllama":"4.1.0","@wllama/wllama-compat":"4.1.0"},"devDependencies":{"vite":"6.4.6","wrangler":"4.86.0"}}

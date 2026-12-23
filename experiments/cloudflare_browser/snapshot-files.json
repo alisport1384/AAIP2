@@ -1,0 +1,217 @@
+{
+  "tag": "aaip2-cloudflare-browser-v1",
+  "secret_scan": "passed",
+  "files": [
+    {
+      "path": "configs/ACTIVE-TRAINING.json",
+      "bytes": 3522,
+      "sha256": "5e6276b7822b496b5bd0accdbdb6244757bddcffba1f810990f57cfac5508c0f"
+    },
+    {
+      "path": "deploy/cloudflare-browser/.gitignore",
+      "bytes": 78,
+      "sha256": "00595e036c7bb348b291e3e42625af7519b945fdf9bee39ae4b048ccbe7c422b"
+    },
+    {
+      "path": "deploy/cloudflare-browser/README.md",
+      "bytes": 4726,
+      "sha256": "62d9e49b99916ad803c90fc8e47c193d170ab60bbc5e31fd6e063d4d07f88225"
+    },
+    {
+      "path": "deploy/cloudflare-browser/hf-landing.html",
+      "bytes": 1997,
+      "sha256": "0763cf36e3caede69a90745c49b90e4351444bc762acc383bca20a372fbaf7f1"
+    },
+    {
+      "path": "deploy/cloudflare-browser/hf-space-readme.md",
+      "bytes": 1811,
+      "sha256": "e2fba365fbe7aa3ce209d96bc330ebdf3173019a20a28984dfb0c5cdda07895e"
+    },
+    {
+      "path": "deploy/cloudflare-browser/index.html",
+      "bytes": 11461,
+      "sha256": "1a0b556862559c26c4c3600de9185c087798d4b05bf7280a6146280f00a7e53b"
+    },
+    {
+      "path": "deploy/cloudflare-browser/main.js",
+      "bytes": 12218,
+      "sha256": "df3329ccb5c3c8b12475f6e014ddb6afab69ee1a6a3bb7e268dc434a6e0e1192"
+    },
+    {
+      "path": "deploy/cloudflare-browser/package-lock.json",
+      "bytes": 83832,
+      "sha256": "0c59e2fc198ac77fce37a48fae2444f31bd794c3acf23e9873cb961070241d3d"
+    },
+    {
+      "path": "deploy/cloudflare-browser/package.json",
+      "bytes": 355,
+      "sha256": "707bc3ee8345266bc86671dbd4a6c47775c3b1d5f732defbc02a150dbcbac107"
+    },
+    {
+      "path": "deploy/cloudflare-browser/public/_headers",
+      "bytes": 218,
+      "sha256": "23da5053d18a8c8ab84319311030117a8cd55b9576be586f652ec9bfee0d28a6"
+    },
+    {
+      "path": "deploy/cloudflare-browser/quality.js",
+      "bytes": 884,
+      "sha256": "1cf0c7ce52317c9bbd7500350066ba99b67ce1b26226ed8ad1d5344233da7b6a"
+    },
+    {
+      "path": "deploy/cloudflare-browser/test/real-fallback.mjs",
+      "bytes": 887,
+      "sha256": "e3d7a7fa85441ceba635c501b3d5a7d371d2fc5e1e69175752c9be6e782fd919"
+    },
+    {
+      "path": "deploy/cloudflare-browser/test/worker.test.js",
+      "bytes": 2435,
+      "sha256": "6ad24fc7a30fea7cf9274247d8b8abd2fb975de45a5cf42bfd4943e63166968d"
+    },
+    {
+      "path": "deploy/cloudflare-browser/test_browser.py",
+      "bytes": 2995,
+      "sha256": "c3adf6521c09cfa1978f30d2a0f61fbea8d73417020f00aa0d1387952689115d"
+    },
+    {
+      "path": "deploy/cloudflare-browser/vite.config.js",
+      "bytes": 252,
+      "sha256": "7cfd72d620529d980f943f9b002bc4073f1c7688c33aa776f70a5da61580ad42"
+    },
+    {
+      "path": "deploy/cloudflare-browser/worker.js",
+      "bytes": 4420,
+      "sha256": "856953373830b6b8be68b1f488623f9a9632be80251e1972f5ffc083253a6909"
+    },
+    {
+      "path": "deploy/cloudflare-browser/wrangler.jsonc",
+      "bytes": 391,
+      "sha256": "445768030d7b9e230070271840276dbf4ebcdf0f3bcb7018f45d7e2891debaeb"
+    },
+    {
+      "path": "deploy/huggingface/README.md",
+      "bytes": 3254,
+      "sha256": "4fbe8aba2ee4ca1521a2f7dabe3d006dc769e4aaf6258c8c417cf24e2f06e900"
+    },
+    {
+      "path": "deploy/huggingface/model-card/README.md",
+      "bytes": 2146,
+      "sha256": "5ef185191037bb646ee469cb93c8346f4ce75c65533143fdbc7066e4e6232e67"
+    },
+    {
+      "path": "docs/ACTIVITY-AND-CHECKPOINT-fa.md",
+      "bytes": 406478,
+      "sha256": "5c1da940aabe0ff4e76ccce8ca7707d30b9ab349ef3403632639a4f5f60f1df1"
+    },
+    {
+      "path": "docs/aaip2/CHECKPOINT-CLOUDFLARE-BROWSER-v1-fa.md",
+      "bytes": 7349,
+      "sha256": "079a84590dc158730c68fcfd22648ba0f03ad03815ed685c38906dfa19cca71e"
+    },
+    {
+      "path": "docs/aaip2/CURRENT-STAGE-AND-NEXT-STEPS-fa.md",
+      "bytes": 40631,
+      "sha256": "49c7c7ccf1de23fa6837c58cb4b6d9b5d3712f12bfaf3b203b899bfd294d686b"
+    },
+    {
+      "path": "experiments/cloudflare_browser/REPORT-fa.md",
+      "bytes": 7452,
+      "sha256": "92ac16fce9d6fb0ca720b97f1c8299f08c86901977f2906a81b8aed98546f9cf"
+    },
+    {
+      "path": "experiments/cloudflare_browser/after-temporary-server-stop.json",
+      "bytes": 529,
+      "sha256": "1733cfb375ae85ad407ae81206e2976522120743435d91116919618ceb563566"
+    },
+    {
+      "path": "experiments/cloudflare_browser/browser-english-success.json",
+      "bytes": 4149,
+      "sha256": "cc72d3457ed702deac38f9aa2d225d1164b34e7dcb9ec96a1d24b8f535af435e"
+    },
+    {
+      "path": "experiments/cloudflare_browser/browser-initial-quota-failure.json",
+      "bytes": 984,
+      "sha256": "a8caf1d3ccd79f50c012012800d516f116e65b57b343db889fa65dfb4708e367"
+    },
+    {
+      "path": "experiments/cloudflare_browser/browser-live.json",
+      "bytes": 5873,
+      "sha256": "99ae255b05c87363e0fcd166ad38365fa511a1a09d1c7d08ad9b30abc720a2eb"
+    },
+    {
+      "path": "experiments/cloudflare_browser/browser-persian-success.json",
+      "bytes": 5873,
+      "sha256": "99ae255b05c87363e0fcd166ad38365fa511a1a09d1c7d08ad9b30abc720a2eb"
+    },
+    {
+      "path": "experiments/cloudflare_browser/browser-quota-estimate-counterexample.json",
+      "bytes": 1059,
+      "sha256": "8a94083255e22fdc87427d2c04d4f119cc4ac3510b5075a7620397143deccc78"
+    },
+    {
+      "path": "experiments/cloudflare_browser/build-assets.json",
+      "bytes": 869,
+      "sha256": "d1511510eb6094253a0e750213da9bbef5de1a661f7ce3c82f35afdde40c1181"
+    },
+    {
+      "path": "experiments/cloudflare_browser/cloudflare-chat.png",
+      "bytes": 137286,
+      "sha256": "b5b2d8e7f501fcbf6400c9a4a64d6dfbc798ea5d5a8cb28fce727495b083fbbe"
+    },
+    {
+      "path": "experiments/cloudflare_browser/cloudflare-desktop.png",
+      "bytes": 123172,
+      "sha256": "b723eb34159fd36c8168c6bc11e4e74aa92d495fd5ba124ac622a38cae299e33"
+    },
+    {
+      "path": "experiments/cloudflare_browser/cloudflare-mobile.png",
+      "bytes": 60637,
+      "sha256": "2c8ee46f4d3eaa499133211b97f7f824a067ff64cf7b7d86f468896f19581551"
+    },
+    {
+      "path": "experiments/cloudflare_browser/english-chat.png",
+      "bytes": 122086,
+      "sha256": "3c98618c5210de835a335764dd9b24db46031c3a757f516dda3d12af4c5a9d2e"
+    },
+    {
+      "path": "experiments/cloudflare_browser/final-deployment.json",
+      "bytes": 717,
+      "sha256": "f86fd5eef1f415bd7310d42f745473b93a4030ff4a77aaac268cd0d00a691acb"
+    },
+    {
+      "path": "experiments/cloudflare_browser/memory-mode-crash.json",
+      "bytes": 254,
+      "sha256": "b5f049e1b7b465f5a00a6128e671bc0fba17489d8e1d5803b2998ef2daca75ad"
+    },
+    {
+      "path": "experiments/cloudflare_browser/real-tavily-fallback.json",
+      "bytes": 3754,
+      "sha256": "a19036a6826017c8ef630501f6e157c090d7026e255eda39a36e18074017d829"
+    },
+    {
+      "path": "experiments/cloudflare_browser/resource-failures.json",
+      "bytes": 761,
+      "sha256": "8dbfc4cd5efcda4f3628ed52b18f81fa7e411cca5dc452fad2af51e345d03988"
+    },
+    {
+      "path": "experiments/cloudflare_browser/search-live.json",
+      "bytes": 19984,
+      "sha256": "2000e6b28a1517ba1268e1649cd3163326ef839492edfdba31e8959830580976"
+    },
+    {
+      "path": "experiments/cloudflare_browser/unit-tests.txt",
+      "bytes": 1108,
+      "sha256": "2b927c37a0ce41c0a0f4e2b4cf655803029fdf212b2a9a40fd4f64a8c3d68219"
+    },
+    {
+      "path": "experiments/ultimate_full_training/STATUS-fa.md",
+      "bytes": 10364,
+      "sha256": "9dca71d32eb649096f5ad2dfe8e3c5a26ab9208851e5b34775c9b565ca710e70"
+    },
+    {
+      "path": "scripts/aaip2_publish_huggingface.py",
+      "bytes": 3061,
+      "sha256": "89933b5975e9ae8445ec44c864df663af7f13c8ab5954fd14a9aeb9638ad1116"
+    }
+  ],
+  "manifest_self_excluded": true
+}

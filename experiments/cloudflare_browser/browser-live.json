@@ -1,0 +1,95 @@
+{
+  "state": {
+    "ready": true,
+    "criticLoaded": true,
+    "coreRuns": 1,
+    "criticRuns": 1,
+    "lastResult": {
+      "query": "پایتخت فنلاند کجاست؟ کوتاه و با منبع جواب بده.",
+      "sources": [
+        {
+          "title": "فنلاند - ویکی‌پدیا، دانشنامهٔ آزاد",
+          "url": "https://fa.wikipedia.org/wiki/%D9%81%D9%86%D9%84%D8%A7%D9%86%D8%AF",
+          "snippet": "فنلاند (به فنلاندی: Suomi) با نام رسمی جمهوری فنلاند (به فنلاندی: Suomen tasavalta) کشوری نوردیک در شمال اروپا است. این کشور حدود ۵٫۶ میلیون نفر جمعیت دارد ...",
+          "provider": "EdgeSearch",
+          "id": 1
+        },
+        {
+          "title": "کشور فنلاند و همه چیز درباره آن! - ویزموندو",
+          "url": "https://vismondo.org/%D9%87%D9%85%D9%87-%DA%86%DB%8C%D8%B2-%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87-%DA%A9%D8%B4%D9%88%D8%B1-%D9%81%D9%86%D9%84%D8%A7%D9%86%D8%AF/",
+          "snippet": "Jan 26, 2026 ... پایتخت فنلاند، هلسینکی، به‌دلیل طراحی و معماری شهرت دارد. فنلاند یک مقصد سفر امن به‌حساب می‌آید، از هر ۱۲ کیف پول گمشده در این کشور ۱۱ مورد به ...",
+          "provider": "EdgeSearch",
+          "id": 2
+        },
+        {
+          "title": "فنلاند چگونه کشوری است(بررسی کامل 2026 ) - دکتر مهاجرت",
+          "url": "https://drmohajerat.net/finland/",
+          "snippet": "هلسینکی با گالری‌های متعدد، موزه‌های معتبر و رویدادهای فرهنگی منظم، پایتخت هنری فنلاند است. مناطق کالیو و کامپی مملو از استودیوهای هنرمندان مستقل هستند. پوروو ...",
+          "provider": "EdgeSearch",
+          "id": 3
+        },
+        {
+          "title": "اطلاعات ضروری کشور فنلاند 2026 - موسسه مهاجرتی GO2TR",
+          "url": "https://go2tr.com/finland",
+          "snippet": "Oct 14, 2026 ... کشور فنلاند در منطقه اسکاندیناوی قرار دارد و پایتخت این کشور هلسینکی است. این کشور از نظر مساحت رتبه ۸ در اروپا را کسب کرده استو از سمت شمال با ...",
+          "provider": "EdgeSearch",
+          "id": 4
+        },
+        {
+          "title": "کدام شهر بهترین بینش را در مورد فرهنگ فنلاند به من می دهد؟ : r/Finland",
+          "url": "https://www.reddit.com/r/Finland/comments/itr8jw/which_city_would_give_me_the_best_insight_into/?tl=fa",
+          "snippet": "Sep 16, 2020 ... این پایتخت و مرکز اداری فنلاند در 200 سال گذشته بوده و تقریباً 1/5 فنلاندی‌ها در منطقه پایتخت زندگی می‌کنند و 27% در منطقه بزرگ هلسینکی زندگی ...",
+          "provider": "EdgeSearch",
+          "id": 5
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "EdgeSearch",
+          "status": "ok"
+        }
+      ],
+      "quality_gate": {
+        "passed": false,
+        "semantic_truth_verified": false
+      },
+      "review": {
+        "evidence_relevant": true,
+        "status": "critic_adapter_executed"
+      },
+      "answer_mode": "source_excerpts_fallback",
+      "answer": "پاسخ مدل از کنترل ساختار/ارجاع عبور نکرد. متن زیر نقل مستقیم از نتایج جست‌وجو است، نه پاسخ تأییدشدهٔ مدل:\n\n[1] فنلاند (به فنلاندی: Suomi) با نام رسمی جمهوری فنلاند (به فنلاندی: Suomen tasavalta) کشوری نوردیک در شمال اروپا است. این کشور حدود ۵٫۶ میلیون نفر جمعیت دارد ...\n\n[2] Jan 26, 2026 ... پایتخت فنلاند، هلسینکی، به‌دلیل طراحی و معماری شهرت دارد. فنلاند یک مقصد سفر امن به‌حساب می‌آید، از هر ۱۲ کیف پول گمشده در این کشور ۱۱ مورد به ...\n\n[3] هلسینکی با گالری‌های متعدد، موزه‌های معتبر و رویدادهای فرهنگی منظم، پایتخت هنری فنلاند است. مناطق کالیو و کامپی مملو از استودیوهای هنرمندان مستقل هستند. پوروو ...",
+      "seconds": 71.52903999999981
+    },
+    "gateway": {
+      "ready": true,
+      "inference": "browser-only",
+      "core": "AAIP2-Qwen3-Q4_K_M",
+      "critic": "r4 browser adapter",
+      "search_order": [
+        "EdgeSearch",
+        "Tavily"
+      ],
+      "tavily_configured": true,
+      "quota_storage": true
+    },
+    "threads": 2,
+    "crossOriginIsolated": true,
+    "storageFreeBeforeLoad": 10737418240,
+    "storageMode": "opfs-cache",
+    "lastDraft": "پایتخت فنلاند یک شهر ایران است. یکی از پیشگیری‌های فنلاندی، یک ملیکه گرایی و یک ملیکه گرایی ایرانی است. یکی از پیشگیری‌های فنلاندی، یک ملیکه گرایی و یک ملیکه گرایی ایرانی است. یکی از پیشگیری‌های فنلاندی، یک ملیکه گرایی و یک ملیکه گرایی ایرانی است. یکی از پیشگیر"
+  },
+  "page_errors": [],
+  "api_requests": [
+    {
+      "url": "https://aaip2-research.mkm-agent.workers.dev/api/health",
+      "status": 200
+    },
+    {
+      "url": "https://aaip2-research.mkm-agent.workers.dev/api/search",
+      "status": 200
+    }
+  ],
+  "mobile_horizontal_overflow": false,
+  "load_error": ""
+}

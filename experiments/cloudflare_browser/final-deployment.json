@@ -1,0 +1,26 @@
+{
+  "url": "https://aaip2-research.mkm-agent.workers.dev",
+  "worker_name": "aaip2-research",
+  "cloudflare_version_id": "55ff73ab-d0a2-4adf-9301-688f6d246e22",
+  "page_status": 200,
+  "headers": {
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Embedder-Policy": "require-corp"
+  },
+  "health_status": 200,
+  "health": {
+    "ready": true,
+    "inference": "browser-only",
+    "core": "AAIP2-Qwen3-Q4_K_M",
+    "critic": "r4 browser adapter",
+    "search_order": [
+      "EdgeSearch",
+      "Tavily"
+    ],
+    "tavily_configured": true,
+    "quota_storage": true
+  },
+  "no_paid_plan_enabled": true,
+  "no_new_training": true,
+  "inference_location": "end-user browser, not Cloudflare CPU/GPU"
+}

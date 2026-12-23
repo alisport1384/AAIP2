@@ -1,0 +1,48 @@
+{
+  "edge_outage_simulated": true,
+  "tavily_request_real": true,
+  "code_path": "worker.js search()",
+  "result": {
+    "query": "Helsinki Finland official capital",
+    "sources": [
+      {
+        "title": "Helsinki — Edgepedia",
+        "url": "https://www.edgepedia.org/helsinki",
+        "snippet": "# Helsinki\nHelsinki (Swedish: Helsingfors) is the capital of Finland and its largest city, located on the southern coast of the country on the shore of the Gulf of Finland. Founded in 1550 by order of the Swedish king Gustav I Vasa as a trading rival to Tallinn, it became the capital of the autonomous Grand Duchy of Finland under Russian rule in 1812 and has remained the capital of independent Finland since 1917.1 • 2 • 3 [...] \n## Capital of independent Finland\ngained independence in 1917, and Helsinki became the political, economic, and cultural center of the new state.3 • 10 Later milestones recorded in the city's official history timeline",
+        "provider": "Tavily",
+        "id": 1
+      },
+      {
+        "title": "What is the capital city of Finland? | Helsinki Guide & Facts · asmr.education",
+        "url": "https://asmr.education/faq/finland/capital-city-of-finland-helsinki",
+        "snippet": "# What is the capital city of Finland?\nHelsinki, a city of roughly 660,000 residents in its urban core and over 1.5 million in its greater metropolitan area, has served as Finland's political, cultural, and economic heart since 1812. It is a place where neoclassical architecture meets cutting edge design, where the hum of trams blends with the quiet of snow covered parks, and where a small but fiercely independent nation conducts the business of governing itself. [...] TL;DR: The capital city of Finland is Helsinki. Located on the southern coast along the Gulf of Finland, Helsinki has been the nation's capital since 1812 and functions as its ",
+        "provider": "Tavily",
+        "id": 2
+      },
+      {
+        "title": "What Is the Capital of Finland? Helsinki, Flag & Facts | Flagdex",
+        "url": "https://flagdex.net/capital/finland",
+        "snippet": "# What is the capital of Finland?\nHelsinki is the capital and seat of government of Finland, a role it has held since 1812. Finland itself has an estimated population of 5,646,436 (2025).\n\nHelsinki is also the largest city in Finland, which is the usual arrangement, though it is far from universal: see the countries where capital and largest city differ.\n\n## Helsinki at a glance\n\nCity population\n\n694,000 (2025)\n\nMetropolitan area\n\n1,600,000 (2025 estimate)\n\nCountry\n\n🇫🇮 Finland\n\nFounded\n\n1550\n\nCapital since\n\n1812 [...] \n## Frequently asked questions\n1. What is the capital of Finland?\nThe capital of Finland is Helsinki.\n2. Is Helsinki the lar",
+        "provider": "Tavily",
+        "id": 3
+      },
+      {
+        "title": "What Is The Capital Of Finland?",
+        "url": "https://www.worldatlas.com/articles/what-is-the-capital-of-finland.html",
+        "snippet": "# What Is The Capital Of Finland?\n## What Is The Capital Of Finland And Where Is It Located?\nHelsinki is the capital of Finland. The city is located in southern Finland’s Uusimaa region on the Gulf of Finland’s shores. The city is 80 km away from the north of Tallinn in Estonia, 388 km west of Russia’s St. Petersburg, 400 km to the east of Stockholm in Sweden. The capital city of Finland hosts a population of 629,512, and it is thus the most populous city in the country.",
+        "provider": "Tavily",
+        "id": 4
+      }
+    ],
+    "attempts": [
+      {
+        "provider": "EdgeSearch",
+        "status": "unavailable"
+      },
+      {
+        "provider": "Tavily",
+        "status": "ok"
+      }
+    ]
+  }
+}

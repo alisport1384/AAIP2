@@ -1,0 +1,30 @@
+{
+  "cloudflare_version_id": "55ff73ab-d0a2-4adf-9301-688f6d246e22",
+  "assets": [
+    {
+      "path": "_headers",
+      "bytes": 218,
+      "sha256": "23da5053d18a8c8ab84319311030117a8cd55b9576be586f652ec9bfee0d28a6"
+    },
+    {
+      "path": "assets/index-BHXQiADy.js",
+      "bytes": 116411,
+      "sha256": "2f1f6389a4d8b07a56789f502ed9f61cb6a54c5dfc4e31e756c5f7ce0e16a08e"
+    },
+    {
+      "path": "assets/wllama-DS1xX3jb.wasm",
+      "bytes": 16841276,
+      "sha256": "2e2607e958db4acb1938fdda61bced292eefbde8d79bb6e3293db2392be8cd3d"
+    },
+    {
+      "path": "assets/wllama-PiaDxA9P.wasm",
+      "bytes": 10126184,
+      "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5"
+    },
+    {
+      "path": "index.html",
+      "bytes": 11493,
+      "sha256": "b6c688943ec90354868f28d5379d4fda64ec8da5cb07d48b7418c598529545b7"
+    }
+  ]
+}

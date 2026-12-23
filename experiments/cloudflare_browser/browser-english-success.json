@@ -1,0 +1,95 @@
+{
+  "state": {
+    "ready": true,
+    "criticLoaded": true,
+    "coreRuns": 1,
+    "criticRuns": 1,
+    "lastResult": {
+      "query": "What is the capital of Finland? Answer in one sentence with a citation.",
+      "sources": [
+        {
+          "title": "Helsinki - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Helsinki",
+          "snippet": "Helsinki, until about 1930 known in English by its Swedish name of Helsingfors, is the capital of and most populous city in Finland.",
+          "provider": "EdgeSearch",
+          "id": 1
+        },
+        {
+          "title": "Helsinki | Finland, Map, Population, & History - Britannica",
+          "url": "https://www.britannica.com/place/Helsinki",
+          "snippet": "Dec 8, 2026 ... Helsinki is the capital of Finland and the country's leading seaport and industrial city.",
+          "provider": "EdgeSearch",
+          "id": 2
+        },
+        {
+          "title": "Capital of Finland: Helsinki, on the Gulf of Finland since 1812",
+          "url": "https://suomiguide.fi/en/faq/facts-about-finland/what-is-the-capital-of-finland/",
+          "snippet": "Nov 12, 2026 ... Helsinki is the capital of Finland and its largest municipality. It lies in southern Finland on the shore of the Gulf of Finland, and Parliament ...",
+          "provider": "EdgeSearch",
+          "id": 3
+        },
+        {
+          "title": "Finland - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Finland",
+          "snippet": "Its capital and largest city is Helsinki. Finland has a population of 5.7 million. The official languages are Finnish and Swedish, the mother tongues ...",
+          "provider": "EdgeSearch",
+          "id": 4
+        },
+        {
+          "title": "The Full History of Finland's Capital - The Timeline of Helsinki",
+          "url": "https://www.youtube.com/watch?v=MFE3BqJ4rP4",
+          "snippet": "Jun 12, 2026 ... This video features the history of Helsinki, the capital of Finland. The surrounding coastal regions were already inhabited by Finnic tribes ...",
+          "provider": "EdgeSearch",
+          "id": 5
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "EdgeSearch",
+          "status": "ok"
+        }
+      ],
+      "quality_gate": {
+        "passed": true,
+        "semantic_truth_verified": false
+      },
+      "review": {
+        "evidence_relevant": true,
+        "status": "critic_adapter_executed"
+      },
+      "answer_mode": "model_cited_unverified",
+      "answer": "Helsinki is the capital of Finland, located on the Gulf of Finland. It was established as the capital of Finland in 1812 and served as the country's capital until 1930. Helsinki is also the largest city in Finland, with a population of approximately 520,000. The city is home to the capital of the Nordic countries and the capital of the European Union. Helsinki is also the most significant seaport in Finland. [1][2]",
+      "seconds": 31.421314999999943
+    },
+    "gateway": {
+      "ready": true,
+      "inference": "browser-only",
+      "core": "AAIP2-Qwen3-Q4_K_M",
+      "critic": "r4 browser adapter",
+      "search_order": [
+        "EdgeSearch",
+        "Tavily"
+      ],
+      "tavily_configured": true,
+      "quota_storage": true
+    },
+    "threads": 2,
+    "crossOriginIsolated": true,
+    "storageFreeBeforeLoad": 10737418240,
+    "storageMode": "opfs-cache",
+    "lastDraft": "Helsinki is the capital of Finland, located on the Gulf of Finland. It was established as the capital of Finland in 1812 and served as the country's capital until 1930. Helsinki is also the largest city in Finland, with a population of approximately 520,000. The city is home to the capital of the Nordic countries and the capital of the European Union. Helsinki is also the most significant seaport in Finland. [1][2]"
+  },
+  "page_errors": [],
+  "api_requests": [
+    {
+      "url": "https://aaip2-research.mkm-agent.workers.dev/api/health",
+      "status": 200
+    },
+    {
+      "url": "https://aaip2-research.mkm-agent.workers.dev/api/search",
+      "status": 200
+    }
+  ],
+  "mobile_horizontal_overflow": false,
+  "load_error": ""
+}

@@ -27,3 +27,6 @@ The critic is a separately selectable local adapter for the host-side evidence r
 
 ## Observed quality limitations in deployment tests
 A real Persian search-grounded test produced unrelated/repetitive phrases and omitted citations. An English test produced citations but included unsupported historical claims. Retrieval and adapter execution work, but **the trained model is not quality-validated or production-approved**. The app includes a limited format gate and clearly labelled search-excerpt fallback; this is not a semantic truth verifier. See the companion Space reports for evidence.
+
+## Current live app
+https://aaip2-research.mkm-agent.workers.dev — runs these same core/critic weights in the user browser; not Cloudflare GPU inference. Use a modern ordinary browser with sufficient RAM/storage. Quality is still not certified.
