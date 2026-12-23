@@ -1,0 +1,65 @@
+{
+  "export_run": {
+    "id": 50898174032,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/alisport1384/AAIP2/actions/runs/50898174032",
+    "head_sha": "9f4544a99f640dc34a18a50ef33d2f3ae569f56d",
+    "updated_at": "2026-12-21T21:08:29Z"
+  },
+  "stores": [
+    {
+      "release_id": 470988010,
+      "assets": 1000,
+      "latest_complete_steps": {
+        "core_sft": 3512
+      },
+      "final_assets": []
+    },
+    {
+      "release_id": 481175441,
+      "assets": 900,
+      "latest_complete_steps": {
+        "core_dpo": 2312,
+        "core_sft": 4487
+      },
+      "final_assets": []
+    },
+    {
+      "release_id": 485949222,
+      "assets": 900,
+      "latest_complete_steps": {
+        "critic_dpo": 1536,
+        "core_dpo": 3229,
+        "critic_sft": 840
+      },
+      "final_assets": [
+        {
+          "name": "core_final_merged.tar",
+          "size": 1208074240
+        }
+      ]
+    },
+    {
+      "release_id": 489983502,
+      "assets": 460,
+      "latest_complete_steps": {
+        "critic_dpo": 3229
+      },
+      "final_assets": [
+        {
+          "name": "compact-deliverable.tar",
+          "size": 399032320
+        },
+        {
+          "name": "compact-deliverable.tar.sha256",
+          "size": 65
+        },
+        {
+          "name": "critic_dpo_final.tar",
+          "size": 20531200
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "host_unittests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "python_syntax": "passed",
+  "new_training_started": false,
+  "paid_service_requested": false,
+  "credential_policy": "Exact-value scan before publication; no uploads/cache/private datasets in commit.",
+  "quality_approved": false,
+  "durable_inference_hosting": false
+}

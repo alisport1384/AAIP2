@@ -1,0 +1,177 @@
+{
+  "checkpoint_tag": "aaip2-hf-deployment-checkpoint-v1",
+  "secret_scan": "passed",
+  "files": [
+    {
+      "path": "configs/ACTIVE-TRAINING.json",
+      "bytes": 3192,
+      "sha256": "77864e35e154721193a15e0add56ac2dde3ee25c306b94ee171258b39feb5857"
+    },
+    {
+      "path": "deploy/huggingface/Dockerfile",
+      "bytes": 373,
+      "sha256": "b384a157be4dc513c0d1544c4eda4cec774c11daacde031ab3d6ba2bf6f5c78e"
+    },
+    {
+      "path": "deploy/huggingface/README.md",
+      "bytes": 3018,
+      "sha256": "2e8c38fe5caf2d3b04948c4bb919ba129537ed5a4e548087989b8632b745de4e"
+    },
+    {
+      "path": "deploy/huggingface/index.html",
+      "bytes": 14165,
+      "sha256": "36e776a1748c41055a5269067fbb71e32058f923850949e70a90cfd4064df6b7"
+    },
+    {
+      "path": "deploy/huggingface/model-card/AAIP2-Critic-r4.gguf.sha256",
+      "bytes": 87,
+      "sha256": "a0c3a3300683c2126243d51def5e84ef37475788adba05ac8aeb3787ffddb05f"
+    },
+    {
+      "path": "deploy/huggingface/model-card/AAIP2-Qwen3-Core-Q4_K_M.gguf.sha256",
+      "bytes": 95,
+      "sha256": "a16626065b2d6f6eabb1b3bc14a872bbdf4a345155c332ab46616e535a57442b"
+    },
+    {
+      "path": "deploy/huggingface/model-card/README.md",
+      "bytes": 1898,
+      "sha256": "8a411835295160c71804fe891d7488c6903f4ee53950275e9d86fa3e78467f59"
+    },
+    {
+      "path": "deploy/huggingface/model-card/manifest.json",
+      "bytes": 526,
+      "sha256": "19a36d7c12528d012833c20815bd53c49ad73526e85782a7dceb2618e6d63c32"
+    },
+    {
+      "path": "deploy/huggingface/requirements.txt",
+      "bytes": 165,
+      "sha256": "a6c3d5043b82cd6e36d8e9393876ffe4783e68b958c8184ba5c5137af833264e"
+    },
+    {
+      "path": "deploy/huggingface/server.py",
+      "bytes": 10378,
+      "sha256": "0bad2ac3c361e6fb2af6b6fafb0bf472353c62a48fe56df86aa3d20406289494"
+    },
+    {
+      "path": "deploy/huggingface/test_tools.py",
+      "bytes": 831,
+      "sha256": "be6ebf9650ba1e4030e4b0201ea506ff653e28237de2531e817cc197bd957a62"
+    },
+    {
+      "path": "docs/ACTIVITY-AND-CHECKPOINT-fa.md",
+      "bytes": 404081,
+      "sha256": "6e9d722b1dfdb75b06535d2fa4c0c6512f1c3448430ae4e80d4e3865e3913b5d"
+    },
+    {
+      "path": "docs/aaip2/CHECKPOINT-HF-DEPLOYMENT-v1-fa.md",
+      "bytes": 9370,
+      "sha256": "103dc020c7109fb356d4f5d5bb96ed975bad831a0efe0dff62757ae890faa41b"
+    },
+    {
+      "path": "docs/aaip2/CURRENT-STAGE-AND-NEXT-STEPS-fa.md",
+      "bytes": 39684,
+      "sha256": "3495adda8d961f464b27c443756750bcdb39d4efbfeda8d7aefcc2020362d4a4"
+    },
+    {
+      "path": "experiments/huggingface_deployment/DEPLOYMENT-fa.md",
+      "bytes": 6992,
+      "sha256": "52d0f6d8e781ad9258a111d788a676a3a173ecfeec1ae8312793487a43d4c12b"
+    },
+    {
+      "path": "experiments/huggingface_deployment/browser-test.json",
+      "bytes": 1129,
+      "sha256": "5e0d2b7405d4e4a1abdaa017dc578c7d288da78463425a8cd2fa242dab87b3fe"
+    },
+    {
+      "path": "experiments/huggingface_deployment/chat-tested.png",
+      "bytes": 105819,
+      "sha256": "f7cbb30f368b86ccbd2392e6fe4c9fd3a9593c53092da9b1868b4045d19e0b40"
+    },
+    {
+      "path": "experiments/huggingface_deployment/checkpoint-validation.json",
+      "bytes": 335,
+      "sha256": "1163c07f451dcecf312b1933e27de9561571f86c03ef317603c620fe863d8cb3"
+    },
+    {
+      "path": "experiments/huggingface_deployment/desktop-ui.png",
+      "bytes": 116138,
+      "sha256": "aa3206c95f99419b29eadc998cbbf13a8460eaf995b43932e308b0031d39f2fb"
+    },
+    {
+      "path": "experiments/huggingface_deployment/final-desktop.png",
+      "bytes": 116746,
+      "sha256": "c5fe176bdfd9524af1cc1396b83192d4efb6b853003869fc7beb4bebbe9c8b8e"
+    },
+    {
+      "path": "experiments/huggingface_deployment/final-endpoint-check.json",
+      "bytes": 356,
+      "sha256": "72d8f2d76c62965cbbe94b69afd123f6d460243352b677b56fc814cf814780d3"
+    },
+    {
+      "path": "experiments/huggingface_deployment/final-persian-test.json",
+      "bytes": 4427,
+      "sha256": "d55403ca0bf6ecb309c09db5b5d8298d652cc9e3c04da3899f6acb9bbb2ff8f3"
+    },
+    {
+      "path": "experiments/huggingface_deployment/functional-tests.json",
+      "bytes": 257,
+      "sha256": "862ca3b696e84280f7553713900837628ffe4f90a749052b0bb0d3b0263778b8"
+    },
+    {
+      "path": "experiments/huggingface_deployment/live-chat-test.json",
+      "bytes": 3951,
+      "sha256": "6edd2de60e677d5e40f70725f9ed02665ba6ab7bba3ebdb88c628fcd2c9bfc1e"
+    },
+    {
+      "path": "experiments/huggingface_deployment/local-remote-reconciliation.json",
+      "bytes": 2624,
+      "sha256": "1c3685aae538ba41736535edf2c872494b500c1b707f381da252820f240f44c3"
+    },
+    {
+      "path": "experiments/huggingface_deployment/mobile-ui.png",
+      "bytes": 57704,
+      "sha256": "eea16257c4e75ee371304da08b26281e3cf320934cb6228273e2a505d486e855"
+    },
+    {
+      "path": "experiments/huggingface_deployment/remote-weights.json",
+      "bytes": 282,
+      "sha256": "c139d1d630815f67245c12e9b074ca6e5d3645cd61191fd35d65b36b5d530493"
+    },
+    {
+      "path": "experiments/huggingface_deployment/tavily-fallback-test.json",
+      "bytes": 4044,
+      "sha256": "e16f2ddafca8e9a080dc48631c765fee28ec0fd4f64c344ebbeb5001611cef70"
+    },
+    {
+      "path": "experiments/huggingface_deployment/training-completion-api-evidence.json",
+      "bytes": 1401,
+      "sha256": "e721732994846fea05ef5a252c4733c7063a5cd636d3599abd97197765f35aa0"
+    },
+    {
+      "path": "experiments/ultimate_full_training/STATUS-fa.md",
+      "bytes": 9417,
+      "sha256": "a197c3c979a5c5d44ec02f202792a85912a173774347d22b3c8e2d461a9b9d57"
+    },
+    {
+      "path": "experiments/ultimate_full_training/completion-audit.json",
+      "bytes": 1030,
+      "sha256": "0c7e1705ed60c9523c0d02e84f10e98a9633f344db5dc878e2262ae7db563ebe"
+    },
+    {
+      "path": "experiments/ultimate_full_training/final-export-verified.json",
+      "bytes": 591,
+      "sha256": "9ad3e7b4694b274f572ebc83dd38170f6e6e9face3b42959aaecd84b328e2dbf"
+    },
+    {
+      "path": "scripts/aaip2_hf_browser_test.py",
+      "bytes": 1539,
+      "sha256": "db6b8aceb8335b5cf59e650d3647b9705385a4995623be92932124a40cbef7a2"
+    },
+    {
+      "path": "scripts/aaip2_publish_huggingface.py",
+      "bytes": 2429,
+      "sha256": "d5066bcdba84c50a2e98602decb7348457c089044556e490a0ed1fade1b3584f"
+    }
+  ],
+  "manifest_self_excluded": true
+}

@@ -1,0 +1,10 @@
+{
+  "AAIP2-Critic-r4.gguf": {
+    "size": 2309728,
+    "sha256": "66868db3e56fed5a9b0f9c557cf82314f75e8bd146984ef49b081b8192f2bb81"
+  },
+  "AAIP2-Qwen3-Core-Q4_K_M.gguf": {
+    "size": 396704608,
+    "sha256": "a94bfd3c6c4080319137266444cf79a68551847176a3bafc8830649a1c591383"
+  }
+}

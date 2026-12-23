@@ -1,0 +1,26 @@
+{
+  "export_run_id": 50898174032,
+  "completed_updates": {
+    "core_sft": 4487,
+    "core_dpo": 3229,
+    "critic_sft": 840,
+    "critic_dpo": 3229
+  },
+  "total_completed_updates": 11785,
+  "files": {
+    "AAIP2-Critic-r4.gguf": {
+      "size": 2309728,
+      "sha256": "66868db3e56fed5a9b0f9c557cf82314f75e8bd146984ef49b081b8192f2bb81"
+    },
+    "AAIP2-Qwen3-Core-Q4_K_M.gguf": {
+      "size": 396704608,
+      "sha256": "a94bfd3c6c4080319137266444cf79a68551847176a3bafc8830649a1c591383"
+    }
+  },
+  "remote_weight_metadata_verified": true,
+  "archive_sha256_previously_verified": "eae4a41d7b13080420138303316008f8a036344415fe351592cbd5caa9b8181c",
+  "previous_local_byte_verification": "Archive and both extracted GGUF files verified in preceding inspection; current checkpoint freshly rechecks release inventory and preserves that result. No claim of a second full download.",
+  "quality_certified": false,
+  "target_32bit_measured": false,
+  "evidence": "../huggingface_deployment/training-completion-api-evidence.json"
+}

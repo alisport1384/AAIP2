@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "critic_rank": 4,
+  "llama_cpp_revision": "a4e5552dbbb8128d5a3335b7dafba40a45a24eac",
+  "files": {
+    "AAIP2-Critic-r4.gguf": {
+      "bytes": 2309728,
+      "sha256": "66868db3e56fed5a9b0f9c557cf82314f75e8bd146984ef49b081b8192f2bb81"
+    },
+    "AAIP2-Qwen3-Core-Q4_K_M.gguf": {
+      "bytes": 396704608,
+      "sha256": "a94bfd3c6c4080319137266444cf79a68551847176a3bafc8830649a1c591383"
+    }
+  },
+  "quality_certified": false,
+  "target_32bit_measured": false,
+  "vault_write_policy": "arbiter only; no vault-write tool is exposed by the public demo"
+}

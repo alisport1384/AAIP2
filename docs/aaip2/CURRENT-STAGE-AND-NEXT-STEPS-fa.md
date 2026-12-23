@@ -1,3 +1,6 @@
+## وضعیت جاری معتبر — آموزش کامل، انتشار HF آزمایشی
+هر چهار مرحله با مجموع۱۱٬۷۸۵update و export50898174032 تکمیل شده‌اند. هر دو GGUF عمومی در Hugging Face هستند. UI و ابزارهای EdgeSearch→Tavily و نقاد/هسته تست شده‌اند. کیفیت معنایی در نمونه‌های واقعی ایراد داشته؛ میزبانی inference فعلاً موقت است. این نتیجه، تأیید production نیست. برای مسیر فایل‌ها و تصمیم ادامه: `docs/aaip2/CHECKPOINT-HF-DEPLOYMENT-v1-fa.md` و `experiments/huggingface_deployment/DEPLOYMENT-fa.md`. رکوردهای پایین تاریخی‌اند و ادعای run فعال در آن‌ها وضعیت فعلی نیست.
+
 
 ## تازه‌ترین وضعیت: رفع سقف ذخیره و ادامه از۳۵۱۲
 ران49224110586روی4c00b35درحالاجراست. ریشه470988010با1000فایلحفظشد؛draftجدید481175441ساختهشدونوشتنواقعیarchive+SHAدرآنموفقبود. checkpoint3512باSHA/state/optimizer/RNGو392تنسورfiniteممیزیشد. ادامهٔهمانآموزشCPUاست؛هیچپایلوتیاضروعکیفیتیانجامنشد. تعدادupdateجدیدپسازresumeهنوزمستقلاًتأییدنشده؛آموزشکلکاملنیست.
@@ -203,3 +206,5 @@ run47556307618موفق؛fullpytestدرCI۲۶۷pass۵warning.اماdevمدلproje
 
 
 </details>
+
+آخرین snapshot کد و اسناد: [CHECKPOINT-HF-DEPLOYMENT-v1-fa.md](CHECKPOINT-HF-DEPLOYMENT-v1-fa.md).

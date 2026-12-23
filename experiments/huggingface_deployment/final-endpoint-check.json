@@ -1,0 +1,8 @@
+{
+  "https://huggingface.co/AliErfun/AAIP2-Qwen3-0.6B": 200,
+  "https://huggingface.co/spaces/AliErfun/AAIP2-Chat": 200,
+  "https://alierfun-aaip2-chat.static.hf.space": 200,
+  "https://caught-fighters-dependence-supported.trycloudflare.com/api/health": 200,
+  "cors_preflight": 200,
+  "cors_allowed_origin": "https://alierfun-aaip2-chat.static.hf.space"
+}

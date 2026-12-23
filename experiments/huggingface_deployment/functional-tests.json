@@ -1,0 +1,10 @@
+{
+  "reject_unsafe_source_urls": true,
+  "strip_think_blocks": true,
+  "strip_unclosed_think": true,
+  "no_generation_without_evidence": true,
+  "empty_edge_reported": true,
+  "missing_key_not_fabricated": true,
+  "input_limit": true,
+  "all_passed": true
+}

@@ -12,21 +12,24 @@
   "complete_training_definition": "One epoch of the acquired deduplicated multi-source core; offline core DPO; freeze merged core; critic SFT; critic DPO; compact GGUF export. Sequential durable CPU segments.",
   "phase7_and_vault_unlock": "Critic training is authorized after completed core, without a fresh benchmark prerequisite. Production vault remains arbiter-only/dry-run.",
   "training_started": true,
-  "blocker": null,
+  "blocker": [
+    "Independent HF Docker hosting rejected with402/PRO requirement",
+    "Semantic quality failures in Persian and English tests"
+  ],
   "remote_workflow_started": true,
-  "optimizer_updates_verified": 3512,
-  "active_run_id": 49224110586,
+  "optimizer_updates_verified": 11785,
+  "active_run_id": null,
   "checkpoint_release_id": 470988010,
-  "last_observed_stage": "Resume3512 dispatched and running; sharded unpublished storage enabled; first new optimizer update not yet independently observed",
-  "last_run_id": 49041224370,
-  "last_run_conclusion": "failure",
-  "training_complete": false,
+  "last_observed_stage": "Full training and compact export complete. Public HF model + static UI published. Content-quality failures observed; temporary inference hosting only.",
+  "last_run_id": 50898174032,
+  "last_run_conclusion": "success",
+  "training_complete": true,
   "dev_before_passed": 1,
   "dev_after_passed": 5,
   "dev_total": 18,
-  "continuation_status": "Full curriculum unchanged; preserve original1000 assets; automatic rotation before900 assets per new shard",
+  "continuation_status": "No new training started. Next: provision durable hosting and investigate semantic quality with a separately approved plan.",
   "result_report": "experiments/ultimate_full_training/STATUS-fa.md",
-  "new_chain_optimizer_updates_verified": 3512,
+  "new_chain_optimizer_updates_verified": 11785,
   "historical_optimizer_updates_verified": 64,
   "curriculum_counts": {
     "core": 17945,
@@ -40,10 +43,32 @@
     "critic_dpo": 3229
   },
   "initial_absolute_stop_step_historical": 64,
-  "verified_update_scope": "new Ultimate chain; historical 64 tracked separately",
-  "checkpoint_audit": "experiments/ultimate_full_training/checkpoint-003160-audit.json",
+  "verified_update_scope": "Sum of all four completed Ultimate stages; historical64 separate",
+  "checkpoint_audit": "experiments/ultimate_full_training/completion-audit.json",
   "checkpoint_storage_shards": [
     470988010,
-    481175441
-  ]
+    481175441,
+    485949222,
+    489983502
+  ],
+  "export_complete": true,
+  "completed_updates": {
+    "core_sft": 4487,
+    "core_dpo": 3229,
+    "critic_sft": 840,
+    "critic_dpo": 3229
+  },
+  "deployment_checkpoint": "docs/aaip2/CHECKPOINT-HF-DEPLOYMENT-v1-fa.md",
+  "deployment": {
+    "model_url": "https://huggingface.co/AliErfun/AAIP2-Qwen3-0.6B",
+    "space_url": "https://huggingface.co/spaces/AliErfun/AAIP2-Chat",
+    "ui_url": "https://alierfun-aaip2-chat.static.hf.space",
+    "backend_lifetime": "temporary-session-only",
+    "search_order": [
+      "EdgeSearch",
+      "Tavily"
+    ],
+    "public": true
+  },
+  "legacy_dev_metrics_scope": "dev_before/dev_after fields refer to old historical experiments, not current GGUF quality."
 }
