@@ -11,14 +11,17 @@ export function normalize(rows, provider) {
     return [{title: String(row.title || 'Source').slice(0, 180), url: url.href, snippet, provider}];
   }).map((row, i) => ({...row, id: i + 1}));
 }
-export async function search(query, env, fetcher=fetch) {
+export async function search(query, env, fetcher=fetch, onEvent=async()=>{}) {
   let sources=[], attempts=[];
+  const emit=(provider,status,count)=>onEvent({type:'search',provider,status,...(count==null?{}:{count})});
+  await emit('EdgeSearch','running');
   try {
     const r=await fetcher(EDGE+'/api/v1/search?q='+encodeURIComponent(query),{signal:AbortSignal.timeout(22000)});
     if(!r.ok) throw Error('edge_unavailable');
     sources=normalize((await r.json()).results,'EdgeSearch');
     attempts.push({provider:'EdgeSearch',status:sources.length?'ok':'empty'});
   } catch {attempts.push({provider:'EdgeSearch',status:'unavailable'});}
+  await emit('EdgeSearch',attempts.at(-1).status,sources.length);
   if(!sources.length){
     if(!env.TAVILY_API_KEY) attempts.push({provider:'Tavily',status:'not_configured'});
     else if(!env.USAGE) attempts.push({provider:'Tavily',status:'quota_storage_missing'});
@@ -30,6 +33,7 @@ export async function search(query, env, fetcher=fetch) {
       if(used>=30) attempts.push({provider:'Tavily',status:'daily_limit'});
       else {
         await env.USAGE.put(key,String(used+1),{expirationTtl:172800});
+        await emit('Tavily','running');
         try {
           const r=await fetcher('https://api.tavily.com/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:env.TAVILY_API_KEY,query,max_results:4,search_depth:'basic',include_answer:false}),signal:AbortSignal.timeout(22000)});
           if(!r.ok)throw Error('tavily_unavailable');
@@ -39,11 +43,12 @@ export async function search(query, env, fetcher=fetch) {
       }
     }
   }
+  if(attempts.some(x=>x.provider==='Tavily'))await emit('Tavily',attempts.at(-1).status,sources.length);
   return {query,sources,attempts};
 }
 function json(data,status=200){return Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});}
 export default {
- async fetch(request,env){
+ async fetch(request,env,ctx){
   const url=new URL(request.url);
   if(url.pathname==='/api/health')return json({ready:true,inference:'browser-only',core:'AAIP2-Qwen3-Q4_K_M',critic:'r4 browser adapter',search_order:['EdgeSearch','Tavily'],tavily_configured:!!env.TAVILY_API_KEY,quota_storage:!!env.USAGE});
   if(url.pathname!=='/api/search')return json({error:'Not found'},404);
@@ -60,7 +65,17 @@ export default {
   try {
    const raw=await request.text();if(raw.length>4000)return json({error:'Request too large'},413);
    const body=JSON.parse(raw);if(typeof body.query!=='string'||!body.query.trim()||body.query.length>1500)return json({error:'پرسش باید بین ۱ تا ۱۵۰۰ نویسه باشد.'},400);
-   return json(await search(body.query.trim().slice(0,300),env));
+   const query=body.query.trim().slice(0,300);
+   if(body.stream===true){
+    const {readable,writable}=new TransformStream();const writer=writable.getWriter();const encoder=new TextEncoder();
+    const send=event=>writer.write(encoder.encode(JSON.stringify(event)+'\n'));
+    const job=(async()=>{try{const result=await search(query,env,fetch,send);await send({type:'result',...result});}
+      catch{try{await send({type:'error',error:'جست‌وجو قطع شد؛ دوباره تلاش کن.'});}catch{}}
+      finally{try{await writer.close();}catch{}}})();
+    ctx?.waitUntil(job);
+    return new Response(readable,{headers:{'Content-Type':'application/x-ndjson; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+   }
+   return json(await search(query,env));
   } catch{return json({error:'جست‌وجو در دسترس نیست؛ دوباره تلاش کن.'},503);}
  }
 };

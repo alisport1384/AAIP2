@@ -49,3 +49,7 @@ Cloudflare authentication uses `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID
 
 ## Evidence
 See `reports/` in the development snapshot and `experiments/cloudflare_browser/` in the AAIP2 repository: successful browser state with coreRuns/criticRuns, live Edge results, real Tavily fallback, initial quota failures and memory-mode crash. Screenshots and test outputs deliberately preserve failures as well as successful execution.
+
+
+## Live chat status
+Chat-first layout with separate core/critic/search/tools states. Search provider events stream from the gateway; gateway health is not a live external-engine check. The application invokes mandatory retrieval, not autonomous model tool calling. See clarity-browser.json for real local-file core/critic execution; model semantic quality remains unapproved.

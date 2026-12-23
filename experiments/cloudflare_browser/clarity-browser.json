@@ -1,0 +1,112 @@
+{
+  "state": {
+    "ready": true,
+    "criticLoaded": true,
+    "coreRuns": 1,
+    "criticRuns": 1,
+    "lastResult": {
+      "type": "result",
+      "query": "What is the capital of Finland? Give a short cited answer.",
+      "sources": [
+        {
+          "title": "Finland - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Finland",
+          "snippet": "Finland, [b] officially the Republic of Finland, [c] is a Nordic country in Northern Europe. It borders Sweden to the northwest, Norway to the north, and Russia to the east, with the Gulf of Bothnia to the west and the Gulf of Finland to the south, opposite Estonia. Its capital and largest city is Helsinki. Its capital and largest city is Helsinki. Finland has a population of 5.7 million. The official languages are Finnish and Swedish, the mother tongues ... Finland, officially the Republic of Finland, is a Nordic country in Northern Europe. It borders Sweden to the northwest, Norway to the north, and Russia to the east, with the Gulf of Both",
+          "provider": "EdgeSearch",
+          "id": 1
+        },
+        {
+          "title": "Helsinki | Finland, Map, Population, & History | Britannica",
+          "url": "https://www.britannica.com/place/Helsinki",
+          "snippet": "Helsinki, capital and largest city of Finland. It is the leading seaport and industrial city of the country. Helsinki lies in the far south of Finland, on a peninsula fringed by fine natural harbors that protrudes into the Gulf of Finland. The most northerly of continental European capitals, Helsinki is often called the \"white city of the north,\" because many of its buildings are ... Dec 8, 2026 ... Helsinki is the capital of Finland and the country's leading seaport and industrial city. Helsinki is Finland's capital and largest city, serving as its leading seaport and industrial center. In 1812, Helsinki became the capital of the Grand Duchy",
+          "provider": "EdgeSearch",
+          "id": 2
+        },
+        {
+          "title": "Helsinki - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Helsinki",
+          "snippet": "Helsinki, [a] until about 1930 known in English by its Swedish name of Helsingfors, [11][b] is the capital of and most populous city in Finland. It is on the shore of the Gulf of Finland and is the seat of southern Finland's Uusimaa region. Helsinki, until about 1930 known in English by its Swedish name of Helsingfors, is the capital of and most populous city in Finland.",
+          "provider": "EdgeSearch",
+          "id": 3
+        },
+        {
+          "title": "Finland | Geography, History, Maps, & Facts | Britannica",
+          "url": "https://www.britannica.com/place/Finland",
+          "snippet": "Finland, country in northern Europe. Finland is one of the world's most northern and geographically remote countries and is subject to a severe climate. Nearly two-thirds of Finland is blanketed by thick woodlands. Finland forms a symbolic northern border between western and eastern Europe. 4 hours ago ... The capital of Finland is Helsinki. ... Created from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles. What ...",
+          "provider": "EdgeSearch",
+          "id": 4
+        },
+        {
+          "title": "In the Finnish capital Helsinki nature and city life blend seamlessly",
+          "url": "https://www.nationalgeographic.com/travel/article/in-finlands-capital-helsinki-nature-and-city-life-blend-seamlessly",
+          "snippet": "Sep 26, 2025 ... The view from the Ursa Observatory at Kaivopuisto park, on the southern tip of Helsinki, encapsulates the ruggedness of the Finnish capital.",
+          "provider": "EdgeSearch",
+          "id": 5
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "EdgeSearch",
+          "status": "ok"
+        }
+      ],
+      "quality_gate": {
+        "passed": false,
+        "semantic_truth_verified": false
+      },
+      "review": {
+        "evidence_relevant": true,
+        "status": "critic_adapter_executed"
+      },
+      "answer_mode": "source_excerpts_fallback",
+      "answer": "پاسخ مدل از کنترل ساختار/ارجاع عبور نکرد. متن زیر نقل مستقیم از نتایج جست‌وجو است، نه پاسخ تأییدشدهٔ مدل:\n\n[1] Finland, [b] officially the Republic of Finland, [c] is a Nordic country in Northern Europe. It borders Sweden to the northwest, Norway to the north, and Russia to the east, with the Gulf of Bothnia to the west and the Gulf of Finland to the south, opposite Estonia. Its capital and largest city is Helsinki. Its capital and largest city is Helsinki. Finland has a population of 5.7 million. The official languages are F\n\n[2] Helsinki, capital and largest city of Finland. It is the leading seaport and industrial city of the country. Helsinki lies in the far south of Finland, on a peninsula fringed by fine natural harbors that protrudes into the Gulf of Finland. The most northerly of continental European capitals, Helsinki is often called the \"white city of the north,\" because many of its buildings are ... Dec 8, 2026 ... Helsinki is the c\n\n[3] Helsinki, [a] until about 1930 known in English by its Swedish name of Helsingfors, [11][b] is the capital of and most populous city in Finland. It is on the shore of the Gulf of Finland and is the seat of southern Finland's Uusimaa region. Helsinki, until about 1930 known in English by its Swedish name of Helsingfors, is the capital of and most populous city in Finland.",
+      "seconds": 58.788005000000005
+    },
+    "uiPhase": "idle",
+    "gateway": {
+      "ready": true,
+      "inference": "browser-only",
+      "core": "AAIP2-Qwen3-Q4_K_M",
+      "critic": "r4 browser adapter",
+      "search_order": [
+        "EdgeSearch",
+        "Tavily"
+      ],
+      "tavily_configured": true,
+      "quota_storage": true
+    },
+    "threads": 2,
+    "crossOriginIsolated": true,
+    "storageMode": "local-files-no-network",
+    "weightSource": "device",
+    "searchEvents": [
+      {
+        "type": "search",
+        "provider": "EdgeSearch",
+        "status": "running"
+      },
+      {
+        "type": "search",
+        "provider": "EdgeSearch",
+        "status": "ok",
+        "count": 5
+      }
+    ],
+    "lastAnswerMode": "source_excerpts_fallback",
+    "lastDraft": "Finland's capital is Helsinki, a city located in the southern part of the country. Helsinki is the largest city and the most populous city in Finland, with a population of approximately 500,000. Helsinki is also the most northerly of continental European capitals, and it is known as the \"white city of the north\" due to its white buildings. Helsinki is situated on the shore of the Gulf of Finland. Helsinki is the leading seaport of Finland. Helsinki is also the seat of southern Finland's Uusimaa region. Helsinki is the capital of Finland and the largest city in the country. \n\nThe capital of Finland is Helsinki. Helsinki is the capital city of Finland, located in the southern part of the country. It is the largest city in Finland, with a population of approximately 500,000. Helsinki is also the most northerly of continental European capitals. The capital"
+  },
+  "remote_model_requests_blocked": [],
+  "post_requests": [
+    {
+      "url": "https://aaip2-research.mkm-agent.workers.dev/api/search",
+      "content_type": "application/json",
+      "bytes": 84
+    }
+  ],
+  "page_errors": [],
+  "mobile_horizontal_overflow": false,
+  "weight_uploads": false,
+  "validation_note": "Core size/GGUF header checked; critic size/header and full SHA256 checked; no full core SHA computed in browser.",
+  "short_viewport_composer_visible": true,
+  "unload_status_verified": true
+}

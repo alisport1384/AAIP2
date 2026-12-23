@@ -42,7 +42,9 @@ def main():
                 shutil.copy2(current/'hf-space-readme.md', tmp/'README.md')
                 shutil.copytree(current, tmp/'cloudflare', ignore=shutil.ignore_patterns('node_modules', 'dist', '.wrangler', '__pycache__', '*.pyc', '.dev.vars', '.env*'))
                 shutil.copytree(ROOT/'experiments/cloudflare_browser', tmp/'cloudflare-reports')
-                checkpoint = ROOT/'docs/aaip2/CHECKPOINT-LOCAL-GGUF-v1-fa.md'
+                checkpoint = ROOT/'docs/aaip2/CHECKPOINT-CHAT-CLARITY-v1-fa.md'
+                if not checkpoint.exists():
+                    checkpoint = ROOT/'docs/aaip2/CHECKPOINT-LOCAL-GGUF-v1-fa.md'
                 if not checkpoint.exists():
                     checkpoint = ROOT/'docs/aaip2/CHECKPOINT-CLOUDFLARE-BROWSER-v1-fa.md'
             else:

@@ -58,7 +58,7 @@
     "critic_sft": 840,
     "critic_dpo": 3229
   },
-  "deployment_checkpoint": "docs/aaip2/CHECKPOINT-LOCAL-GGUF-v1-fa.md",
+  "deployment_checkpoint": "docs/aaip2/CHECKPOINT-CHAT-CLARITY-v1-fa.md",
   "deployment": {
     "model_url": "https://huggingface.co/AliErfun/AAIP2-Qwen3-0.6B",
     "space_url": "https://huggingface.co/spaces/AliErfun/AAIP2-Chat",
@@ -71,11 +71,12 @@
     "public": true,
     "inference_location": "browser CPU/WASM",
     "search_location": "Cloudflare Worker",
-    "cf_version": "e100cffd-f00a-4ec3-ac66-a9c8c64677c9",
+    "cf_version": "8e00e89f-4625-4b74-9f33-3b89e27f22a5",
     "evidence": "experiments/cloudflare_browser/REPORT-fa.md",
     "default_weight_source": "device-file-picker",
     "network_weight_download": "optional explicit mode only",
-    "local_files_test": "experiments/cloudflare_browser/local-files-browser.json"
+    "local_files_test": "experiments/cloudflare_browser/local-files-browser.json",
+    "clarity_test": "experiments/cloudflare_browser/clarity-browser.json"
   },
   "legacy_dev_metrics_scope": "dev_before/dev_after fields refer to old historical experiments, not current GGUF quality."
 }

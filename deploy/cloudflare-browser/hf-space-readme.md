@@ -25,3 +25,7 @@ Model: https://huggingface.co/AliErfun/AAIP2-Qwen3-0.6B
 
 ## Load your saved files
 The Cloudflare UI now defaults to selecting core and critic GGUF files from the device. No weight download or upload occurs in that mode. Runtime assets and live web search still need internet.
+
+
+## Live chat status
+Chat-first layout with separate core/critic/search/tools states. Search provider events stream from the gateway; gateway health is not a live external-engine check. The application invokes mandatory retrieval, not autonomous model tool calling. See clarity-browser.json for real local-file core/critic execution; model semantic quality remains unapproved.
